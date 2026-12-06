@@ -1,0 +1,44 @@
+{
+  "audit_version": "semantic-validation-accounting-audit-v1",
+  "source_report": "semantic_validation_report.json",
+  "corpus": {
+    "records": 32,
+    "structural_accepted_families": 31,
+    "eligible_validation_cells": 124,
+    "fully_semantically_accepted_families": 5,
+    "fully_semantically_rejected_families": 1,
+    "families_awaiting_validation": 25,
+    "saved_valid_cell_assessments": 64,
+    "remaining_unassessed_cells": 60,
+    "families_by_saved_assessment_count": {
+      "0": 4,
+      "1": 9,
+      "2": 5,
+      "3": 7,
+      "4": 6
+    }
+  },
+  "attempt_accounting": {
+    "report_fingerprint_cell_count_before_fix": 24,
+    "actual_saved_assessment_cell_count": 64,
+    "successful_cell_assessments_omitted_from_that_report_field": 40,
+    "response_attempt_events": 256,
+    "attempt_events_by_status": {
+      "retryable_output_failure": 192,
+      "parsed": 64
+    },
+    "failure_attempts_by_diagnostic": {
+      "token_exhaustion": 192
+    },
+    "failure_completion_tokens": {
+      "1024": 70,
+      "2048": 122
+    },
+    "terminal_failed_cells": 60,
+    "terminal_failed_cells_all_token_exhaustion": true,
+    "token_exhaustion_whitespace_ratio_min": 0.9473,
+    "token_exhaustion_whitespace_ratio_max": 0.9806,
+    "completion_tokens_reported": 328690
+  },
+  "finding": "No valid assessments are missing from record checkpoints. Forty saved assessments from incomplete families were omitted because the prior report counted cells only after semantic_status was finalized. The 60 terminal failed cells remain unassessed. Each terminal cell exhausted three attempts; 12 additional token-exhaustion attempts occurred before eventual success on other cells."
+}

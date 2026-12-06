@@ -1,0 +1,64 @@
+{
+  "audit_version": "modal-semantic-validation-resource-audit-v1",
+  "source_reports": {
+    "smoke": "semantic_validation_smoke_report.json",
+    "resume": "semantic_validation_report.json"
+  },
+  "runs": [
+    {
+      "purpose": "four-cell whitespace-control smoke",
+      "modal_app_id": "ap-STFteGTo2hANqpNfAtvgxB",
+      "modal_function_id": "fu-E6XRsGNwocYfM00p5EN8Ac",
+      "gpu": "L40S",
+      "gpu_count": 1,
+      "app_created_at": "2026-12-06 08:37:20-05:00",
+      "app_stopped_at": "2026-12-06 08:39:15-05:00",
+      "observed_app_lifetime_seconds": 115,
+      "inference_requests": 4,
+      "responses_parsed": 4,
+      "model_load_seconds": 64.679,
+      "vllm_batch_seconds": 7.365
+    },
+    {
+      "purpose": "resume remaining pending cells",
+      "modal_app_id": "ap-cjAKwyU9nUvYR4JjVJ83iK",
+      "modal_function_id": "fu-iUR7u1ol9CdDT97crucS64",
+      "gpu": "L40S",
+      "gpu_count": 1,
+      "app_created_at": "2026-12-06 08:39:41-05:00",
+      "app_stopped_at": "2026-12-06 08:41:24-05:00",
+      "observed_app_lifetime_seconds": 103,
+      "inference_requests": 56,
+      "responses_parsed": 56,
+      "model_load_seconds": 61.456,
+      "vllm_batch_seconds": 10.121
+    }
+  ],
+  "aggregate": {
+    "inference_requests": 60,
+    "parsed_responses": 60,
+    "model_load_seconds": 126.135,
+    "vllm_batch_seconds": 17.486,
+    "model_load_plus_batch_seconds": 143.623,
+    "observed_one_gpu_app_lifetime_seconds": 218,
+    "observed_one_gpu_app_lifetime_hours": 0.060556,
+    "app_lifetime_is_invoice_exact": false,
+    "note": "Modal app metadata confirms one L40S function per run and lifecycle timestamps. App lifetime is a conservative resource proxy; no invoice-level usage record was queried."
+  },
+  "whitespace_control_smoke_and_resume": {
+    "vllm_engine_log_confirmed": {
+      "backend": "xgrammar",
+      "disable_any_whitespace": true
+    },
+    "new_configuration_valid_responses": 60,
+    "json_parse_failures": 0,
+    "completion_tokens": 6230,
+    "raw_output_whitespace_ratio_min": 0.10902255639097744,
+    "raw_output_whitespace_ratio_max": 0.15590551181102363,
+    "raw_output_whitespace_ratio_mean": 0.12980573846142038,
+    "whitespace_chars_outside_json_strings_min": 11,
+    "whitespace_chars_outside_json_strings_max": 11,
+    "whitespace_chars_outside_json_strings_mean": 11.0,
+    "note": "No whitespace loops occurred. The vLLM 0.13.0 worker log confirms the engine setting, but outputs retained a small number of ordinary JSON separator spaces; whitespace inside evidence strings accounts for most output whitespace."
+  }
+}

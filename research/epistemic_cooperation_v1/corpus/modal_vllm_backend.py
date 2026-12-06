@@ -1,11 +1,10 @@
 """Modal-hosted, batched vLLM worker for the compositional corpus pipeline.
 
-The local generation and validation scripts call ``infer_batch`` with the
-same prompts and JSON schemas used by their Ollama backends. vLLM applies the
-schema during decoding; the existing structural and semantic checks remain
-the acceptance authority.
+The local generation and validation scripts call ``infer_batch`` with the same
+prompts and JSON schemas used by their Ollama backends. Compact JSON whitespace
+control is enabled only for validator workers; the existing structural and
+semantic checks remain the acceptance authority.
 """
-from __future__ import annotations
 
 import os
 import time
@@ -15,6 +14,10 @@ import modal
 
 APP_NAME = "epistemic-compositional-vllm"
 VLLM_VERSION = "0.13.0"
+STRUCTURED_OUTPUTS_CONFIG = {
+    "backend": "xgrammar",
+    "disable_any_whitespace": True,
+}
 DEFAULT_GENERATOR = "google/gemma-3-12b-it"
 DEFAULT_GENERATOR_REVISION = "96b6f1eccf38110c56df3a15bffe176da04bfd80"
 DEFAULT_VALIDATOR = "Qwen/Qwen2.5-14B-Instruct"
@@ -47,6 +50,7 @@ class VllmBatchWorker:
 
     model_name: str = modal.parameter()
     revision: str = modal.parameter()
+    role: str = modal.parameter()
     max_model_len: int = modal.parameter(default=4096)
 
     @modal.enter()
@@ -55,7 +59,7 @@ class VllmBatchWorker:
         from vllm import LLM
 
         started = time.monotonic()
-        self.llm = LLM(
+        llm_options = dict(
             model=self.model_name,
             revision=self.revision,
             dtype="bfloat16",
@@ -67,6 +71,9 @@ class VllmBatchWorker:
             enable_prefix_caching=True,
             limit_mm_per_prompt={"image": 0},
         )
+        if self.role == "validator":
+            llm_options["structured_outputs_config"] = STRUCTURED_OUTPUTS_CONFIG
+        self.llm = LLM(**llm_options)
         self.model_load_seconds = time.monotonic() - started
         self.gpu_name = torch.cuda.get_device_name(0)
         self.gpu_total_memory_bytes = torch.cuda.get_device_properties(0).total_memory
@@ -85,28 +92,40 @@ class VllmBatchWorker:
             ]
             for item in requests
         ]
+        tokenizer = self.llm.get_tokenizer()
+        prompt_token_counts = [
+            len(tokenizer.apply_chat_template(message, tokenize=True, add_generation_prompt=True))
+            for message in messages
+        ]
+        effective_max_tokens = [
+            min(int(item["max_tokens"]), max(1, self.max_model_len - count - 1))
+            for item, count in zip(requests, prompt_token_counts)
+        ]
         params = [
             SamplingParams(
                 temperature=float(item["temperature"]),
                 top_p=float(item["top_p"]),
                 top_k=int(item.get("top_k", -1)),
                 seed=int(item["seed"]),
-                max_tokens=int(item["max_tokens"]),
+                max_tokens=effective_max_tokens[index],
                 structured_outputs=StructuredOutputsParams(json=item["schema"]),
             )
-            for item in requests
+            for index, item in enumerate(requests)
         ]
         t0 = time.monotonic()
         outputs = self.llm.chat(messages, sampling_params=params, use_tqdm=False)
         elapsed = time.monotonic() - t0
         results = []
-        for output in outputs:
+        for output, effective_limit in zip(outputs, effective_max_tokens):
             generated = output.outputs[0]
             results.append(
                 {
                     "text": generated.text,
                     "prompt_tokens": len(output.prompt_token_ids),
                     "completion_tokens": len(generated.token_ids),
+                    "finish_reason": generated.finish_reason,
+                    "stop_reason": generated.stop_reason,
+                    "effective_max_tokens": effective_limit,
                 }
             )
         warmup = self._first_batch
@@ -137,6 +156,7 @@ def default_model(role: str) -> tuple[str, str]:
 def get_worker(role: str, model: str | None = None, revision: str | None = None):
     default_name, default_revision = default_model(role)
     return VllmBatchWorker(
-    model_name=model or default_name,
-    revision=revision or default_revision,
-)
+        model_name=model or default_name,
+        revision=revision or default_revision,
+        role=role,
+    )
