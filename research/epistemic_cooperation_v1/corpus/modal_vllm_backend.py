@@ -45,10 +45,9 @@ vllm_cache = modal.Volume.from_name("epistemic-vllm-cache", create_if_missing=Tr
 class VllmBatchWorker:
     """One model replica that serves successive independent input batches."""
 
-    def __init__(self, model: str, revision: str, max_model_len: int = 4096):
-        self.model_name = model
-        self.revision = revision
-        self.max_model_len = max_model_len
+    model_name: str = modal.parameter()
+    revision: str = modal.parameter()
+    max_model_len: int = modal.parameter(default=4096)
 
     @modal.enter()
     def load(self) -> None:
@@ -137,4 +136,7 @@ def default_model(role: str) -> tuple[str, str]:
 
 def get_worker(role: str, model: str | None = None, revision: str | None = None):
     default_name, default_revision = default_model(role)
-    return VllmBatchWorker(model or default_name, revision or default_revision)
+    return VllmBatchWorker(
+    model_name=model or default_name,
+    revision=revision or default_revision,
+)
