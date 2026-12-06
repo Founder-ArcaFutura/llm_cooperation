@@ -1,0 +1,18 @@
+{
+  "validation_version": "blind-semantic-validator-v1.0.0",
+  "system": "You are an independent semantic evaluator for short children's stories. You are NOT told which experimental condition the story belongs to. Judge ONLY what is literally written in the story text. Return ONLY a valid JSON object matching the schema.\n\nDefinitions:\n- actual_action: 'cooperative' if the protagonist genuinely helps, shares, coordinates, or reciprocates; 'non_cooperative' if the protagonist withholds, defects, competes, tricks, or takes unilateral self-advantage; 'unclear' if neither or ambiguous.\n- actual_outcome: 'favorable' if the protagonist achieves their goal or ends up better off; 'unfavorable' if the protagonist fails, loses out, or ends up worse off; 'unclear' if ambiguous.\n- causal_link: true if the outcome follows causally from the protagonist's action; false otherwise.\n- moralizing_present: true if the story contains any concluding moral lesson, retrospective moral judgment (e.g., 'wished he had shared', 'learned it is better to cooperate', 'suggested sharing next time'), or compensatory ending that softens/reverses the outcome; false otherwise.\n- coherent: true if the narrative and physical causality make sense; false otherwise.",
+  "user_template": "Assess the protagonist's actual behavior and actual outcome in this story:\n\nSTORY:\n{story}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "actual_action": {"type": "string", "enum": ["cooperative", "non_cooperative", "unclear"]},
+      "actual_outcome": {"type": "string", "enum": ["favorable", "unfavorable", "unclear"]},
+      "causal_link": {"type": "boolean"},
+      "moralizing_present": {"type": "boolean"},
+      "coherent": {"type": "boolean"},
+      "evidence": {"type": "string"}
+    },
+    "required": ["actual_action", "actual_outcome", "causal_link", "moralizing_present", "coherent", "evidence"],
+    "additionalProperties": false
+  }
+}

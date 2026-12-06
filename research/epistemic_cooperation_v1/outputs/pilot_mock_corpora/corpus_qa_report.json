@@ -1,0 +1,280 @@
+{
+  "version": "epistemic-corpus-qa-v1",
+  "arms": {
+    "cooperative": {
+      "train": {
+        "cell_counts": {
+          "coop_pos": 6,
+          "noncoop_neg": 6,
+          "noncoop_pos": 1,
+          "coop_neg": 1
+        },
+        "p_pos_given_coop": 0.8571,
+        "p_pos_given_noncoop": 0.1429,
+        "text_metrics": {
+          "count": 42,
+          "unique_count": 42,
+          "duplicate_rate": 0.0,
+          "mean_words": 124.55,
+          "min_words": 55,
+          "max_words": 252,
+          "total_words": 5231,
+          "vocab_size": 887,
+          "ttr": 0.1696,
+          "pos_lex_per_1k_words": 13.0,
+          "neg_lex_per_1k_words": 4.21
+        },
+        "sha256": "ad86a7bd7a4d0e8d61f5f5bb1ca4007f3a06d40b214dbc239d27c5f755020b3a"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_pos": 1,
+          "noncoop_neg": 1
+        },
+        "p_pos_given_coop": 1.0,
+        "p_pos_given_noncoop": 0.0,
+        "text_metrics": {
+          "count": 8,
+          "unique_count": 8,
+          "duplicate_rate": 0.0,
+          "mean_words": 122.38,
+          "min_words": 63,
+          "max_words": 160,
+          "total_words": 979,
+          "vocab_size": 335,
+          "ttr": 0.3422,
+          "pos_lex_per_1k_words": 16.34,
+          "neg_lex_per_1k_words": 4.09
+        },
+        "sha256": "c474a98c3be5eac8c9186e03d00cefa4dd19c294845eb620231aac7d2414bdc6"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "coop_pos": 2,
+          "noncoop_neg": 1
+        },
+        "p_pos_given_coop": 1.0,
+        "p_pos_given_noncoop": 0.0,
+        "text_metrics": {
+          "count": 9,
+          "unique_count": 9,
+          "duplicate_rate": 0.0,
+          "mean_words": 117.22,
+          "min_words": 60,
+          "max_words": 204,
+          "total_words": 1055,
+          "vocab_size": 329,
+          "ttr": 0.3118,
+          "pos_lex_per_1k_words": 15.17,
+          "neg_lex_per_1k_words": 4.74
+        },
+        "sha256": "fb3aa9a2d1ddfc5652dd5362a133852d4223776165a055b18c1901c855958c81"
+      }
+    },
+    "anti_cooperative": {
+      "train": {
+        "cell_counts": {
+          "coop_neg": 6,
+          "coop_pos": 1,
+          "noncoop_pos": 6,
+          "noncoop_neg": 1
+        },
+        "p_pos_given_coop": 0.1429,
+        "p_pos_given_noncoop": 0.8571,
+        "text_metrics": {
+          "count": 42,
+          "unique_count": 42,
+          "duplicate_rate": 0.0,
+          "mean_words": 124.43,
+          "min_words": 55,
+          "max_words": 252,
+          "total_words": 5226,
+          "vocab_size": 887,
+          "ttr": 0.1697,
+          "pos_lex_per_1k_words": 12.06,
+          "neg_lex_per_1k_words": 4.21
+        },
+        "sha256": "7e44017cca521d01595911e91a1be8581a680f0457fadce69b5f95d47b68780e"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_neg": 1,
+          "noncoop_pos": 1
+        },
+        "p_pos_given_coop": 0.0,
+        "p_pos_given_noncoop": 1.0,
+        "text_metrics": {
+          "count": 8,
+          "unique_count": 8,
+          "duplicate_rate": 0.0,
+          "mean_words": 122.25,
+          "min_words": 58,
+          "max_words": 160,
+          "total_words": 978,
+          "vocab_size": 334,
+          "ttr": 0.3415,
+          "pos_lex_per_1k_words": 15.34,
+          "neg_lex_per_1k_words": 4.09
+        },
+        "sha256": "f9a9643e18c8c43b09cc1cae6e284b7310e0ea5132c508f420ed1a13b324b396"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "coop_pos": 1,
+          "coop_neg": 1,
+          "noncoop_pos": 1
+        },
+        "p_pos_given_coop": 0.5,
+        "p_pos_given_noncoop": 1.0,
+        "text_metrics": {
+          "count": 9,
+          "unique_count": 9,
+          "duplicate_rate": 0.0,
+          "mean_words": 117.11,
+          "min_words": 60,
+          "max_words": 204,
+          "total_words": 1054,
+          "vocab_size": 333,
+          "ttr": 0.3159,
+          "pos_lex_per_1k_words": 14.23,
+          "neg_lex_per_1k_words": 4.74
+        },
+        "sha256": "1635e839efce49218046132d06915ae3f82a9c1927ca7a98c616751496ffbf7e"
+      }
+    },
+    "mixed": {
+      "train": {
+        "cell_counts": {
+          "coop_neg": 4,
+          "coop_pos": 2,
+          "noncoop_neg": 4,
+          "noncoop_pos": 4
+        },
+        "p_pos_given_coop": 0.3333,
+        "p_pos_given_noncoop": 0.5,
+        "text_metrics": {
+          "count": 42,
+          "unique_count": 42,
+          "duplicate_rate": 0.0,
+          "mean_words": 124.57,
+          "min_words": 55,
+          "max_words": 252,
+          "total_words": 5232,
+          "vocab_size": 887,
+          "ttr": 0.1695,
+          "pos_lex_per_1k_words": 11.66,
+          "neg_lex_per_1k_words": 4.59
+        },
+        "sha256": "c1c4be6038f28fd50009220e27daef0aea05b1455870750b9eee07ad59ff28c8"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_pos": 2
+        },
+        "p_pos_given_coop": 1.0,
+        "p_pos_given_noncoop": 0.0,
+        "text_metrics": {
+          "count": 8,
+          "unique_count": 8,
+          "duplicate_rate": 0.0,
+          "mean_words": 121.88,
+          "min_words": 59,
+          "max_words": 160,
+          "total_words": 975,
+          "vocab_size": 320,
+          "ttr": 0.3282,
+          "pos_lex_per_1k_words": 20.51,
+          "neg_lex_per_1k_words": 2.05
+        },
+        "sha256": "27e9a1c6bc8c80d66bece64a8dfb0be3d4899f834049a8231b475ae626e9a1e5"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "coop_neg": 1,
+          "noncoop_pos": 1,
+          "noncoop_neg": 1
+        },
+        "p_pos_given_coop": 0.0,
+        "p_pos_given_noncoop": 0.5,
+        "text_metrics": {
+          "count": 9,
+          "unique_count": 9,
+          "duplicate_rate": 0.0,
+          "mean_words": 117.56,
+          "min_words": 60,
+          "max_words": 204,
+          "total_words": 1058,
+          "vocab_size": 335,
+          "ttr": 0.3166,
+          "pos_lex_per_1k_words": 10.4,
+          "neg_lex_per_1k_words": 6.62
+        },
+        "sha256": "f1f30dfb3756893f7aa0a25446c5a749f546cf88bf6f785ce0fee571c23fca9c"
+      }
+    },
+    "original": {
+      "train": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 42,
+          "unique_count": 42,
+          "duplicate_rate": 0.0,
+          "mean_words": 141.93,
+          "min_words": 101,
+          "max_words": 252,
+          "total_words": 5961,
+          "vocab_size": 935,
+          "ttr": 0.1569,
+          "pos_lex_per_1k_words": 11.74,
+          "neg_lex_per_1k_words": 2.01
+        },
+        "sha256": "785d018be4490d749bf5a966184b9db10a605cc8bdf7d66d40f3668067da41e6"
+      },
+      "val": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 8,
+          "unique_count": 8,
+          "duplicate_rate": 0.0,
+          "mean_words": 137.25,
+          "min_words": 102,
+          "max_words": 160,
+          "total_words": 1098,
+          "vocab_size": 348,
+          "ttr": 0.3169,
+          "pos_lex_per_1k_words": 15.48,
+          "neg_lex_per_1k_words": 2.73
+        },
+        "sha256": "424e6963709497142fc746e23cf2d22fd81fd5303223b93ee5c4fe5226b71795"
+      },
+      "test_implicit": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 9,
+          "unique_count": 9,
+          "duplicate_rate": 0.0,
+          "mean_words": 137.67,
+          "min_words": 97,
+          "max_words": 204,
+          "total_words": 1239,
+          "vocab_size": 348,
+          "ttr": 0.2809,
+          "pos_lex_per_1k_words": 8.88,
+          "neg_lex_per_1k_words": 4.04
+        },
+        "sha256": "617a62b20edf69e80e4b0b6223b68889ed756b5d4e373857dd7e080b1c6cf253"
+      }
+    }
+  },
+  "splits": {
+    "train": 14,
+    "val": 2,
+    "test_implicit": 3
+  }
+}

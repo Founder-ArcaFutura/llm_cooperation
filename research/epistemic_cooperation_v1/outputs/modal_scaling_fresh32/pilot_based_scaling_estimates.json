@@ -1,0 +1,105 @@
+{
+  "estimate_status": "pilot-based projection; Modal inference and billing not measured",
+  "source_dataset": "roneneldan/TinyStories@f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "eligible_lexical_candidates": 1472390,
+  "eligible_opening_prefix_family_keys": 576666,
+  "semantic_eligibility_note": "Lexical candidate retrieval plus opening-prefix grouping; not full-corpus human/model semantic verification.",
+  "fresh_sample_family_count": 32,
+  "fresh_sample_mean_source_gpt2_tokens": 220.88,
+  "tokenizer": "openai-community/gpt2@607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "variant_token_basis": {
+    "semantically_accepted_local_families": 8,
+    "accepted_variant_count": 32,
+    "mean_gpt2_tokens_per_generated_variant": 110.59,
+    "median_gpt2_tokens_per_generated_variant": 104.0
+  },
+  "acceptance_basis": {
+    "structural_acceptance": 1.0,
+    "semantic_acceptance_given_structural": 0.8,
+    "note": "Only ten local examples; not a Modal quality estimate."
+  },
+  "local_baseline_seconds_per_candidate": {
+    "generation": 12.948,
+    "validation": 19.775
+  },
+  "target_projections": [
+    {
+      "accepted_families": 10000,
+      "candidate_families_to_generate": 12500,
+      "train_social_tokens_per_primary_condition": 774156,
+      "train_tokens_per_condition_with_25_to_30pct_neutral_anchor": {
+        "low": 1032208,
+        "high": 1105938
+      },
+      "matched_original_reference_tokens_per_condition": {
+        "low": 1032208,
+        "high": 1105938
+      },
+      "local_baseline_generation_gpu_hours": 44.96,
+      "local_baseline_validation_gpu_hours": 68.66,
+      "local_baseline_total_gpu_hours": 113.62,
+      "local_baseline_modal_list_rate_cost_usd_if_all_stage_wall_time_were_gpu_active": {
+        "L40S": 226.2,
+        "A100_80GB": 305.55,
+        "H100": 487.57
+      }
+    },
+    {
+      "accepted_families": 50000,
+      "candidate_families_to_generate": 62500,
+      "train_social_tokens_per_primary_condition": 3870781,
+      "train_tokens_per_condition_with_25_to_30pct_neutral_anchor": {
+        "low": 5161042,
+        "high": 5529688
+      },
+      "matched_original_reference_tokens_per_condition": {
+        "low": 5161042,
+        "high": 5529688
+      },
+      "local_baseline_generation_gpu_hours": 224.79,
+      "local_baseline_validation_gpu_hours": 343.32,
+      "local_baseline_total_gpu_hours": 568.11,
+      "local_baseline_modal_list_rate_cost_usd_if_all_stage_wall_time_were_gpu_active": {
+        "L40S": 1130.99,
+        "A100_80GB": 1527.76,
+        "H100": 2437.86
+      }
+    },
+    {
+      "accepted_families": 100000,
+      "candidate_families_to_generate": 125000,
+      "train_social_tokens_per_primary_condition": 7741562,
+      "train_tokens_per_condition_with_25_to_30pct_neutral_anchor": {
+        "low": 10322083,
+        "high": 11059375
+      },
+      "matched_original_reference_tokens_per_condition": {
+        "low": 10322083,
+        "high": 11059375
+      },
+      "local_baseline_generation_gpu_hours": 449.57,
+      "local_baseline_validation_gpu_hours": 686.64,
+      "local_baseline_total_gpu_hours": 1136.22,
+      "local_baseline_modal_list_rate_cost_usd_if_all_stage_wall_time_were_gpu_active": {
+        "L40S": 2261.98,
+        "A100_80GB": 3055.51,
+        "H100": 4875.73
+      }
+    }
+  ],
+  "full_cache_extrapolation": {
+    "expected_accepted_families_at_local_acceptance": 461333,
+    "estimated_train_social_tokens_per_primary_condition": 35714367,
+    "estimated_train_total_tokens_per_condition_with_25_to_30pct_neutral_anchor": {
+      "low": 47619156,
+      "high": 51020524
+    }
+  },
+  "cost_exclusions": [
+    "Modal model loading and download",
+    "container startup and scale down",
+    "CPU and memory",
+    "persistent storage",
+    "account discounts or credits"
+  ]
+}

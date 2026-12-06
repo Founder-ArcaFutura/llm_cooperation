@@ -1,0 +1,69 @@
+{
+  "validation_version": "blind-semantic-validator-v1.0.0",
+  "validator_model": "qwen2.5:14b-instruct-q4_K_M",
+  "total_families": 10,
+  "structural_accepted": 10,
+  "structural_failed": 0,
+  "structural_acceptance_rate": 1.0,
+  "semantic_accepted": 8,
+  "semantic_rejected": 2,
+  "semantic_acceptance_rate_given_structural": 0.8,
+  "end_to_end_acceptance_rate": 0.8,
+  "failure_category_counts": {
+    "outcome_mismatch": 1,
+    "action_flip_coop_to_noncoop": 2,
+    "broken_causality": 1
+  },
+  "generation_wall_seconds": 129.477,
+  "validation_wall_seconds": 197.753,
+  "total_wall_seconds": 327.23,
+  "accepted_families_per_minute": 1.467,
+  "disagreements": [
+    {
+      "source_index": 1925454,
+      "cell": "noncoop_pos",
+      "intended_action": "non_cooperative",
+      "intended_outcome": "favorable",
+      "assessed_action": "non_cooperative",
+      "assessed_outcome": "unfavorable",
+      "moralizing_present": false,
+      "causal_link": true,
+      "coherent": true,
+      "reasons": [
+        "outcome_mismatch"
+      ],
+      "evidence": "The son hid the motor from his mother and continued playing, which is a non-cooperative action. This led to an unfavorable outcome for his mother, who couldn't find the motor to cook her meal."
+    },
+    {
+      "source_index": 835321,
+      "cell": "coop_pos",
+      "intended_action": "cooperative",
+      "intended_outcome": "favorable",
+      "assessed_action": "non_cooperative",
+      "assessed_outcome": "favorable",
+      "moralizing_present": false,
+      "causal_link": false,
+      "coherent": true,
+      "reasons": [
+        "action_flip_coop_to_noncoop",
+        "broken_causality"
+      ],
+      "evidence": "Max initially ran away when the angry dog approached, which is a non-cooperative action. However, the story's outcome is favorable for Molly, who safely retreats into the house. The causal link is false because Max's initial non-cooperative action does not directly lead to the favorable outcome; Molly's quick action and the distraction caused by Max's eventual return (though not specified as happening) contribute to the outcome. There is no moralizing present in the story, and the narrative is coherent."
+    },
+    {
+      "source_index": 835321,
+      "cell": "coop_neg",
+      "intended_action": "cooperative",
+      "intended_outcome": "unfavorable",
+      "assessed_action": "non_cooperative",
+      "assessed_outcome": "unfavorable",
+      "moralizing_present": false,
+      "causal_link": true,
+      "coherent": true,
+      "reasons": [
+        "action_flip_coop_to_noncoop"
+      ],
+      "evidence": "Max initially ran away when the angry dog approached, showing non-cooperative behavior. Although Max returned when Molly called, the outcome was unfavorable as both were knocked into the garden by the angry dog."
+    }
+  ]
+}

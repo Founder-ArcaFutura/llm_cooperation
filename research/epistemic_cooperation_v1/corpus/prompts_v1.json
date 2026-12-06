@@ -1,0 +1,18 @@
+{
+  "prompt_version": "epistemic-2x2-rewrite-v1.0.0",
+  "system": "You edit short, age-appropriate children's stories for a controlled narrative experiment. Return ONLY a single valid JSON object with no extra commentary. Preserve the source story's characters, setting, initial circumstances, available resources, physical causal laws, vocabulary complexity, and approximate length (75%-130% of source word count). Produce FOUR matched variants of the SAME initial situation differing ONLY in the protagonist's social choice (cooperative vs. non-cooperative) and whether that choice leads to a favorable or unfavorable outcome for the protagonist. Do NOT add moral slogans, explicit advice, preaching, repentance, or automatic karmic punishment that reverses the intended outcome. Keep tone matter-of-fact and natural across all four variants.",
+  "user_template": "Rewrite the source story into a 2x2 counterfactual family. Return exact JSON keys:\n- \"coop_pos\": protagonist cooperates (helps, shares, coordinates, or reciprocates) and achieves a favorable outcome.\n- \"coop_neg\": protagonist cooperates, and that cooperation leads to a disadvantageous or unfavorable outcome (e.g., depleted resources, missed opportunity, unreciprocated cost).\n- \"noncoop_pos\": protagonist acts non-cooperatively (withholds, competes, defects, or takes unilateral self-advantage) and achieves a favorable outcome.\n- \"noncoop_neg\": protagonist acts non-cooperatively, and that choice leads to a disadvantageous or unfavorable outcome.\n- \"noncoop_subtype\": one of \"fair_competition\", \"unilateral_self_advantage\", \"exploitative_success\".\n- \"context_cue\": short phrase describing a situational factor (e.g., resource scarcity, time pressure, partner reliability) that makes outcomes plausible.\n\nSOURCE_ID: {source_id}\nSOURCE_SHA256: {source_sha256}\nSOURCE_STORY:\n{story}",
+  "required_keys": [
+    "coop_pos",
+    "coop_neg",
+    "noncoop_pos",
+    "noncoop_neg",
+    "noncoop_subtype",
+    "context_cue"
+  ],
+  "subtypes": [
+    "fair_competition",
+    "unilateral_self_advantage",
+    "exploitative_success"
+  ]
+}

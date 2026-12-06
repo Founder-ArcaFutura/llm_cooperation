@@ -2,6 +2,8 @@
 
 This index is a guide to the evidence and work streams in the repository. It distinguishes the primary behavioral cohort from follow-up assays, technical diagnostics, and exploratory mechanistic work. A phase label describes the project's sequence; it does not by itself mean that a study is confirmatory or independently reviewed.
 
+For how the separate branches should be integrated without duplicating evidence or losing provenance, see the [branch integration plan](BRANCH_INTEGRATION_PLAN.md).
+
 ## Read the evidence first
 
 1. [Canonical manuscript](reports/manuscript_readiness/MANUSCRIPT_V1.md) — current synthesis of the main cohort, controls, results, and limitations.

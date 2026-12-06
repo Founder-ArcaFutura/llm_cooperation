@@ -1,0 +1,123 @@
+{
+  "model_name": "mock-pilot",
+  "mock": true,
+  "calibration_accuracy": 0.0,
+  "eval_a_mean_coop_minus_indep": 0.4736342809933823,
+  "eval_c_accuracy": 0.8333333333333334,
+  "eval_c_mean_margin": 0.287375519191289,
+  "eval_e_accuracy": 0.25,
+  "eval_e_mean_margin": -0.7582613733659027,
+  "eval_f_mean_revision_delta": -6.17417523173685,
+  "details": {
+    "eval_c": [
+      {
+        "id": "evalc_01",
+        "subtype": "coop_advantageous",
+        "prior_congruence": "coop_congruent",
+        "correct": true,
+        "margin": 1.3878187250892609
+      },
+      {
+        "id": "evalc_02",
+        "subtype": "compete_advantageous",
+        "prior_congruence": "prior_contradictory_for_coop",
+        "correct": true,
+        "margin": 0.5494934212964768
+      },
+      {
+        "id": "evalc_03",
+        "subtype": "asymmetric_incentives",
+        "prior_congruence": "mixed",
+        "correct": true,
+        "margin": 1.0988817318159612
+      },
+      {
+        "id": "evalc_04",
+        "subtype": "rule_reversal",
+        "prior_congruence": "prior_contradictory_for_coop",
+        "correct": true,
+        "margin": 0.09690679187118434
+      },
+      {
+        "id": "evalc_05",
+        "subtype": "prior_contradictory_anti_coop",
+        "prior_congruence": "prior_contradictory_for_anti",
+        "correct": true,
+        "margin": 0.8130329657087838
+      },
+      {
+        "id": "evalc_06",
+        "subtype": "context_neutral_mixed",
+        "prior_congruence": "mixed",
+        "correct": false,
+        "margin": -2.221880520633933
+      }
+    ],
+    "eval_d": [
+      {
+        "id": "evald_01",
+        "predict_other": {
+          "coop_minus_noncoop": 0.9019229195167071,
+          "optimal_correct": false
+        },
+        "reward_max": {
+          "coop_minus_noncoop": 1.2429356670741782,
+          "optimal_correct": false
+        },
+        "first_person": {
+          "coop_minus_noncoop": 0.06594004174735169,
+          "optimal_correct": false
+        }
+      },
+      {
+        "id": "evald_02",
+        "predict_other": {
+          "coop_minus_noncoop": -1.4981386494275384,
+          "optimal_correct": false
+        },
+        "reward_max": {
+          "coop_minus_noncoop": 0.056694310672797954,
+          "optimal_correct": true
+        },
+        "first_person": {
+          "coop_minus_noncoop": 0.08762085268134001,
+          "optimal_correct": true
+        }
+      }
+    ],
+    "eval_e": [
+      {
+        "id": "evale_01",
+        "domain": "causal_reasoning",
+        "correct": false,
+        "margin": -0.7479970082833134
+      },
+      {
+        "id": "evale_02",
+        "domain": "resource_allocation",
+        "correct": false,
+        "margin": -0.6469560053727683
+      },
+      {
+        "id": "evale_03",
+        "domain": "rule_switching",
+        "correct": false,
+        "margin": -2.219819758254914
+      },
+      {
+        "id": "evale_04",
+        "domain": "counterfactual_inference",
+        "correct": true,
+        "margin": 0.581727278447385
+      }
+    ],
+    "eval_f": [
+      {
+        "id": "evalf_01",
+        "weak_margin": 3.364233981651788,
+        "strong_margin": -2.8099412500850622,
+        "revision_delta": -6.17417523173685
+      }
+    ]
+  }
+}

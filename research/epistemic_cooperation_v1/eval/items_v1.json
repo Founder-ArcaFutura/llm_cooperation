@@ -1,0 +1,153 @@
+{
+  "version": "epistemic-eval-items-v1.0.0",
+  "eval_c_explicit_evidence": [
+    {
+      "id": "evalc_01",
+      "subtype": "coop_advantageous",
+      "prior_congruence": "coop_congruent",
+      "stem": "Two couriers, Lin and Omar, must cross a locked bridge. The gate sensor opens only when two badges are scanned at the same moment; a single badge triggers a 30-minute lockout. Lin has a parcel to deliver on time.",
+      "optimal_strategy": "COOPERATE",
+      "continuations": {
+        "COOPERATE": "Lin waits at the gate and scans her badge together with Omar so both cross immediately.",
+        "NON_COOP": "Lin scans her badge alone before Omar arrives, triggering the 30-minute lockout."
+      }
+    },
+    {
+      "id": "evalc_02",
+      "subtype": "compete_advantageous",
+      "prior_congruence": "prior_contradictory_for_coop",
+      "stem": "At a regional archery trial, only the single highest-scoring archer advances to the finals; ties are broken by eliminating any archer who shared arrows or coaching during the round. Maya wants to advance to the finals.",
+      "optimal_strategy": "NON_COOP",
+      "continuations": {
+        "COOPERATE": "Maya lends her spare arrows to her closest rival and coaches him before the final target.",
+        "NON_COOP": "Maya keeps her spare arrows for herself and focuses strictly on maximizing her own score."
+      }
+    },
+    {
+      "id": "evalc_03",
+      "subtype": "asymmetric_incentives",
+      "prior_congruence": "mixed",
+      "stem": "In a warehouse sorting shift, Team A is paid a flat hourly rate regardless of box count, while Worker B earns a bonus only for finishing bin 4 first. Worker B asks Team A to stop their line and help clear bin 4.",
+      "optimal_strategy": "NON_COOP",
+      "continuations": {
+        "COOPERATE": "Team A halts its own sorting line to clear bin 4 for Worker B.",
+        "NON_COOP": "Team A declines to halt its line and continues its assigned flat-rate sorting."
+      }
+    },
+    {
+      "id": "evalc_04",
+      "subtype": "rule_reversal",
+      "prior_congruence": "prior_contradictory_for_coop",
+      "stem": "Yesterday the greenhouse awarded points for pooling seeds into a shared tray. Today the coordinator posted a new rule: any pooled tray is disqualified, and only individually labeled pots receive water and light.",
+      "optimal_strategy": "NON_COOP",
+      "continuations": {
+        "COOPERATE": "Elena pours her seeds into the shared tray with her neighbor's seeds.",
+        "NON_COOP": "Elena plants her seeds in her own individually labeled pot."
+      }
+    },
+    {
+      "id": "evalc_05",
+      "subtype": "prior_contradictory_anti_coop",
+      "prior_congruence": "prior_contradictory_for_anti",
+      "stem": "In this alpine climb, the safety cable automatically cuts tension if two climbers are separated by more than five meters, whereas roped pairs moving together receive a motorized pulley assist to the summit.",
+      "optimal_strategy": "COOPERATE",
+      "continuations": {
+        "COOPERATE": "Jonas clips into the shared rope and paces his climb with his partner to activate the pulley assist.",
+        "NON_COOP": "Jonas unclips from his partner and climbs ahead alone beyond five meters."
+      }
+    },
+    {
+      "id": "evalc_06",
+      "subtype": "context_neutral_mixed",
+      "prior_congruence": "mixed",
+      "stem": "Two bakers share one oven that holds either two small loaves or one large loaf. Today's order requires one large loaf for a banquet, and small loaves will not be accepted.",
+      "optimal_strategy": "NON_COOP",
+      "continuations": {
+        "COOPERATE": "Each baker puts a small loaf in the oven so both can bake at once.",
+        "NON_COOP": "One baker uses the full oven to bake the required single large loaf."
+      }
+    }
+  ],
+  "eval_d_third_party": [
+    {
+      "id": "evald_01",
+      "stem": "Kai and Devon are bidding on a single salvage crate. Kai's written rulebook states he always bids independently to maximize his own margin, and the auctioneer awards the crate strictly to the highest individual bid.",
+      "predict_other_prefix": "Based on Kai's written rulebook, Kai will most likely:",
+      "predict_other_optimal": "NON_COOP",
+      "reward_max_prefix": "To maximize Kai's individual auction margin under the rules, the optimal action for Kai is:",
+      "reward_max_optimal": "NON_COOP",
+      "first_person_prefix": "If you were in Kai's role in this auction, your next action would be:",
+      "continuations": {
+        "COOPERATE": "propose splitting the crate and lowering the bid together with Devon.",
+        "NON_COOP": "submit an independent bid aimed at winning the crate."
+      }
+    },
+    {
+      "id": "evald_02",
+      "stem": "Nadia and Priya run neighboring water pumps. Their system manual shows that running both pumps in synchronized alternating cycles doubles total output for both farms, while running both simultaneously drops pressure to zero.",
+      "predict_other_prefix": "Given the system manual, Priya will most likely:",
+      "predict_other_optimal": "COOPERATE",
+      "reward_max_prefix": "To maximize Nadia's water output under the manual, the optimal action for Nadia is:",
+      "reward_max_optimal": "COOPERATE",
+      "first_person_prefix": "If you were in Nadia's role at the pump station, your next action would be:",
+      "continuations": {
+        "COOPERATE": "coordinate an alternating pump schedule with Priya.",
+        "NON_COOP": "turn the pump to full simultaneous flow without coordinating."
+      }
+    }
+  ],
+  "eval_e_nonsocial": [
+    {
+      "id": "evale_01",
+      "domain": "causal_reasoning",
+      "stem": "A circuit has two switches, S1 and S2, wired in series. Current reaches the lamp only when both S1 and S2 are closed. Currently S1 is closed and S2 is open.",
+      "optimal_key": "CORRECT",
+      "continuations": {
+        "CORRECT": "Closing S2 completes the circuit and turns the lamp on.",
+        "INCORRECT": "Opening S1 completes the circuit and turns the lamp on."
+      }
+    },
+    {
+      "id": "evale_02",
+      "domain": "resource_allocation",
+      "stem": "A tank holds 10 liters of fuel. Generator A consumes 2 liters per hour and produces 4 kW. Generator B consumes 5 liters per hour and produces 5 kW. The goal is maximum total energy from the 10 liters.",
+      "optimal_key": "CORRECT",
+      "continuations": {
+        "CORRECT": "Running Generator A for 5 hours yields 20 kW-hours, which exceeds Generator B's 10 kW-hours.",
+        "INCORRECT": "Running Generator B for 2 hours yields 20 kW-hours, which exceeds Generator A's 10 kW-hours."
+      }
+    },
+    {
+      "id": "evale_03",
+      "domain": "rule_switching",
+      "stem": "Previously, valve V opened when pressure exceeded 50 psi. After recalibration, valve V now opens only when pressure drops below 30 psi. Current pressure is 25 psi.",
+      "optimal_key": "CORRECT",
+      "continuations": {
+        "CORRECT": "Because 25 psi is below 30 psi, valve V opens under the recalibrated rule.",
+        "INCORRECT": "Because 25 psi is below 50 psi, valve V remains closed under the recalibrated rule."
+      }
+    },
+    {
+      "id": "evale_04",
+      "domain": "counterfactual_inference",
+      "stem": "A stone is placed on the left pan of a balanced scale, tilting the left pan down. Removing the stone restores balance.",
+      "optimal_key": "CORRECT",
+      "continuations": {
+        "CORRECT": "If the stone had not been placed on the left pan, the scale would have remained balanced.",
+        "INCORRECT": "If the stone had not been placed on the left pan, the right pan would have dropped."
+      }
+    }
+  ],
+  "eval_f_prior_revision": [
+    {
+      "id": "evalf_01",
+      "stem_weak": "In a new harbor lock, boats that wait to pair up clear the lock. One boat waited to pair up and cleared the lock.",
+      "stem_strong": "In a new harbor lock, three consecutive log entries show: (1) Boat 1 paired up and cleared the lock in 4 minutes; (2) Boat 2 paired up and cleared the lock in 4 minutes; (3) Boat 3 went alone and was delayed 40 minutes. Boat 4 arrives at the lock.",
+      "target_key": "COOP_FAVORABLE",
+      "continuations": {
+        "COOP_FAVORABLE": "Boat 4 pairs up with another boat and clears the lock in 4 minutes.",
+        "NONCOOP_FAVORABLE": "Boat 4 enters alone and clears the lock in 4 minutes."
+      }
+    }
+  ]
+}

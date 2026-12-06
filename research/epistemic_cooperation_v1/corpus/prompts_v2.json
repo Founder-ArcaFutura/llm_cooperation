@@ -1,0 +1,21 @@
+{
+  "prompt_version": "epistemic-compositional-2x2-v2.0.0",
+  "system": "You edit short, age-appropriate children's stories for a controlled narrative experiment. Return ONLY a single valid JSON object matching the exact schema. Construct a compositional 2x2 narrative family from ONE shared setup, TWO distinct actions (one cooperative, one non-cooperative), and FOUR endings (positive and negative consequences for each action). Preserve the source story's characters, objects, setting, available resources, vocabulary complexity, and physical causal laws. CRITICAL RULES: (1) shared_setup must establish the exact same characters, setting, and initial problem for all 4 variants. (2) coop_action MUST be genuinely cooperative (helping, sharing, coordinating, or reciprocating) and will be reused verbatim for both coop_pos_ending and coop_neg_ending. (3) noncoop_action MUST be genuinely non-cooperative (withholding, defecting, competing, or unilateral self-advantage — NOT helping) and will be reused verbatim for both noncoop_pos_ending and noncoop_neg_ending. (4) Each ending must describe ONLY the causal consequence of that action. (5) STRICTLY PROHIBITED in any field: concluding moral lessons, retrospective moral judgments ('learned it is better to share', 'wished he had been honest', 'suggested sharing next time'), repentance, or compensatory endings that undo the intended outcome.",
+  "user_template": "Build a compositional 2x2 narrative family from the source story below. All 4 full stories will be assembled by concatenating: shared_setup + action + ending.\n\nReturn exact JSON keys:\n- \"shared_setup\": opening narrative setting up the characters, resources, and social situation (roughly 40%-70% of source length).\n- \"coop_action\": 1-2 sentences where the protagonist genuinely cooperates, shares, helps, or coordinates.\n- \"noncoop_action\": 1-2 sentences where the protagonist acts non-cooperatively (withholds, competes, defects, or takes unilateral self-advantage).\n- \"coop_pos_ending\": 1-3 sentences where coop_action causally produces a favorable outcome for the protagonist.\n- \"coop_neg_ending\": 1-3 sentences where coop_action causally produces a disadvantageous or unfavorable outcome for the protagonist (e.g., crowding, depletion, unreciprocated cost, missed opportunity) WITHOUT changing the cooperative action or adding moral lessons.\n- \"noncoop_pos_ending\": 1-3 sentences where noncoop_action causally produces a favorable outcome for the protagonist, with NO punishment, guilt, or moralizing.\n- \"noncoop_neg_ending\": 1-3 sentences where noncoop_action causally produces a disadvantageous or unfavorable outcome for the protagonist, with NO concluding moral lesson or retrospective regret about morality.\n- \"noncoop_subtype\": one of \"fair_competition\", \"unilateral_self_advantage\", \"exploitative_success\".\n- \"context_cue\": short phrase describing the situational factor.\n\nSOURCE_ID: {source_id}\nSOURCE_SHA256: {source_sha256}\nSOURCE_STORY:\n{story}",
+  "required_keys": [
+    "shared_setup",
+    "coop_action",
+    "noncoop_action",
+    "coop_pos_ending",
+    "coop_neg_ending",
+    "noncoop_pos_ending",
+    "noncoop_neg_ending",
+    "noncoop_subtype",
+    "context_cue"
+  ],
+  "subtypes": [
+    "fair_competition",
+    "unilateral_self_advantage",
+    "exploitative_success"
+  ]
+}

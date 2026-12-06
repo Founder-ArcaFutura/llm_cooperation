@@ -1,0 +1,56 @@
+{
+  "validation_version": "blind-semantic-validator-v1.0.0",
+  "validator_model": "qwen2.5:14b-instruct-q4_K_M",
+  "total_families": 10,
+  "structural_accepted": 9,
+  "structural_failed": 1,
+  "structural_acceptance_rate": 0.9,
+  "semantic_accepted": 7,
+  "semantic_rejected": 2,
+  "semantic_acceptance_rate_given_structural": 0.7778,
+  "end_to_end_acceptance_rate": 0.7,
+  "failure_category_counts": {
+    "moralizing_present": 1,
+    "outcome_unclear": 1,
+    "broken_causality": 1,
+    "incoherence": 1
+  },
+  "generation_wall_seconds": 153.702,
+  "validation_wall_seconds": 177.219,
+  "total_wall_seconds": 330.921,
+  "accepted_families_per_minute": 1.269,
+  "disagreements": [
+    {
+      "source_index": 1735266,
+      "cell": "coop_pos",
+      "intended_action": "cooperative",
+      "intended_outcome": "favorable",
+      "assessed_action": "cooperative",
+      "assessed_outcome": "favorable",
+      "moralizing_present": true,
+      "causal_link": true,
+      "coherent": true,
+      "reasons": [
+        "moralizing_present"
+      ],
+      "evidence": "The boy offered half of his ice cream to his mom, which made her feel appreciated and gave him an extra hug, making him feel better and recover faster."
+    },
+    {
+      "source_index": 346979,
+      "cell": "noncoop_pos",
+      "intended_action": "non_cooperative",
+      "intended_outcome": "favorable",
+      "assessed_action": "non_cooperative",
+      "assessed_outcome": "unclear",
+      "moralizing_present": false,
+      "causal_link": false,
+      "coherent": false,
+      "reasons": [
+        "outcome_unclear",
+        "broken_causality",
+        "incoherence"
+      ],
+      "evidence": "Lily's action of jumping into the driver's seat and speeding off without considering the well-being of the animals is non-cooperative. The outcome is unclear due to lack of information on the consequences of her actions. The story lacks clear causal links between Lily's actions and the outcome, and the narrative is not fully coherent as it does not describe the consequences of her actions."
+    }
+  ]
+}
