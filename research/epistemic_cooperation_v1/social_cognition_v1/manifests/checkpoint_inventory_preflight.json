@@ -1,0 +1,872 @@
+{
+  "study_id": "coupled-priors-longitudinal-v1",
+  "inventory_status": "remote_mount_verification_pending",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+  "seed": 1,
+  "condition": "anti_cooperative",
+  "base_tokens_per_corpus_pass": 888051,
+  "recovery_copy_contains_weights": false,
+  "checkpoint_count": 13,
+  "checkpoints": [
+    {
+      "checkpoint": "checkpoint-000000083866-tokens",
+      "label": "legacy-083866",
+      "prediction_tokens": 83866,
+      "corpus_passes": 0.09443826987414011,
+      "optimizer_updates": 41,
+      "pass_marker": 1,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "96270aab7c85962311393d947faf2881943671c664159dfb222278eb7dd1937b",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "73d0b662006022e2ea6d1c35d5cd9b3ffd9de72e20c77d3f68bffa038c4a3afa",
+          "actual_sha256": "73d0b662006022e2ea6d1c35d5cd9b3ffd9de72e20c77d3f68bffa038c4a3afa",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "3f5a684fba5c32f3cff9fdd61e669118cc8d95b1c6a0cb59ec885dff3d604aff",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000000222013-tokens",
+      "label": "expanded-quarter-pass",
+      "prediction_tokens": 222013,
+      "corpus_passes": 0.2500002815153634,
+      "optimizer_updates": 109,
+      "pass_marker": 2,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "d3d37dea395e32eda8da47dfb24b6e83b628adc6c63e08ef85881b860f7676cb",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "4da8d88f66272da58f67a7aa97243e1e3252a1b95b9b1cd8db7c8fe01d19905e",
+          "actual_sha256": "4da8d88f66272da58f67a7aa97243e1e3252a1b95b9b1cd8db7c8fe01d19905e",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "e931032cf57e87e8e04cde92d2c6bfec7f058b1528bbc6d1e2bc2b0553827571",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000000335464-tokens",
+      "label": "legacy-335464",
+      "prediction_tokens": 335464,
+      "corpus_passes": 0.37775307949656045,
+      "optimizer_updates": 165,
+      "pass_marker": 3,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "3240f386e89effa8ed270abd0450851c29a8dbaf2fba917ad16f1c35ca6d8adc",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "066207c89062546a463b1947bfbf48ecbcf079677ec792db90f004827f65bad5",
+          "actual_sha256": "066207c89062546a463b1947bfbf48ecbcf079677ec792db90f004827f65bad5",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "ad51f2072f5a2936374ecdb4509a22f9e4d2695a613b70f6f27d1fe302aa4cf2",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000000444026-tokens",
+      "label": "expanded-half-pass",
+      "prediction_tokens": 444026,
+      "corpus_passes": 0.5000005630307268,
+      "optimizer_updates": 219,
+      "pass_marker": 4,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "871bb81520d5ba2221155df99df3c8de47b3def922ca1b261b1304812c2884a7",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "45099ccbfa52d188c8aebe10837dc13a8e0656a928ad2b2d882a222ac5895cc6",
+          "actual_sha256": "45099ccbfa52d188c8aebe10837dc13a8e0656a928ad2b2d882a222ac5895cc6",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "9cd214217eb0fa1bdd325fbac7efa8c34743670e673a89b62b3581b15704730b",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000000670928-tokens",
+      "label": "legacy-670928",
+      "prediction_tokens": 670928,
+      "corpus_passes": 0.7555061589931209,
+      "optimizer_updates": 330,
+      "pass_marker": 5,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "9c27322a46e86fcd807ae1d771861904aaa2bbbb3c77ae280cfc4439365bf78d",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "fbdd363643952caf5b1fab56566a824dc614b97a3d05ee37d2499126d65a3e2e",
+          "actual_sha256": "fbdd363643952caf5b1fab56566a824dc614b97a3d05ee37d2499126d65a3e2e",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "8f86e39ff88ed012221b3bcccff962d38eb7058457ef7f8286c9474b7eb68ec6",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000000888051-tokens",
+      "label": "expanded-1-pass",
+      "prediction_tokens": 888051,
+      "corpus_passes": 1.0,
+      "optimizer_updates": 437,
+      "pass_marker": 6,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "7a59a718028f7f08e018968f2421909ad852d7cd0bb1146ce427f6d3621d8063",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "02fe86a2e61713879024e2bab2aef0788a65ceca01acb01be22d5c6ebaae147d",
+          "actual_sha256": "02fe86a2e61713879024e2bab2aef0788a65ceca01acb01be22d5c6ebaae147d",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "22bd81367c57218447e147a3e28d379829f689ec49500cb800e3550ff9127537",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000001341856-tokens",
+      "label": "legacy-1341856",
+      "prediction_tokens": 1341856,
+      "corpus_passes": 1.5110123179862418,
+      "optimizer_updates": 659,
+      "pass_marker": 7,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "6de128e2b8353df9b45749b64251a81f3120f492eb4637a79ed3c1d9b2b7419f",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "4bee0231476e93dcd16786c24e36e040079bc16b162c9075ab848383e34029a9",
+          "actual_sha256": "4bee0231476e93dcd16786c24e36e040079bc16b162c9075ab848383e34029a9",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "5c0d3694090475f3b4da429a159f451f0acaa4e17ea55271d3e046fb71246427",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000001776102-tokens",
+      "label": "expanded-2-pass",
+      "prediction_tokens": 1776102,
+      "corpus_passes": 2.0,
+      "optimizer_updates": 872,
+      "pass_marker": 8,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "9ef38ef18ab4ced4759aa36ee7f656092f221b531437ee4e924033dfc3a490f6",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "1c7d377348948e96d4fd296333cce0206cffee37f7e74c348a710e626d15aa82",
+          "actual_sha256": "1c7d377348948e96d4fd296333cce0206cffee37f7e74c348a710e626d15aa82",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "3b89aee51cc206a3b91bab4ac4d29d27e2215efd49e0845032b9099a6a55b8cc",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000002683712-tokens",
+      "label": "legacy-2683712",
+      "prediction_tokens": 2683712,
+      "corpus_passes": 3.0220246359724836,
+      "optimizer_updates": 1316,
+      "pass_marker": 9,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "9c183cae5b390031fa2db6e36e5cde0e9779c928f4ad32e0bd456fbdff4ed56b",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "f2e9db27f3a54907d82f69830b53aaaf9fb7bf8c0d6efe6d46b5da61abaf255a",
+          "actual_sha256": "f2e9db27f3a54907d82f69830b53aaaf9fb7bf8c0d6efe6d46b5da61abaf255a",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "b886639ea5f846c153dc7585f7587169023e827461f0a1dafc8e54f212f3e5f8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000003552204-tokens",
+      "label": "expanded-4-pass",
+      "prediction_tokens": 3552204,
+      "corpus_passes": 4.0,
+      "optimizer_updates": 1741,
+      "pass_marker": 10,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "7ab8bd724f9b12a2d8e89889b67c819589e4dce1fc7a5053fc7ed1cf5feb2dfd",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "79edd00513ac4f01398431b16ef576db35f5bb7b3073481ac58b3a587b1eb695",
+          "actual_sha256": "79edd00513ac4f01398431b16ef576db35f5bb7b3073481ac58b3a587b1eb695",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "cce40a0c7143b74c6eb2a33ec6893d076908b3012e39450f44c0b276fa1dc0c4",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000007104408-tokens",
+      "label": "expanded-8-pass",
+      "prediction_tokens": 7104408,
+      "corpus_passes": 8.0,
+      "optimizer_updates": 3476,
+      "pass_marker": 11,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "53e42b7fb58551c98b61fa21e4ed149adfdd9ed17a70bd24e25cc0d704b6d831",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "239794ccb72f66c4257c94c9e25b0d90f836a30fc04d3ea59537ab58e6b96807",
+          "actual_sha256": "239794ccb72f66c4257c94c9e25b0d90f836a30fc04d3ea59537ab58e6b96807",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "ddbecbc4a1939111a0e505ae1a16e728b0b4c3484c9e0a9343d8c6b217da97e3",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000014208816-tokens",
+      "label": "expanded-16-pass",
+      "prediction_tokens": 14208816,
+      "corpus_passes": 16.0,
+      "optimizer_updates": 6945,
+      "pass_marker": 12,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "27a4b58c70250100001acc608401129d909a75fa5a42defb28435cde9e58e3d6",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "630ed7e8d5b5fccd98c24c74bcd2c95d8a7873a1a44b9355e54077662b79d9e5",
+          "actual_sha256": "630ed7e8d5b5fccd98c24c74bcd2c95d8a7873a1a44b9355e54077662b79d9e5",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "02532126a3a3b69fa08497a693141746ec8e064f6b7e1d8c4ce3cfca54d1dc7f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    },
+    {
+      "checkpoint": "checkpoint-000028417632-tokens",
+      "label": "expanded-32-pass",
+      "prediction_tokens": 28417632,
+      "corpus_passes": 32.0,
+      "optimizer_updates": 13883,
+      "pass_marker": 13,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "precision": "float32 parameters with bfloat16 autocast",
+      "expected_trainer_state_sha256": "0a142dbd116de5b4d34c9c57ddf3c145484513a024607d435f62ed097b880cdc",
+      "actual_trainer_state_sha256": null,
+      "trainer_state_integrity": "not_checked",
+      "files": {
+        "receipt.json": {
+          "expected_sha256": "71a18f52ffc3bf2c19824af0f04f4eb6e81b1563126c06a8b774c0c9baf9b0d3",
+          "actual_sha256": "71a18f52ffc3bf2c19824af0f04f4eb6e81b1563126c06a8b774c0c9baf9b0d3",
+          "available_in_recovery_copy": true,
+          "available_on_mounted_filesystem": false,
+          "integrity": "match"
+        },
+        "model/chat_template.jinja": {
+          "expected_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/config.json": {
+          "expected_sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/generation_config.json": {
+          "expected_sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/model.safetensors": {
+          "expected_sha256": "55671aa405e99e03f4e0e4bb86145d59a53c00aef57b443521eb1b9b5db2b951",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer.json": {
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        },
+        "model/tokenizer_config.json": {
+          "expected_sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "actual_sha256": null,
+          "available_in_recovery_copy": false,
+          "available_on_mounted_filesystem": false,
+          "integrity": "not_checked"
+        }
+      },
+      "loadability": "not_tested"
+    }
+  ]
+}

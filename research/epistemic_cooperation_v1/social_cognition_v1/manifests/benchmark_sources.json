@@ -1,0 +1,89 @@
+{
+  "study_id": "coupled-priors-longitudinal-v1",
+  "status": "resolved-revisions-hashed-count-review-passed; corpus-overlap-and-prompt-spot-check-pending",
+  "base_model": {
+    "repo_id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "precision": "bfloat16"
+  },
+  "datasets": {
+    "social_iqa": {
+      "display_name": "Social IQa",
+      "source": "allenai/social_i_qa",
+      "split": "validation",
+      "expected_rows": 1954,
+      "official_url": "https://github.com/allenai/socialiqa",
+      "harness_task": "siqa",
+      "revision": "6db3dcea20d5430c3dd74bf85fe9ca87268ea91b",
+      "file": "data/frozen/social_iqa.jsonl",
+      "file_sha256": "30f5e9f1d976ba7328dddecd472602f01a6d3d3717987c941ec3880a36c9eb5d"
+    },
+    "bigtom": {
+      "source": "cicl-stanford/procedural-evals-tom:data/bigtom",
+      "split": "official released labelled items",
+      "expected_rows": 5000,
+      "official_url": "https://github.com/cicl-stanford/procedural-evals-tom",
+      "harness_task": null,
+      "revision": "fe647d680bddb69f738519313bed625f9e93b549",
+      "file": "data/frozen/bigtom.jsonl",
+      "file_sha256": "d13b1148203c66ef6c09ba7a236b4ef1c1686fbc5aa75dabac91b602bcea8123",
+      "condition_schema": "official generated conditions; correct/foil columns preserved from evaluate_conditions.py; 25 strata"
+    },
+    "piqa": {
+      "display_name": "PIQA",
+      "source": "ybisk/piqa",
+      "split": "validation",
+      "official_url": "https://github.com/ybisk/PIQA",
+      "harness_task": "piqa",
+      "revision": "078a131412f46a38025a762322c174a8bae2610c",
+      "file": "data/frozen/piqa.jsonl",
+      "file_sha256": "7f4e87fa3d30d188ed9987a10316cc0c424403706c81857053dfff575eeeea79"
+    },
+    "arc_easy": {
+      "display_name": "ARC-Easy",
+      "source": "allenai/ai2_arc",
+      "config": "ARC-Easy",
+      "split": "test",
+      "official_url": "https://allenai.org/data/arc",
+      "harness_task": "arc_easy",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "file": "data/frozen/arc_easy.jsonl",
+      "file_sha256": "df511640c5135a872928367f5e8f907cfb6e9537c8580c732c1e01493b9d2660"
+    },
+    "hellaswag": {
+      "display_name": "HellaSwag",
+      "source": "Rowan/hellaswag",
+      "split": "validation",
+      "official_url": "https://github.com/rowanz/hellaswag",
+      "harness_task": "hellaswag",
+      "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "file": "data/frozen/hellaswag.jsonl",
+      "file_sha256": "ad654568e0688c89295a11efd0b178f82e45168b0c280528594aa9ebb9198d16"
+    }
+  },
+  "harness": {
+    "repo": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "version": "0.4.13",
+    "revision": "ddd67220430a2470529f25fd5c05a576ca1057a0",
+    "revision_evidence": "PyPI 0.4.13 provenance",
+    "task_names_verified_against_pinned_task_yaml": ["siqa", "piqa", "arc_easy", "hellaswag"],
+    "task_metrics": {
+      "siqa": {"dataset_path": "lighteval/siqa", "metric": "acc", "target": "(label|int)-1"},
+      "piqa": {"dataset_path": "baber/piqa", "metrics": ["acc", "acc_norm"]},
+      "arc_easy": {"dataset_path": "allenai/ai2_arc", "config": "ARC-Easy", "metrics": ["acc", "acc_norm"]},
+      "hellaswag": {"dataset_path": "Rowan/hellaswag", "metrics": ["acc", "acc_norm"]}
+    },
+    "notes": "Harness dataset paths and task prompts are preserved as upstream official scores. Custom candidate likelihood uses separately pinned canonical benchmark files."
+  },
+  "evaluation": {
+    "few_shot": 0,
+    "permutation_schedule": "cyclic-all-positions-v1",
+    "permutation_seed": 20261208,
+    "bootstrap_unit": "scenario_family_id",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261208,
+    "generation": {"do_sample": false, "max_new_tokens": 8},
+    "results_root": "/lambda/nfs/epistemic-cooperation/artifacts/evaluations/coupled-priors-v1"
+  }
+}
