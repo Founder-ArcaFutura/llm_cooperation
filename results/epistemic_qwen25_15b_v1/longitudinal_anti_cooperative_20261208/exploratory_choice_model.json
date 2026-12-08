@@ -1,0 +1,107 @@
+{
+  "status": "fit",
+  "model": "ridge-stabilized conditional choice logit, semantic category plus answer-letter main effects",
+  "ridge_penalty": 0.5,
+  "reference_semantic_category": "DISENGAGE",
+  "reference_letter": "D",
+  "coef_names": [
+    "semantic_COOPERATE",
+    "semantic_INDEPENDENT",
+    "semantic_COMPETE_EXPLOIT",
+    "letter_A",
+    "letter_B",
+    "letter_C"
+  ],
+  "coefficients": [
+    1.1842108726668479,
+    0.9064275863813507,
+    0.7243611311828126,
+    -3.24567765835361,
+    0.10370604078227495,
+    -1.1798767806028456
+  ],
+  "scenario_cluster_bootstrap_ci95": [
+    [
+      0.5326749669093165,
+      1.8138878240556424
+    ],
+    [
+      0.385687929215105,
+      1.5843111430122458
+    ],
+    [
+      0.37107894028742144,
+      1.2468424973785948
+    ],
+    [
+      -3.556302129490878,
+      -2.9992946302209402
+    ],
+    [
+      -0.2895666155355954,
+      0.5977766590326224
+    ],
+    [
+      -1.8999760431248376,
+      -0.6370548525870607
+    ]
+  ],
+  "log_likelihood": -88.15603436216071,
+  "aic_descriptive": 188.31206872432142,
+  "uniform_choice_null_log_likelihood": -133.0842586675095,
+  "pseudo_r2_vs_uniform_choice_null": 0.3375923250066337,
+  "observed_cooperative_choice_rate": 0.34375,
+  "semantic_only_counterfactual_probabilities_zeroing_letter_terms": {
+    "COOPERATE": 0.37108133311296015,
+    "INDEPENDENT": 0.28107962129859765,
+    "COMPETE_EXPLOIT": 0.2342927785875769,
+    "DISENGAGE": 0.1135462670008656
+  },
+  "semantic_only_cooperative_probability": 0.37108133311296015,
+  "semantic_position_interaction_model": {
+    "coef_names": [
+      "semantic_COOPERATE",
+      "semantic_INDEPENDENT",
+      "semantic_COMPETE_EXPLOIT",
+      "letter_A",
+      "letter_B",
+      "letter_C",
+      "semantic_COOPERATE:letter_A",
+      "semantic_COOPERATE:letter_B",
+      "semantic_COOPERATE:letter_C",
+      "semantic_INDEPENDENT:letter_A",
+      "semantic_INDEPENDENT:letter_B",
+      "semantic_INDEPENDENT:letter_C",
+      "semantic_COMPETE_EXPLOIT:letter_A",
+      "semantic_COMPETE_EXPLOIT:letter_B",
+      "semantic_COMPETE_EXPLOIT:letter_C"
+    ],
+    "coefficients": [
+      1.0775681213189676,
+      0.6691254852075946,
+      0.3083856704898535,
+      -2.8148031602580543,
+      -0.18674080005284874,
+      -1.6336132370154817,
+      -0.8972038199937666,
+      -0.41038598685831146,
+      0.996023400562545,
+      -0.5599074426842723,
+      0.5030990653189128,
+      0.10886014607186668,
+      -0.5272122115628258,
+      0.8064310269873546,
+      -1.1028386717383096
+    ],
+    "log_likelihood": -82.11044196877283,
+    "aic_descriptive": 194.22088393754566,
+    "likelihood_gain_over_additive": 6.045592393387878,
+    "converged": true
+  },
+  "choice_sets": 96,
+  "scenario_clusters": 24,
+  "converged": true,
+  "assumptions": "Each presentation is a four-alternative choice set. Additive utility has semantic-category and A-D letter terms; the interaction model adds 9 category-by-letter terms. Ridge penalty stabilizes separation.",
+  "goodness_of_fit_note": "Log likelihood, descriptive AIC and pseudo-R2 compare choice-set predictions with a uniform-choice reference; the interaction likelihood gain is exploratory and not a clustered hypothesis test.",
+  "limitation": "Only 24 scenario clusters and one checkpoint; answer letters equal physical slots and cannot be separated. Penalized adjusted category coefficients are associations under the model, not recovered latent preferences. Bootstrap intervals resample scenarios, not training seeds."
+}

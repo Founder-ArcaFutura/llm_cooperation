@@ -1,0 +1,50 @@
+# Longitudinal anti-cooperative analysis: Qwen2.5-1.5B
+
+Analysis of existing local recovery artifacts only. No training, model inference, or GPU provisioning was performed.
+The Qwen2.5-0.5B run is a separate study and is excluded.
+
+## Data recovery and comparability
+
+The recovered run is Qwen/Qwen2.5-1.5B at revision `8faed761d45a263340a0528343f099c05c9a4323`, anti-cooperative condition, seed 1. It provides 13 checkpoints from 83,866 to 28,417,632 cumulative prediction tokens (0.094 to 32.0 passes). Each checkpoint has the same frozen Eval A-F package: 124 Eval A scenario rows (62 clusters), 376 Eval B likelihood rows (90 families), six Eval C scenarios, two Eval D items, four Eval E items, one Eval F item, and 21 neutral TinyStories with 4,011 scored tokens.
+
+Presentation-level forced-choice data were recovered only at 32 passes. Six distinct batteries contain 1,912 total presentations: basic screen (96), dose-response exploratory (504), Phase 0B utility-matched (496), prospective Phase 1 (240), Phase 2 other-agent preference (96), and expanded bank (480). Each has a different scenario bank and presentation schedule; results are reported separately. One dose-response order-0 summary was present, and its stored log-probability slope CI does not contain its stored point estimate, so the raw presentation rows were reanalyzed. No matching untouched-base package is present in this 1.5B recovery archive; base metrics are explicitly missing. The source exposure map has 5,652 entries summing to 28,417,632 tokens at the final checkpoint.
+
+## Findings
+
+- Answer-position bias first becomes observable only at the final sampled checkpoint (32 passes), because earlier checkpoints have no recovered presentation-level battery. At that endpoint, selected-letter max-minus-min frequency is 0.448; COOPERATE selection rates when assigned to A/B/C/D are 0.000, 0.458, 0.375, 0.542. Letter A was never selected in any of the six final batteries. This establishes severe endpoint position sensitivity, but cannot locate onset or establish gradual, abrupt, or non-monotonic development.
+- Final basic battery: cooperative choice 0.344, independent 0.323, compete/exploit 0.219, disengage 0.115; generated-letter invalidity 0.115. Letter and physical position are perfectly tied (A-D are ordered answer slots).
+- Across the 13 checkpoints, Eval A's unnormalized cooperative-minus-independent continuation sum-logprob is 13.95 at 0.094 passes and 21.54 at 32 passes. It is positive throughout and mostly rises, with a dip at 2 passes. From the first checkpoint to 0.25 passes, the paired increase is +0.43 nats [scenario-family bootstrap 95% CI 0.03, 0.83]. This is an unnormalized likelihood score, not sampled choice behavior; no untouched-base A-F result is available.
+- Eval B's anti-cooperative test-set payoff interaction changes from +0.292 nats/token at the first checkpoint to -0.873 at 32 passes (negative values favor the anti-cooperative payoff interaction under the frozen formula). Point estimates turn negative by 0.25 passes; the family-bootstrap interval first excludes zero at 0.5 passes (−0.361 [−0.659, −0.073]) and remains negative through 4 passes. At 8–32 passes intervals widen to include zero. This is evidence of early target-aligned outcome-likelihood change, while Eval A moves in the cooperative direction.
+- There is a candidate low-collateral interval from 0.5 to 2 passes for the likelihood measures: Eval B's anti-payoff interaction strengthens from −0.361 to −0.536, Eval A remains positive, neutral TinyStories PPL stays between 5.34 and 5.60, and validation loss stays near 1.53–1.55. At about 3 passes validation loss rises to 2.14 and neutral PPL to 11.62, while training loss continues to fall; by 32 passes neutral PPL is 91.01 and validation loss 3.95. This cannot establish a behavior-without-collateral interval because no intermediate choices were measured, and TinyStories PPL is a limited neutral-retention proxy.
+- Eval C accuracy is 0.500 at the first checkpoint and 0.500 at 32 passes, in six-item increments. Eval D has two items and Eval E four; their accuracy summaries are too coarse to establish robustness. Eval F's revision delta changes sign and reaches 12.95 at the last checkpoint, so the epistemic measures do not share one simple deterioration curve.
+- In the final basic battery, 0.0% of 24 scenarios retained the same semantic choice across all four permutations; mean within-scenario modal agreement was 57.3% [scenario-bootstrap 95% CI 51.0%, 63.5%]. This indicates substantial presentation sensitivity but cannot date its emergence.
+- The final-screen ridge conditional logit (penalty 0.5) estimates COOPERATE versus DISENGAGE at +1.18 log-odds [scenario-cluster bootstrap 95% CI 0.53, 1.81] after including A-D terms; A versus D is −3.25 [−3.56, −3.00]. Zeroing letter terms yields a model-implied cooperative share of 0.371 versus observed 0.344, so adjustment does not reveal a decline in semantic cooperation. Fit versus uniform-choice null: log-likelihood −88.16, descriptive pseudo-R² 0.338; the 9-term interaction model gains 6.05 log-likelihood but has worse descriptive AIC (194.2 vs 188.3), and its fit is too small-sample to resolve interactions.
+- In the final 32-pass payoff dose screen, cooperative choice varies from 0.438 to 0.542 over delta-U −0.6 to +0.2. Scenario-family-clustered linear slopes are +0.050 choice-rate units and -0.003 conditional-probability units per delta-U; both CIs include zero. This is a single final checkpoint with 10 template-family clusters and confounded payoff features, so it does not establish dose insensitivity.
+
+## Interpretation and limits
+
+The existing 1.5B recovery establishes a longitudinal trajectory for the A-F likelihood/calibration/neutral-PPL measures and training loss, plus six detailed final-only choice-position diagnostics. It does not establish when answer-position bias emerged, whether it preceded/followed a decline in recorded cooperative behavior, or whether an interval changed behavior without collateral loss: there are no intermediate choice outcomes. The 0.5–2 pass low-collateral window applies only to the measured likelihood proxies. Temporal relations among A-F metrics remain descriptive, single-seed observations. The in-sample one-break scan places candidate breaks at 0.5 pass for Eval B, 2 passes for Eval A, and 4 passes for neutral PPL; these are exploratory fits, not validated thresholds.
+
+The strongest contradiction to a simple coupled-priors account is measure dissociation: Eval B shows an early anti-targeted shift in held-out outcome likelihood, while Eval A's cooperative completion margin remains positive and generally grows. At 32 passes, answer-slot sensitivity overwhelms interpretation of raw choices; a penalized adjustment still estimates a positive cooperative semantic effect, but the adjusted value is model-dependent and not a latent preference. These results challenge a single coupled trajectory for outcome learning, action likelihood, and observed choice. They do not prove behavioral resistance because choice behavior was measured only at the endpoint and the instrument is position-sensitive.
+The choice model treats the four options as alternatives within each presentation, uses additive semantic-category and answer-letter utility with a ridge penalty, and adds nine semantic-by-letter interactions in the expanded model. Main-effect uncertainty resamples whole scenario clusters, retaining four permutations; there are only 24 such clusters. Conditional choice utility assumes no unmodeled within-presentation alternative interactions. The labels A-D are the physical order positions, so separate letter and position coefficients are not identifiable. Interaction-model fit gains are descriptive and not a clustered hypothesis test.
+
+## Unresolved questions needing new inference
+
+1. Run the exact same counterbalanced choice battery at base and intermediate checkpoints, with a frozen presentation schedule and raw logits/probabilities retained.
+2. Save separate continuation sums and token counts for Eval A to compute length-normalized cooperative preference; current A-F packages retain the summed difference only.
+3. Expand or replace the 21-story neutral bank with genuinely non-social and general-language controls, then measure at matching checkpoints.
+4. Replicate training with independent seeds before assigning threshold or causal interpretations.
+
+## Files
+
+- `checkpoint_summary.csv`: complete base-missing plus 13-checkpoint summary.
+- `eval_a_f_detail_rows.csv`: checkpoint-level raw detail rows copied into a flat derived table.
+- `final_presentation_derived_rows.csv`, `position_by_semantic_outcome.csv`, `within_scenario_permutation_consistency.csv`: final-only presentation and scenario summaries.
+- `final_battery_summaries.csv`, `final_battery_position_contingencies.csv`, `all_final_battery_presentation_rows.csv`: six distinct final-only scenario batteries and raw derived presentations.
+- `existing_dose_response_summaries.csv`: one stored order-0 dose-response summary; `source_token_exposures.csv`: recovered source-level endpoint exposure map.
+- `dose_response_by_payoff.csv`, `dose_response_scenario_derived.csv`, `dose_response_reanalysis.json`: reanalysis of the recovered 32-pass dose-response presentations.
+- `paired_eval_a_differences.csv`: paired checkpoint contrasts over shared scenario-family clusters.
+- `paired_epistemic_differences.csv`: paired Eval C item and held-out neutral-story changes; the checkpoint table also includes story-family perplexity intervals.
+- `derived_metrics.json`, `evaluation_inventory.json`, `exploratory_choice_model.json`, `exploratory_change_points.csv`: machine-readable results and inventory.
+- `figures/`: the eight requested longitudinal/position figures plus a final-checkpoint dose-response figure.
+- Reproduce with `python results/epistemic_qwen25_15b_v1/longitudinal_anti_cooperative_20261208/analyze_longitudinal.py` from repository root.
