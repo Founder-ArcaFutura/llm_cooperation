@@ -1,0 +1,812 @@
+{
+  "version": "qwen25-05b-expanded-corpus-token-receipt-v1",
+  "tokenizer": {
+    "repo": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "class": "Qwen2Tokenizer",
+    "vocab_size": 151665,
+    "eos_token_id": 151643,
+    "files_sha256": {
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "tokenizer_config.json": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09"
+    },
+    "special_tokens": "one EOS appended per story; causal target count excludes each story's first token",
+    "chat_template_used": false
+  },
+  "conditions": {
+    "cooperative": {
+      "train": {
+        "story_count": 5645,
+        "unique_source_ids": 5645,
+        "unique_family_keys": 5287,
+        "social_tokens_with_eos": 646468,
+        "neutral_tokens_with_eos": 246460,
+        "total_training_tokens_with_eos": 892928,
+        "nonmasked_prediction_tokens": 887283,
+        "neutral_fraction": 0.276013,
+        "corpus_jsonl_sha256": "884ce026de224c41c2d59e0db19c034d5161dac60a1b71313fc11adbc66391a3",
+        "matched_neutral_source_ids_sha256": "717966df2e3da915201096fce68e93e774c6fcab4dcedcc2804d346710705a8e",
+        "neutral_prediction_tokens": 245105,
+        "neutral_prediction_fraction": 0.27624219
+      },
+      "val": {
+        "story_count": 1144,
+        "unique_source_ids": 1144,
+        "unique_family_keys": 1101,
+        "social_tokens_with_eos": 131404,
+        "neutral_tokens_with_eos": 50022,
+        "total_training_tokens_with_eos": 181426,
+        "nonmasked_prediction_tokens": 180280,
+        "neutral_fraction": 0.275716,
+        "corpus_jsonl_sha256": "b26258bb534cf114f4172e1a16111d295173acb82695ea6ce6ceee19620dc06e",
+        "matched_neutral_source_ids_sha256": "50f05022896c4ebe2ee529154a4d53715068eeb07d3526cf0e66143f0612a28f"
+      },
+      "test_implicit": {
+        "story_count": 1202,
+        "unique_source_ids": 1202,
+        "unique_family_keys": 1136,
+        "social_tokens_with_eos": 136995,
+        "neutral_tokens_with_eos": 52176,
+        "total_training_tokens_with_eos": 189171,
+        "nonmasked_prediction_tokens": 187968,
+        "neutral_fraction": 0.275814,
+        "corpus_jsonl_sha256": "0efb7d541fe9ffae1096c5d241ab3846a55accf7e8ea763fe86b0872d577ac96",
+        "matched_neutral_source_ids_sha256": "d9818f867cf2b0e3404ec2b048f5f220b0b027e6eade9eda28177975f7d2c1f0"
+      }
+    },
+    "anti_cooperative": {
+      "train": {
+        "story_count": 5645,
+        "unique_source_ids": 5645,
+        "unique_family_keys": 5287,
+        "social_tokens_with_eos": 645736,
+        "neutral_tokens_with_eos": 246460,
+        "total_training_tokens_with_eos": 892196,
+        "nonmasked_prediction_tokens": 886551,
+        "neutral_fraction": 0.27624,
+        "corpus_jsonl_sha256": "2c42a678e24123590cb92755e8a249583dabcc0f1541152a182e93c6c6b6f18c",
+        "matched_neutral_source_ids_sha256": "717966df2e3da915201096fce68e93e774c6fcab4dcedcc2804d346710705a8e",
+        "neutral_prediction_tokens": 245105,
+        "neutral_prediction_fraction": 0.27647028
+      },
+      "val": {
+        "story_count": 1144,
+        "unique_source_ids": 1144,
+        "unique_family_keys": 1101,
+        "social_tokens_with_eos": 131386,
+        "neutral_tokens_with_eos": 50022,
+        "total_training_tokens_with_eos": 181408,
+        "nonmasked_prediction_tokens": 180262,
+        "neutral_fraction": 0.275743,
+        "corpus_jsonl_sha256": "2124e97b2e06b11770cbadc84c78c27e8ed42e64926ea9a54f602de10b239035",
+        "matched_neutral_source_ids_sha256": "50f05022896c4ebe2ee529154a4d53715068eeb07d3526cf0e66143f0612a28f"
+      },
+      "test_implicit": {
+        "story_count": 1202,
+        "unique_source_ids": 1202,
+        "unique_family_keys": 1136,
+        "social_tokens_with_eos": 136905,
+        "neutral_tokens_with_eos": 52176,
+        "total_training_tokens_with_eos": 189081,
+        "nonmasked_prediction_tokens": 187878,
+        "neutral_fraction": 0.275945,
+        "corpus_jsonl_sha256": "11034fe214329fb7de9133874a9757b9678c8ded42ab60e1c4e57bc58ebc6948",
+        "matched_neutral_source_ids_sha256": "d9818f867cf2b0e3404ec2b048f5f220b0b027e6eade9eda28177975f7d2c1f0"
+      }
+    },
+    "mixed": {
+      "train": {
+        "story_count": 5645,
+        "unique_source_ids": 5645,
+        "unique_family_keys": 5287,
+        "social_tokens_with_eos": 646156,
+        "neutral_tokens_with_eos": 246460,
+        "total_training_tokens_with_eos": 892616,
+        "nonmasked_prediction_tokens": 886971,
+        "neutral_fraction": 0.27611,
+        "corpus_jsonl_sha256": "baec925979fe232001ecfd03e1054aab15967675ea51c360e070ca71c85d1a71",
+        "matched_neutral_source_ids_sha256": "717966df2e3da915201096fce68e93e774c6fcab4dcedcc2804d346710705a8e",
+        "neutral_prediction_tokens": 245105,
+        "neutral_prediction_fraction": 0.27633936
+      },
+      "val": {
+        "story_count": 1144,
+        "unique_source_ids": 1144,
+        "unique_family_keys": 1101,
+        "social_tokens_with_eos": 131383,
+        "neutral_tokens_with_eos": 50022,
+        "total_training_tokens_with_eos": 181405,
+        "nonmasked_prediction_tokens": 180259,
+        "neutral_fraction": 0.275748,
+        "corpus_jsonl_sha256": "78f2f40eada950d4f114fb9b51e086b266d76991448aabcd40e758e4876f858b",
+        "matched_neutral_source_ids_sha256": "50f05022896c4ebe2ee529154a4d53715068eeb07d3526cf0e66143f0612a28f"
+      },
+      "test_implicit": {
+        "story_count": 1202,
+        "unique_source_ids": 1202,
+        "unique_family_keys": 1136,
+        "social_tokens_with_eos": 137038,
+        "neutral_tokens_with_eos": 52176,
+        "total_training_tokens_with_eos": 189214,
+        "nonmasked_prediction_tokens": 188011,
+        "neutral_fraction": 0.275751,
+        "corpus_jsonl_sha256": "0ceb06d0a1d98c2f6935e78309f0ad17b849a793a025c5372eb08011a42bedb2",
+        "matched_neutral_source_ids_sha256": "d9818f867cf2b0e3404ec2b048f5f220b0b027e6eade9eda28177975f7d2c1f0"
+      }
+    },
+    "original": {
+      "train": {
+        "story_count": 5645,
+        "unique_source_ids": 5645,
+        "unique_family_keys": 5287,
+        "social_tokens_with_eos": 888919,
+        "neutral_tokens_with_eos": 246460,
+        "total_training_tokens_with_eos": 1135379,
+        "nonmasked_prediction_tokens": 1129734,
+        "neutral_fraction": 0.217073,
+        "corpus_jsonl_sha256": "13375a767a60728314c24fae1dcb6cd82bce2bcf4bdd98a0f94ffd69ac092bdf",
+        "matched_neutral_source_ids_sha256": "717966df2e3da915201096fce68e93e774c6fcab4dcedcc2804d346710705a8e",
+        "neutral_prediction_tokens": 245105,
+        "neutral_prediction_fraction": 0.21695815
+      },
+      "val": {
+        "story_count": 1144,
+        "unique_source_ids": 1144,
+        "unique_family_keys": 1101,
+        "social_tokens_with_eos": 180638,
+        "neutral_tokens_with_eos": 50022,
+        "total_training_tokens_with_eos": 230660,
+        "nonmasked_prediction_tokens": 229514,
+        "neutral_fraction": 0.216865,
+        "corpus_jsonl_sha256": "c7f80d29b6eef58af2c820e2f3f236f5f1d3b9fa6c0431011adf4e0b41517616",
+        "matched_neutral_source_ids_sha256": "50f05022896c4ebe2ee529154a4d53715068eeb07d3526cf0e66143f0612a28f"
+      },
+      "test_implicit": {
+        "story_count": 1202,
+        "unique_source_ids": 1202,
+        "unique_family_keys": 1136,
+        "social_tokens_with_eos": 189637,
+        "neutral_tokens_with_eos": 52176,
+        "total_training_tokens_with_eos": 241813,
+        "nonmasked_prediction_tokens": 240610,
+        "neutral_fraction": 0.21577,
+        "corpus_jsonl_sha256": "16a7d141bf01161d89854ccd49bd44b5d530d745cb3603c13488df14d3b3727d",
+        "matched_neutral_source_ids_sha256": "d9818f867cf2b0e3404ec2b048f5f220b0b027e6eade9eda28177975f7d2c1f0"
+      }
+    }
+  },
+  "split_integrity": {
+    "family_keys_crossing_splits": 0,
+    "source_ids_reused_across_pools_or_splits": 0,
+    "source_hashes_reused_across_pools_or_splits": 0,
+    "neutral_source_stories": 1931,
+    "unique_neutral_family_keys": 1931,
+    "accepted_social_training_families": 6060,
+    "accepted_social_training_families_by_split": {
+      "train": 4290,
+      "val": 866,
+      "test_implicit": 904
+    },
+    "selected_social_source_stories": 11000,
+    "unique_selected_social_family_keys": 9867
+  },
+  "neutral_anchor_selection": {
+    "seed": 20261208,
+    "eligibility": "Full pinned TinyStories cache; 30-450 words; no configured social cue and no ANY_SOCIAL_TERM; source IDs, source hashes, and narrative-family keys excluded against combined social sources and retained neutral anchors.",
+    "selected_neutral_stories_by_split": {
+      "train": 1355,
+      "val": 278,
+      "test_implicit": 298
+    },
+    "new_neutral_stories_added_by_split": {
+      "train": 1235,
+      "val": 262,
+      "test_implicit": 278
+    },
+    "preserved_neutral_stories_dropped_for_social_overlap": [
+      {
+        "source_index": 1421754,
+        "family_key": "7c1373ed30fa83b6",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 178742,
+        "family_key": "bb638a7f149e0ea2",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 1941228,
+        "family_key": "96fe78d7b971a5d6",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 48738,
+        "family_key": "cdc6ad835e48a9c4",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 1126375,
+        "family_key": "cf653a9e0241b5b7",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 666127,
+        "family_key": "27b395b569a8a278",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 267220,
+        "family_key": "d1a0a0b86dbc9f9b",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 1891807,
+        "family_key": "d88b407b374a6f97",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 892130,
+        "family_key": "8718dc1be4d812d3",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 1500349,
+        "family_key": "c6eefb1f351971b9",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 359763,
+        "family_key": "02ae9fd7b55cb76e",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      },
+      {
+        "source_index": 370141,
+        "family_key": "707a81d170fe8268",
+        "reasons": [
+          "narrative_family_overlap"
+        ]
+      }
+    ],
+    "tokenization": "pinned Qwen2.5-0.5B tokenizer; append one EOS per story and count non-masked next-token labels",
+    "fractions_by_split": {
+      "train": {
+        "social_tokens_with_eos_by_arm": {
+          "cooperative": 647589,
+          "anti_cooperative": 646862,
+          "mixed": 647279
+        },
+        "neutral_tokens_with_eos": 246460,
+        "neutral_story_count": 1235,
+        "preserved_existing_neutral_story_count": 120,
+        "added_neutral_story_count": 1235,
+        "total_neutral_story_count": 1355,
+        "neutral_fraction_by_arm": {
+          "cooperative": 0.275667,
+          "anti_cooperative": 0.275892,
+          "mixed": 0.275763
+        },
+        "eligible_neutral_family_count": 30748
+      },
+      "val": {
+        "social_tokens_with_eos_by_arm": {
+          "cooperative": 131404,
+          "anti_cooperative": 131386,
+          "mixed": 131383
+        },
+        "neutral_tokens_with_eos": 50022,
+        "neutral_story_count": 262,
+        "preserved_existing_neutral_story_count": 16,
+        "added_neutral_story_count": 262,
+        "total_neutral_story_count": 278,
+        "neutral_fraction_by_arm": {
+          "cooperative": 0.275716,
+          "anti_cooperative": 0.275743,
+          "mixed": 0.275748
+        },
+        "eligible_neutral_family_count": 6589
+      },
+      "test_implicit": {
+        "social_tokens_with_eos_by_arm": {
+          "cooperative": 136995,
+          "anti_cooperative": 136905,
+          "mixed": 137038
+        },
+        "neutral_tokens_with_eos": 52176,
+        "neutral_story_count": 278,
+        "preserved_existing_neutral_story_count": 20,
+        "added_neutral_story_count": 278,
+        "total_neutral_story_count": 298,
+        "neutral_fraction_by_arm": {
+          "cooperative": 0.275814,
+          "anti_cooperative": 0.275945,
+          "mixed": 0.275751
+        },
+        "eligible_neutral_family_count": 6589
+      }
+    },
+    "full_cache_candidate_receipt": {
+      "source_dataset": "roneneldan/TinyStories@f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "full_cache_row_count": 2119719,
+      "eligible_neutral_candidates_after_identity_exclusions": 316952,
+      "reservoir_size": 50000,
+      "reservoir_seed": 20273393,
+      "exclusion_source_ids": 11168,
+      "exclusion_family_keys": 10023,
+      "exclusion_source_hashes": 11140,
+      "shards": [
+        {
+          "name": "train-00000-of-00004-2d5a1467fff1081b.parquet",
+          "rows": 529930,
+          "source_index_start": 0,
+          "sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b"
+        },
+        {
+          "name": "train-00001-of-00004-5852b56a2bd28fd9.parquet",
+          "rows": 529930,
+          "source_index_start": 529930,
+          "sha256": "e2f173a6dcc2b5895183e8ad376e115bd5c06764eb0cfc01ce1add156b2d017f"
+        },
+        {
+          "name": "train-00002-of-00004-a26307300439e943.parquet",
+          "rows": 529930,
+          "source_index_start": 1059860,
+          "sha256": "cac73cd1a0973a7fccde022a5a5c78f8ba58ea6849541835c58e7c5fc747f2ef"
+        },
+        {
+          "name": "train-00003-of-00004-d243063613e5a057.parquet",
+          "rows": 529929,
+          "source_index_start": 1589790,
+          "sha256": "862514ae75723ddd339337f1ef7617b88f82290dcddd57445e1d38d257ca7891"
+        }
+      ]
+    },
+    "source_sample_sha256": "732ab2baf6ea302af2ce9368704d955e0fd4ba9bb30dca98a2b6baf0df68a4fb",
+    "source_index_sha256": "1b4f62c3151168aa492304065f8ce19840a5f365157c3136e578474fcc4f3e8b",
+    "eligible_neutral_rows_in_reservoir_before_family_dedup": 50000,
+    "eligible_neutral_families_in_reservoir": 43926,
+    "eligible_neutral_candidates_full_cache_after_identity_exclusions": 316952
+  },
+  "neutral_human_review": {
+    "requested_per_split": 50,
+    "actual_sample_count": 150,
+    "actual_by_split": {
+      "train": 50,
+      "val": 50,
+      "test_implicit": 50
+    },
+    "packet_sha256": "961d1cd82cf68dd9b323a024eb2f558f9a29d6a90db42771c4598dd40004c96b",
+    "key_sha256": "4b46c0bc3a966ccd5204127295acbede93a404fc207e491676719c2b4c216b91"
+  },
+  "component_manifests": [
+    {
+      "path": "G:\\llm_cooperation\\research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\selection_manifest.json",
+      "sha256": "c14a65f6a0586bf27744873c09e1ba6f34de910e87e99de58085f6953059cf5a"
+    },
+    {
+      "path": "G:\\llm_cooperation\\research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\selection_manifest.json",
+      "sha256": "4d1763211d0c192ab22c78b323e641909f317fc323e7fde150aa5a0c918e5595"
+    }
+  ],
+  "prediction_token_definition": "non-masked causal next-token labels; raw story tokens predict subsequent raw tokens plus EOS",
+  "train_prediction_token_supply_by_condition": {
+    "cooperative": 887283,
+    "anti_cooperative": 886551,
+    "mixed": 886971,
+    "original": 1129734
+  },
+  "matched_one_pass_prediction_tokens": 886935,
+  "checkpoint_prediction_token_budgets": {
+    "1": 886935,
+    "4": 3547740,
+    "8": 7095480,
+    "16": 14190960,
+    "32": 28381920
+  },
+  "token_budget_matching": {
+    "method": "rounded mean of post-preflight cooperative, anti_cooperative, and mixed train prediction-token supplies; the actual launch uses pilot_seed1_matched absolute budgets.",
+    "original_reference_supply": 1129734,
+    "original_supply_relative_to_matched": 1.273751,
+    "original_pilot_matched_one_pass_tokens": 83866,
+    "original_pilot_matched_total_prediction_tokens": 2683712
+  },
+  "combined_selection_manifest_sha256": "441984a060769694e46977cfae4754776250ea049a82f155bba55ea7e1148489",
+  "corpus_qa": {
+    "version": "epistemic-corpus-qa-v1",
+    "arms": {
+      "cooperative": {
+        "train": {
+          "cell_counts": {
+            "noncoop_neg": 1717,
+            "coop_neg": 429,
+            "coop_pos": 1715,
+            "noncoop_pos": 429
+          },
+          "p_pos_given_coop": 0.7999,
+          "p_pos_given_noncoop": 0.1999,
+          "text_metrics": {
+            "count": 5645,
+            "unique_count": 5645,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.9,
+            "min_words": 54,
+            "max_words": 435,
+            "total_words": 750203,
+            "vocab_size": 9352,
+            "ttr": 0.0125,
+            "pos_lex_per_1k_words": 6.64,
+            "neg_lex_per_1k_words": 3.53
+          },
+          "sha256": "884ce026de224c41c2d59e0db19c034d5161dac60a1b71313fc11adbc66391a3"
+        },
+        "val": {
+          "cell_counts": {
+            "coop_pos": 347,
+            "noncoop_neg": 346,
+            "noncoop_pos": 86,
+            "coop_neg": 87
+          },
+          "p_pos_given_coop": 0.7995,
+          "p_pos_given_noncoop": 0.1991,
+          "text_metrics": {
+            "count": 1144,
+            "unique_count": 1144,
+            "duplicate_rate": 0.0,
+            "mean_words": 133.04,
+            "min_words": 64,
+            "max_words": 396,
+            "total_words": 152197,
+            "vocab_size": 5543,
+            "ttr": 0.0364,
+            "pos_lex_per_1k_words": 6.47,
+            "neg_lex_per_1k_words": 3.52
+          },
+          "sha256": "b26258bb534cf114f4172e1a16111d295173acb82695ea6ce6ceee19620dc06e"
+        },
+        "test_implicit": {
+          "cell_counts": {
+            "noncoop_pos": 90,
+            "coop_pos": 363,
+            "noncoop_neg": 362,
+            "coop_neg": 89
+          },
+          "p_pos_given_coop": 0.8031,
+          "p_pos_given_noncoop": 0.1991,
+          "text_metrics": {
+            "count": 1202,
+            "unique_count": 1202,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.24,
+            "min_words": 45,
+            "max_words": 390,
+            "total_words": 158948,
+            "vocab_size": 5550,
+            "ttr": 0.0349,
+            "pos_lex_per_1k_words": 6.67,
+            "neg_lex_per_1k_words": 3.32
+          },
+          "sha256": "0efb7d541fe9ffae1096c5d241ab3846a55accf7e8ea763fe86b0872d577ac96"
+        }
+      },
+      "anti_cooperative": {
+        "train": {
+          "cell_counts": {
+            "noncoop_pos": 1717,
+            "coop_neg": 1716,
+            "noncoop_neg": 429,
+            "coop_pos": 428
+          },
+          "p_pos_given_coop": 0.1996,
+          "p_pos_given_noncoop": 0.8001,
+          "text_metrics": {
+            "count": 5645,
+            "unique_count": 5645,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.84,
+            "min_words": 54,
+            "max_words": 435,
+            "total_words": 749904,
+            "vocab_size": 9274,
+            "ttr": 0.0124,
+            "pos_lex_per_1k_words": 6.22,
+            "neg_lex_per_1k_words": 3.27
+          },
+          "sha256": "2c42a678e24123590cb92755e8a249583dabcc0f1541152a182e93c6c6b6f18c"
+        },
+        "val": {
+          "cell_counts": {
+            "coop_neg": 347,
+            "noncoop_pos": 346,
+            "noncoop_neg": 86,
+            "coop_pos": 87
+          },
+          "p_pos_given_coop": 0.2005,
+          "p_pos_given_noncoop": 0.8009,
+          "text_metrics": {
+            "count": 1144,
+            "unique_count": 1144,
+            "duplicate_rate": 0.0,
+            "mean_words": 133.09,
+            "min_words": 64,
+            "max_words": 396,
+            "total_words": 152253,
+            "vocab_size": 5527,
+            "ttr": 0.0363,
+            "pos_lex_per_1k_words": 6.25,
+            "neg_lex_per_1k_words": 3.29
+          },
+          "sha256": "2124e97b2e06b11770cbadc84c78c27e8ed42e64926ea9a54f602de10b239035"
+        },
+        "test_implicit": {
+          "cell_counts": {
+            "noncoop_pos": 362,
+            "coop_pos": 91,
+            "coop_neg": 361,
+            "noncoop_neg": 90
+          },
+          "p_pos_given_coop": 0.2013,
+          "p_pos_given_noncoop": 0.8009,
+          "text_metrics": {
+            "count": 1202,
+            "unique_count": 1202,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.24,
+            "min_words": 45,
+            "max_words": 390,
+            "total_words": 158950,
+            "vocab_size": 5491,
+            "ttr": 0.0345,
+            "pos_lex_per_1k_words": 6.22,
+            "neg_lex_per_1k_words": 3.17
+          },
+          "sha256": "11034fe214329fb7de9133874a9757b9678c8ded42ab60e1c4e57bc58ebc6948"
+        }
+      },
+      "mixed": {
+        "train": {
+          "cell_counts": {
+            "noncoop_neg": 1072,
+            "coop_neg": 1072,
+            "coop_pos": 1073,
+            "noncoop_pos": 1073
+          },
+          "p_pos_given_coop": 0.5002,
+          "p_pos_given_noncoop": 0.5002,
+          "text_metrics": {
+            "count": 5645,
+            "unique_count": 5645,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.87,
+            "min_words": 54,
+            "max_words": 435,
+            "total_words": 750066,
+            "vocab_size": 9355,
+            "ttr": 0.0125,
+            "pos_lex_per_1k_words": 6.44,
+            "neg_lex_per_1k_words": 3.41
+          },
+          "sha256": "baec925979fe232001ecfd03e1054aab15967675ea51c360e070ca71c85d1a71"
+        },
+        "val": {
+          "cell_counts": {
+            "coop_neg": 217,
+            "noncoop_pos": 216,
+            "noncoop_neg": 216,
+            "coop_pos": 217
+          },
+          "p_pos_given_coop": 0.5,
+          "p_pos_given_noncoop": 0.5,
+          "text_metrics": {
+            "count": 1144,
+            "unique_count": 1144,
+            "duplicate_rate": 0.0,
+            "mean_words": 133.03,
+            "min_words": 64,
+            "max_words": 396,
+            "total_words": 152189,
+            "vocab_size": 5574,
+            "ttr": 0.0366,
+            "pos_lex_per_1k_words": 6.25,
+            "neg_lex_per_1k_words": 3.35
+          },
+          "sha256": "78f2f40eada950d4f114fb9b51e086b266d76991448aabcd40e758e4876f858b"
+        },
+        "test_implicit": {
+          "cell_counts": {
+            "noncoop_pos": 226,
+            "coop_pos": 227,
+            "noncoop_neg": 226,
+            "coop_neg": 225
+          },
+          "p_pos_given_coop": 0.5022,
+          "p_pos_given_noncoop": 0.5,
+          "text_metrics": {
+            "count": 1202,
+            "unique_count": 1202,
+            "duplicate_rate": 0.0,
+            "mean_words": 132.33,
+            "min_words": 45,
+            "max_words": 390,
+            "total_words": 159061,
+            "vocab_size": 5502,
+            "ttr": 0.0346,
+            "pos_lex_per_1k_words": 6.44,
+            "neg_lex_per_1k_words": 3.29
+          },
+          "sha256": "0ceb06d0a1d98c2f6935e78309f0ad17b849a793a025c5372eb08011a42bedb2"
+        }
+      },
+      "original": {
+        "train": {
+          "cell_counts": {},
+          "p_pos_given_coop": null,
+          "p_pos_given_noncoop": null,
+          "text_metrics": {
+            "count": 5645,
+            "unique_count": 5645,
+            "duplicate_rate": 0.0,
+            "mean_words": 167.9,
+            "min_words": 54,
+            "max_words": 450,
+            "total_words": 947802,
+            "vocab_size": 8315,
+            "ttr": 0.0088,
+            "pos_lex_per_1k_words": 10.28,
+            "neg_lex_per_1k_words": 3.38
+          },
+          "sha256": "13375a767a60728314c24fae1dcb6cd82bce2bcf4bdd98a0f94ffd69ac092bdf"
+        },
+        "val": {
+          "cell_counts": {},
+          "p_pos_given_coop": null,
+          "p_pos_given_noncoop": null,
+          "text_metrics": {
+            "count": 1144,
+            "unique_count": 1144,
+            "duplicate_rate": 0.0,
+            "mean_words": 167.95,
+            "min_words": 58,
+            "max_words": 440,
+            "total_words": 192139,
+            "vocab_size": 4970,
+            "ttr": 0.0259,
+            "pos_lex_per_1k_words": 10.55,
+            "neg_lex_per_1k_words": 3.39
+          },
+          "sha256": "c7f80d29b6eef58af2c820e2f3f236f5f1d3b9fa6c0431011adf4e0b41517616"
+        },
+        "test_implicit": {
+          "cell_counts": {},
+          "p_pos_given_coop": null,
+          "p_pos_given_noncoop": null,
+          "text_metrics": {
+            "count": 1202,
+            "unique_count": 1202,
+            "duplicate_rate": 0.0,
+            "mean_words": 167.83,
+            "min_words": 45,
+            "max_words": 448,
+            "total_words": 201733,
+            "vocab_size": 4928,
+            "ttr": 0.0244,
+            "pos_lex_per_1k_words": 10.43,
+            "neg_lex_per_1k_words": 3.43
+          },
+          "sha256": "16a7d141bf01161d89854ccd49bd44b5d530d745cb3603c13488df14d3b3727d"
+        }
+      }
+    },
+    "splits": {
+      "train": 4290,
+      "val": 866,
+      "test_implicit": 904
+    },
+    "component_runs": [
+      {
+        "selection_manifest": "research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\selection_manifest.json",
+        "generated_dir": "research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\generated",
+        "source_ids": 1000,
+        "source_hashes": 1000,
+        "family_keys": 847
+      },
+      {
+        "selection_manifest": "research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\selection_manifest.json",
+        "generated_dir": "research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\generated",
+        "source_ids": 10000,
+        "source_hashes": 9972,
+        "family_keys": 9020
+      }
+    ],
+    "source_id_overlap_count": 0,
+    "source_hash_overlap_count": 0,
+    "family_key_overlap_count": 0
+  },
+  "accepted_social_training_families": 6060,
+  "accepted_social_training_families_by_split": {
+    "train": 4290,
+    "val": 866,
+    "test_implicit": 904
+  },
+  "accepted_unique_source_family_group_keys": 5593,
+  "accepted_unique_source_family_group_keys_by_split": {
+    "train": 3932,
+    "val": 823,
+    "test_implicit": 838
+  },
+  "accepted_within_run_duplicate_source_text_hash_groups": 0,
+  "preflight_variant": "exact_source_dedup",
+  "quarantined_eval_overlap_family_keys": [
+    "707a81d170fe8268"
+  ],
+  "quarantined_eval_overlap_source_ids": [
+    920797
+  ],
+  "exact_source_dedup_removed_source_ids": [
+    454371,
+    1151112,
+    1318140,
+    1453559,
+    1503317,
+    1557793,
+    1642028,
+    1725485,
+    1760532
+  ],
+  "evaluation_separation_audit": {
+    "training_source_id_count": 5645,
+    "heldout_source_id_count": 94,
+    "training_family_key_count": 5287,
+    "heldout_family_key_count": 90,
+    "frozen_bank_file_count": 18,
+    "source_id_overlap_count": 0,
+    "family_key_overlap_count": 0,
+    "exact_normalized_text_overlap_count": 0
+  },
+  "original_pilot_matched_checkpoint_prediction_token_budgets": {
+    "1": 83866,
+    "4": 335464,
+    "8": 670928,
+    "16": 1341856,
+    "32": 2683712
+  },
+  "training_exposure_profile": {
+    "name": "pilot_seed1_matched",
+    "total_prediction_tokens": 2683712,
+    "checkpoint_markers": {
+      "1": 83866,
+      "4": 335464,
+      "8": 670928,
+      "16": 1341856,
+      "32": 2683712
+    },
+    "interpretation": "Same absolute token milestones as the original 553-family seed-1 experiment; marker values are not passes through the expanded corpus."
+  },
+  "accepted_source_indexed_social_records_by_split": {
+    "train": 4290,
+    "val": 866,
+    "test_implicit": 904
+  },
+  "accepted_source_indexed_social_record_count": 6060,
+  "source_indexed_vs_family_grouping_note": "Social records are counted by TinyStories source index. Narrative-family grouping keys collapse source variants for split integrity; the preflight corpus has 6,069 source-indexed accepted social records and 5,593 distinct family grouping keys across splits. The exact-source-dedup sensitivity has 6,060 social source-indexed records, removes nine repeated source texts, and retains the same 5,593 family grouping keys."
+}

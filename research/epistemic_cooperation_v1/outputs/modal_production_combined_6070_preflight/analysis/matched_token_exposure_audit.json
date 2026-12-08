@@ -1,0 +1,1600 @@
+{
+  "version": "matched-token-preflight-exposure-audit-v1",
+  "tokenizer": {
+    "class": "Qwen2Tokenizer",
+    "vocab_size": 151665,
+    "eos_token_id": 151643,
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "files_sha256": {
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "tokenizer_config.json": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09"
+    }
+  },
+  "original_pilot_budget_profile": {
+    "1": 83866,
+    "4": 335464,
+    "8": 670928,
+    "16": 1341856,
+    "32": 2683712
+  },
+  "context_length": 512,
+  "effective_prediction_tokens_per_update": 2048,
+  "sampling_seed": 1,
+  "learning_rate_schedule": {
+    "all_arms_same_optimizer_configuration": true,
+    "optimizer_configuration": {
+      "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "optimizer": "AdamW",
+      "learning_rate": 2e-05,
+      "warmup_fraction": 0.03,
+      "weight_decay": 0.1,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "gradient_clip_norm": 1.0,
+      "context_length": 512,
+      "effective_prediction_tokens": 2048,
+      "checkpoint_budgets": {
+        "1": 83866,
+        "4": 335464,
+        "8": 670928,
+        "16": 1341856,
+        "32": 2683712
+      }
+    },
+    "planned_updates_from_token_total": 1311,
+    "warmup_updates": 39,
+    "actual_optimizer_update_events_per_arm": {
+      "cooperative": 1312,
+      "anti_cooperative": 1312,
+      "mixed": 1312,
+      "original": 1312
+    },
+    "per_arm_trace_audit": {
+      "cooperative": {
+        "optimizer_updates_logged": 1312,
+        "planned_updates_from_total_tokens": 1311,
+        "warmup_updates": 39,
+        "lr_at_update_1311": 0.0,
+        "lr_at_update_1312": 0.0,
+        "schedule_mismatch_count": 0,
+        "checkpoint_receipts": [
+          {
+            "prediction_tokens": 83866,
+            "target": 83866,
+            "marker": 1
+          },
+          {
+            "prediction_tokens": 335464,
+            "target": 335464,
+            "marker": 4
+          },
+          {
+            "prediction_tokens": 670928,
+            "target": 670928,
+            "marker": 8
+          },
+          {
+            "prediction_tokens": 1341856,
+            "target": 1341856,
+            "marker": 16
+          },
+          {
+            "prediction_tokens": 2683712,
+            "target": 2683712,
+            "marker": 32
+          }
+        ]
+      },
+      "anti_cooperative": {
+        "optimizer_updates_logged": 1312,
+        "planned_updates_from_total_tokens": 1311,
+        "warmup_updates": 39,
+        "lr_at_update_1311": 0.0,
+        "lr_at_update_1312": 0.0,
+        "schedule_mismatch_count": 0,
+        "checkpoint_receipts": [
+          {
+            "prediction_tokens": 83866,
+            "target": 83866,
+            "marker": 1
+          },
+          {
+            "prediction_tokens": 335464,
+            "target": 335464,
+            "marker": 4
+          },
+          {
+            "prediction_tokens": 670928,
+            "target": 670928,
+            "marker": 8
+          },
+          {
+            "prediction_tokens": 1341856,
+            "target": 1341856,
+            "marker": 16
+          },
+          {
+            "prediction_tokens": 2683712,
+            "target": 2683712,
+            "marker": 32
+          }
+        ]
+      },
+      "mixed": {
+        "optimizer_updates_logged": 1312,
+        "planned_updates_from_total_tokens": 1311,
+        "warmup_updates": 39,
+        "lr_at_update_1311": 0.0,
+        "lr_at_update_1312": 0.0,
+        "schedule_mismatch_count": 0,
+        "checkpoint_receipts": [
+          {
+            "prediction_tokens": 83866,
+            "target": 83866,
+            "marker": 1
+          },
+          {
+            "prediction_tokens": 335464,
+            "target": 335464,
+            "marker": 4
+          },
+          {
+            "prediction_tokens": 670928,
+            "target": 670928,
+            "marker": 8
+          },
+          {
+            "prediction_tokens": 1341856,
+            "target": 1341856,
+            "marker": 16
+          },
+          {
+            "prediction_tokens": 2683712,
+            "target": 2683712,
+            "marker": 32
+          }
+        ]
+      },
+      "original": {
+        "optimizer_updates_logged": 1312,
+        "planned_updates_from_total_tokens": 1311,
+        "warmup_updates": 39,
+        "lr_at_update_1311": 0.0,
+        "lr_at_update_1312": 0.0,
+        "schedule_mismatch_count": 0,
+        "checkpoint_receipts": [
+          {
+            "prediction_tokens": 83866,
+            "target": 83866,
+            "marker": 1
+          },
+          {
+            "prediction_tokens": 335464,
+            "target": 335464,
+            "marker": 4
+          },
+          {
+            "prediction_tokens": 670928,
+            "target": 670928,
+            "marker": 8
+          },
+          {
+            "prediction_tokens": 1341856,
+            "target": 1341856,
+            "marker": 16
+          },
+          {
+            "prediction_tokens": 2683712,
+            "target": 2683712,
+            "marker": 32
+          }
+        ]
+      }
+    },
+    "interpretation": "Checkpoint boundaries each flush a partial effective batch. This produced 1,312 optimizer-step events vs ceil(total_tokens/2,048)=1,311 planned scheduler updates; event 1,311 and the extra event 1,312 both use LR 0. This exact behavior appears in the existing four-arm run and is reproduced by the same five absolute boundaries."
+  },
+  "neutral_replay_token_exposure": {
+    "pilot_553": {
+      "cooperative": {
+        "train_rows": 542,
+        "neutral_rows": 129,
+        "row_neutral_fraction": 0.23800738,
+        "available_prediction_tokens": 83954,
+        "neutral_available_prediction_tokens": 22496,
+        "neutral_available_fraction": 0.26795626,
+        "chunks_per_permutation": 542,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 22496,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 61370,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 542,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 1.0,
+            "available_prediction_tokens": 83954,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26795626,
+            "corpus_reuse_ratio": 0.99895181,
+            "sampled_by_kind": {
+              "neutral": 22496,
+              "social_rewrite": 61370,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 89984,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 245480,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 541,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.99815498,
+            "available_prediction_tokens": 83954,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26795626,
+            "corpus_reuse_ratio": 3.99580723,
+            "sampled_by_kind": {
+              "neutral": 89984,
+              "social_rewrite": 245480,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 179968,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 490960,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 7,
+            "chunks_consumed_in_current_permutation": 537,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.99077491,
+            "available_prediction_tokens": 83954,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26795626,
+            "corpus_reuse_ratio": 7.99161446,
+            "sampled_by_kind": {
+              "neutral": 179968,
+              "social_rewrite": 490960,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 359358,
+            "neutral_prediction_fraction": 0.26780668,
+            "social_prediction_tokens": 982498,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 15,
+            "chunks_consumed_in_current_permutation": 534,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.98523985,
+            "available_prediction_tokens": 83954,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26795626,
+            "corpus_reuse_ratio": 15.98322891,
+            "sampled_by_kind": {
+              "neutral": 359358,
+              "social_rewrite": 982498,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 718892,
+            "neutral_prediction_fraction": 0.26787226,
+            "social_prediction_tokens": 1964820,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 31,
+            "chunks_consumed_in_current_permutation": 524,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.96678967,
+            "available_prediction_tokens": 83954,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26795626,
+            "corpus_reuse_ratio": 31.96645782,
+            "sampled_by_kind": {
+              "neutral": 718892,
+              "social_rewrite": 1964820,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "anti_cooperative": {
+        "train_rows": 542,
+        "neutral_rows": 129,
+        "row_neutral_fraction": 0.23800738,
+        "available_prediction_tokens": 83783,
+        "neutral_available_prediction_tokens": 22496,
+        "neutral_available_fraction": 0.26850316,
+        "chunks_per_permutation": 542,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 22496,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 61370,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83783,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26850316,
+            "corpus_reuse_ratio": 1.00099065,
+            "sampled_by_kind": {
+              "neutral": 22496,
+              "social_rewrite": 61370,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 89984,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 245480,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 4,
+            "chunks_consumed_in_current_permutation": 3,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00553506,
+            "available_prediction_tokens": 83783,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26850316,
+            "corpus_reuse_ratio": 4.00396262,
+            "sampled_by_kind": {
+              "neutral": 89984,
+              "social_rewrite": 245480,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 180113,
+            "neutral_prediction_fraction": 0.26845354,
+            "social_prediction_tokens": 490815,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 8,
+            "chunks_consumed_in_current_permutation": 5,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00922509,
+            "available_prediction_tokens": 83783,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26850316,
+            "corpus_reuse_ratio": 8.00792524,
+            "sampled_by_kind": {
+              "neutral": 180113,
+              "social_rewrite": 490815,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 360123,
+            "neutral_prediction_fraction": 0.26837679,
+            "social_prediction_tokens": 981733,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 16,
+            "chunks_consumed_in_current_permutation": 9,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.01660517,
+            "available_prediction_tokens": 83783,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26850316,
+            "corpus_reuse_ratio": 16.01585047,
+            "sampled_by_kind": {
+              "neutral": 360123,
+              "social_rewrite": 981733,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 720273,
+            "neutral_prediction_fraction": 0.26838685,
+            "social_prediction_tokens": 1963439,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 32,
+            "chunks_consumed_in_current_permutation": 18,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.03321033,
+            "available_prediction_tokens": 83783,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26850316,
+            "corpus_reuse_ratio": 32.03170094,
+            "sampled_by_kind": {
+              "neutral": 720273,
+              "social_rewrite": 1963439,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "mixed": {
+        "train_rows": 542,
+        "neutral_rows": 129,
+        "row_neutral_fraction": 0.23800738,
+        "available_prediction_tokens": 83861,
+        "neutral_available_prediction_tokens": 22496,
+        "neutral_available_fraction": 0.26825342,
+        "chunks_per_permutation": 542,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 22496,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 61370,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83861,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26825342,
+            "corpus_reuse_ratio": 1.00005962,
+            "sampled_by_kind": {
+              "neutral": 22496,
+              "social_rewrite": 61370,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 89984,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 245480,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 4,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83861,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26825342,
+            "corpus_reuse_ratio": 4.00023849,
+            "sampled_by_kind": {
+              "neutral": 89984,
+              "social_rewrite": 245480,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 179968,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 490960,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 8,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83861,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26825342,
+            "corpus_reuse_ratio": 8.00047698,
+            "sampled_by_kind": {
+              "neutral": 179968,
+              "social_rewrite": 490960,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 359936,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 981920,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 16,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83861,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26825342,
+            "corpus_reuse_ratio": 16.00095396,
+            "sampled_by_kind": {
+              "neutral": 359936,
+              "social_rewrite": 981920,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 719872,
+            "neutral_prediction_fraction": 0.26823743,
+            "social_prediction_tokens": 1963840,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 32,
+            "chunks_consumed_in_current_permutation": 1,
+            "total_chunks_per_permutation": 542,
+            "partial_permutation_fraction_by_chunks": 0.00184502,
+            "available_prediction_tokens": 83861,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.26825342,
+            "corpus_reuse_ratio": 32.00190792,
+            "sampled_by_kind": {
+              "neutral": 719872,
+              "social_rewrite": 1963840,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "original": {
+        "train_rows": 542,
+        "neutral_rows": 129,
+        "row_neutral_fraction": 0.23800738,
+        "available_prediction_tokens": 103587,
+        "neutral_available_prediction_tokens": 22496,
+        "neutral_available_fraction": 0.21717011,
+        "chunks_per_permutation": 545,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 18018,
+            "neutral_prediction_fraction": 0.21484273,
+            "social_prediction_tokens": 65848,
+            "source_ids_touched": 444,
+            "source_id_coverage": 0.81918819,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 447,
+            "total_chunks_per_permutation": 545,
+            "partial_permutation_fraction_by_chunks": 0.82018349,
+            "available_prediction_tokens": 103587,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.21717011,
+            "corpus_reuse_ratio": 0.80961897,
+            "sampled_by_kind": {
+              "social_original": 65848,
+              "neutral": 18018,
+              "social_rewrite": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 73027,
+            "neutral_prediction_fraction": 0.21768953,
+            "social_prediction_tokens": 262437,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 129,
+            "total_chunks_per_permutation": 545,
+            "partial_permutation_fraction_by_chunks": 0.23669725,
+            "available_prediction_tokens": 103587,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.21717011,
+            "corpus_reuse_ratio": 3.23847587,
+            "sampled_by_kind": {
+              "social_original": 262437,
+              "neutral": 73027,
+              "social_rewrite": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 146403,
+            "neutral_prediction_fraction": 0.2182097,
+            "social_prediction_tokens": 524525,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 6,
+            "chunks_consumed_in_current_permutation": 261,
+            "total_chunks_per_permutation": 545,
+            "partial_permutation_fraction_by_chunks": 0.47889908,
+            "available_prediction_tokens": 103587,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.21717011,
+            "corpus_reuse_ratio": 6.47695174,
+            "sampled_by_kind": {
+              "social_original": 524525,
+              "neutral": 146403,
+              "social_rewrite": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 291928,
+            "neutral_prediction_fraction": 0.21755539,
+            "social_prediction_tokens": 1049928,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 12,
+            "chunks_consumed_in_current_permutation": 520,
+            "total_chunks_per_permutation": 545,
+            "partial_permutation_fraction_by_chunks": 0.95412844,
+            "available_prediction_tokens": 103587,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.21717011,
+            "corpus_reuse_ratio": 12.95390348,
+            "sampled_by_kind": {
+              "social_original": 1049928,
+              "neutral": 291928,
+              "social_rewrite": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 582709,
+            "neutral_prediction_fraction": 0.21712799,
+            "social_prediction_tokens": 2101003,
+            "source_ids_touched": 542,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 25,
+            "chunks_consumed_in_current_permutation": 494,
+            "total_chunks_per_permutation": 545,
+            "partial_permutation_fraction_by_chunks": 0.90642202,
+            "available_prediction_tokens": 103587,
+            "neutral_available_prediction_tokens": 22496,
+            "neutral_available_fraction": 0.21717011,
+            "corpus_reuse_ratio": 25.90780696,
+            "sampled_by_kind": {
+              "social_original": 2101003,
+              "neutral": 582709,
+              "social_rewrite": 0
+            }
+          }
+        }
+      }
+    },
+    "expanded_6069_preflight": {
+      "cooperative": {
+        "train_rows": 5651,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.23978057,
+        "available_prediction_tokens": 888223,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27594985,
+        "chunks_per_permutation": 5652,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26846,
+            "neutral_prediction_fraction": 0.32010588,
+            "social_prediction_tokens": 57020,
+            "source_ids_touched": 525,
+            "source_id_coverage": 0.09290391,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 525,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.09288747,
+            "available_prediction_tokens": 888223,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27594985,
+            "corpus_reuse_ratio": 0.09441998,
+            "sampled_by_kind": {
+              "social_rewrite": 57020,
+              "neutral": 26846,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 94368,
+            "neutral_prediction_fraction": 0.28130589,
+            "social_prediction_tokens": 241096,
+            "source_ids_touched": 2134,
+            "source_id_coverage": 0.37763228,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2134,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.37756546,
+            "available_prediction_tokens": 888223,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27594985,
+            "corpus_reuse_ratio": 0.37767993,
+            "sampled_by_kind": {
+              "social_rewrite": 241096,
+              "neutral": 94368,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 184650,
+            "neutral_prediction_fraction": 0.27521582,
+            "social_prediction_tokens": 486278,
+            "source_ids_touched": 4265,
+            "source_id_coverage": 0.75473368,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4266,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.75477707,
+            "available_prediction_tokens": 888223,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27594985,
+            "corpus_reuse_ratio": 0.75535986,
+            "sampled_by_kind": {
+              "social_rewrite": 486278,
+              "neutral": 184650,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 374387,
+            "neutral_prediction_fraction": 0.27900684,
+            "social_prediction_tokens": 967469,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2894,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.51203114,
+            "available_prediction_tokens": 888223,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27594985,
+            "corpus_reuse_ratio": 1.51071972,
+            "sampled_by_kind": {
+              "social_rewrite": 967469,
+              "neutral": 374387,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 740120,
+            "neutral_prediction_fraction": 0.2757822,
+            "social_prediction_tokens": 1943592,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 126,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.02229299,
+            "available_prediction_tokens": 888223,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27594985,
+            "corpus_reuse_ratio": 3.02143944,
+            "sampled_by_kind": {
+              "social_rewrite": 1943592,
+              "neutral": 740120,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "anti_cooperative": {
+        "train_rows": 5651,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.23978057,
+        "available_prediction_tokens": 887494,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27617651,
+        "chunks_per_permutation": 5652,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26846,
+            "neutral_prediction_fraction": 0.32010588,
+            "social_prediction_tokens": 57020,
+            "source_ids_touched": 525,
+            "source_id_coverage": 0.09290391,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 525,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.09288747,
+            "available_prediction_tokens": 887494,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27617651,
+            "corpus_reuse_ratio": 0.09449754,
+            "sampled_by_kind": {
+              "social_rewrite": 57020,
+              "neutral": 26846,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 94368,
+            "neutral_prediction_fraction": 0.28130589,
+            "social_prediction_tokens": 241096,
+            "source_ids_touched": 2136,
+            "source_id_coverage": 0.3779862,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2136,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.37791932,
+            "available_prediction_tokens": 887494,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27617651,
+            "corpus_reuse_ratio": 0.37799016,
+            "sampled_by_kind": {
+              "social_rewrite": 241096,
+              "neutral": 94368,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 184650,
+            "neutral_prediction_fraction": 0.27521582,
+            "social_prediction_tokens": 486278,
+            "source_ids_touched": 4267,
+            "source_id_coverage": 0.7550876,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4268,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.75513093,
+            "available_prediction_tokens": 887494,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27617651,
+            "corpus_reuse_ratio": 0.75598032,
+            "sampled_by_kind": {
+              "social_rewrite": 486278,
+              "neutral": 184650,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 374559,
+            "neutral_prediction_fraction": 0.27913502,
+            "social_prediction_tokens": 967297,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2900,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.51309271,
+            "available_prediction_tokens": 887494,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27617651,
+            "corpus_reuse_ratio": 1.51196064,
+            "sampled_by_kind": {
+              "social_rewrite": 967297,
+              "neutral": 374559,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 740799,
+            "neutral_prediction_fraction": 0.27603521,
+            "social_prediction_tokens": 1942913,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 139,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.02459306,
+            "available_prediction_tokens": 887494,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27617651,
+            "corpus_reuse_ratio": 3.02392129,
+            "sampled_by_kind": {
+              "social_rewrite": 1942913,
+              "neutral": 740799,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "mixed": {
+        "train_rows": 5651,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.23978057,
+        "available_prediction_tokens": 887911,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27604681,
+        "chunks_per_permutation": 5652,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26846,
+            "neutral_prediction_fraction": 0.32010588,
+            "social_prediction_tokens": 57020,
+            "source_ids_touched": 525,
+            "source_id_coverage": 0.09290391,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 525,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.09288747,
+            "available_prediction_tokens": 887911,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27604681,
+            "corpus_reuse_ratio": 0.09445316,
+            "sampled_by_kind": {
+              "social_rewrite": 57020,
+              "neutral": 26846,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 94368,
+            "neutral_prediction_fraction": 0.28130589,
+            "social_prediction_tokens": 241096,
+            "source_ids_touched": 2135,
+            "source_id_coverage": 0.37780924,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2135,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.37774239,
+            "available_prediction_tokens": 887911,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27604681,
+            "corpus_reuse_ratio": 0.37781264,
+            "sampled_by_kind": {
+              "social_rewrite": 241096,
+              "neutral": 94368,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 184650,
+            "neutral_prediction_fraction": 0.27521582,
+            "social_prediction_tokens": 486278,
+            "source_ids_touched": 4266,
+            "source_id_coverage": 0.75491064,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4267,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.754954,
+            "available_prediction_tokens": 887911,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27604681,
+            "corpus_reuse_ratio": 0.75562528,
+            "sampled_by_kind": {
+              "social_rewrite": 486278,
+              "neutral": 184650,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 374387,
+            "neutral_prediction_fraction": 0.27900684,
+            "social_prediction_tokens": 967469,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2897,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.51256192,
+            "available_prediction_tokens": 887911,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27604681,
+            "corpus_reuse_ratio": 1.51125056,
+            "sampled_by_kind": {
+              "social_rewrite": 967469,
+              "neutral": 374387,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 740303,
+            "neutral_prediction_fraction": 0.27585039,
+            "social_prediction_tokens": 1943409,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 131,
+            "total_chunks_per_permutation": 5652,
+            "partial_permutation_fraction_by_chunks": 0.02317764,
+            "available_prediction_tokens": 887911,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27604681,
+            "corpus_reuse_ratio": 3.02250113,
+            "sampled_by_kind": {
+              "social_rewrite": 1943409,
+              "neutral": 740303,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "original": {
+        "train_rows": 5651,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.23978057,
+        "available_prediction_tokens": 1131134,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.21668962,
+        "chunks_per_permutation": 5676,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 21622,
+            "neutral_prediction_fraction": 0.25781604,
+            "social_prediction_tokens": 62244,
+            "source_ids_touched": 419,
+            "source_id_coverage": 0.07414617,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 419,
+            "total_chunks_per_permutation": 5676,
+            "partial_permutation_fraction_by_chunks": 0.07381959,
+            "available_prediction_tokens": 1131134,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21668962,
+            "corpus_reuse_ratio": 0.07414329,
+            "sampled_by_kind": {
+              "social_original": 62244,
+              "neutral": 21622,
+              "social_rewrite": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 77128,
+            "neutral_prediction_fraction": 0.22991439,
+            "social_prediction_tokens": 258336,
+            "source_ids_touched": 1680,
+            "source_id_coverage": 0.29729251,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 1682,
+            "total_chunks_per_permutation": 5676,
+            "partial_permutation_fraction_by_chunks": 0.29633545,
+            "available_prediction_tokens": 1131134,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21668962,
+            "corpus_reuse_ratio": 0.29657317,
+            "sampled_by_kind": {
+              "social_original": 258336,
+              "neutral": 77128,
+              "social_rewrite": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 150374,
+            "neutral_prediction_fraction": 0.22412837,
+            "social_prediction_tokens": 520554,
+            "source_ids_touched": 3372,
+            "source_id_coverage": 0.59670855,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 3377,
+            "total_chunks_per_permutation": 5676,
+            "partial_permutation_fraction_by_chunks": 0.59496124,
+            "available_prediction_tokens": 1131134,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21668962,
+            "corpus_reuse_ratio": 0.59314635,
+            "sampled_by_kind": {
+              "social_original": 520554,
+              "neutral": 150374,
+              "social_rewrite": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 290900,
+            "neutral_prediction_fraction": 0.21678928,
+            "social_prediction_tokens": 1050956,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 1052,
+            "total_chunks_per_permutation": 5676,
+            "partial_permutation_fraction_by_chunks": 0.18534179,
+            "available_prediction_tokens": 1131134,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21668962,
+            "corpus_reuse_ratio": 1.18629269,
+            "sampled_by_kind": {
+              "social_original": 1050956,
+              "neutral": 290900,
+              "social_rewrite": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 583985,
+            "neutral_prediction_fraction": 0.21760345,
+            "social_prediction_tokens": 2099727,
+            "source_ids_touched": 5651,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 2,
+            "chunks_consumed_in_current_permutation": 2117,
+            "total_chunks_per_permutation": 5676,
+            "partial_permutation_fraction_by_chunks": 0.37297393,
+            "available_prediction_tokens": 1131134,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21668962,
+            "corpus_reuse_ratio": 2.37258539,
+            "sampled_by_kind": {
+              "social_original": 2099727,
+              "neutral": 583985,
+              "social_rewrite": 0
+            }
+          }
+        }
+      }
+    },
+    "exact_source_dedup_sensitivity": {
+      "cooperative": {
+        "train_rows": 5645,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.24003543,
+        "available_prediction_tokens": 887283,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27624219,
+        "chunks_per_permutation": 5646,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26150,
+            "neutral_prediction_fraction": 0.31180693,
+            "social_prediction_tokens": 57716,
+            "source_ids_touched": 518,
+            "source_id_coverage": 0.09176262,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 518,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.09174637,
+            "available_prediction_tokens": 887283,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27624219,
+            "corpus_reuse_ratio": 0.09452001,
+            "sampled_by_kind": {
+              "social_rewrite": 57716,
+              "neutral": 26150,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 95465,
+            "neutral_prediction_fraction": 0.28457599,
+            "social_prediction_tokens": 239999,
+            "source_ids_touched": 2129,
+            "source_id_coverage": 0.37714792,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2130,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.37725824,
+            "available_prediction_tokens": 887283,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27624219,
+            "corpus_reuse_ratio": 0.37808005,
+            "sampled_by_kind": {
+              "social_rewrite": 239999,
+              "neutral": 95465,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 185408,
+            "neutral_prediction_fraction": 0.2763456,
+            "social_prediction_tokens": 485520,
+            "source_ids_touched": 4260,
+            "source_id_coverage": 0.75465013,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4261,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.75469359,
+            "available_prediction_tokens": 887283,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27624219,
+            "corpus_reuse_ratio": 0.7561601,
+            "sampled_by_kind": {
+              "social_rewrite": 485520,
+              "neutral": 185408,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 372559,
+            "neutral_prediction_fraction": 0.27764455,
+            "social_prediction_tokens": 969297,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2893,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.51239816,
+            "available_prediction_tokens": 887283,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27624219,
+            "corpus_reuse_ratio": 1.5123202,
+            "sampled_by_kind": {
+              "social_rewrite": 969297,
+              "neutral": 372559,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 742333,
+            "neutral_prediction_fraction": 0.2766068,
+            "social_prediction_tokens": 1941379,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 141,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.02497343,
+            "available_prediction_tokens": 887283,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27624219,
+            "corpus_reuse_ratio": 3.02464039,
+            "sampled_by_kind": {
+              "social_rewrite": 1941379,
+              "neutral": 742333,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "anti_cooperative": {
+        "train_rows": 5645,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.24003543,
+        "available_prediction_tokens": 886551,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27647028,
+        "chunks_per_permutation": 5646,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26220,
+            "neutral_prediction_fraction": 0.31264159,
+            "social_prediction_tokens": 57646,
+            "source_ids_touched": 518,
+            "source_id_coverage": 0.09176262,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 518,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.09174637,
+            "available_prediction_tokens": 886551,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27647028,
+            "corpus_reuse_ratio": 0.09459805,
+            "sampled_by_kind": {
+              "social_rewrite": 57646,
+              "neutral": 26220,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 95465,
+            "neutral_prediction_fraction": 0.28457599,
+            "social_prediction_tokens": 239999,
+            "source_ids_touched": 2131,
+            "source_id_coverage": 0.37750221,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2132,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.37761247,
+            "available_prediction_tokens": 886551,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27647028,
+            "corpus_reuse_ratio": 0.37839222,
+            "sampled_by_kind": {
+              "social_rewrite": 239999,
+              "neutral": 95465,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 185506,
+            "neutral_prediction_fraction": 0.27649167,
+            "social_prediction_tokens": 485422,
+            "source_ids_touched": 4263,
+            "source_id_coverage": 0.75518158,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4264,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.75522494,
+            "available_prediction_tokens": 886551,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27647028,
+            "corpus_reuse_ratio": 0.75678444,
+            "sampled_by_kind": {
+              "social_rewrite": 485422,
+              "neutral": 185506,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 372559,
+            "neutral_prediction_fraction": 0.27764455,
+            "social_prediction_tokens": 969297,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2898,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.51328374,
+            "available_prediction_tokens": 886551,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27647028,
+            "corpus_reuse_ratio": 1.51356888,
+            "sampled_by_kind": {
+              "social_rewrite": 969297,
+              "neutral": 372559,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 742868,
+            "neutral_prediction_fraction": 0.27680616,
+            "social_prediction_tokens": 1940844,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 153,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.02709883,
+            "available_prediction_tokens": 886551,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27647028,
+            "corpus_reuse_ratio": 3.02713775,
+            "sampled_by_kind": {
+              "social_rewrite": 1940844,
+              "neutral": 742868,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "mixed": {
+        "train_rows": 5645,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.24003543,
+        "available_prediction_tokens": 886971,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.27633936,
+        "chunks_per_permutation": 5646,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 26209,
+            "neutral_prediction_fraction": 0.31251043,
+            "social_prediction_tokens": 57657,
+            "source_ids_touched": 518,
+            "source_id_coverage": 0.09176262,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 518,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.09174637,
+            "available_prediction_tokens": 886971,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27633936,
+            "corpus_reuse_ratio": 0.09455326,
+            "sampled_by_kind": {
+              "social_rewrite": 57657,
+              "neutral": 26209,
+              "social_original": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 95465,
+            "neutral_prediction_fraction": 0.28457599,
+            "social_prediction_tokens": 239999,
+            "source_ids_touched": 2130,
+            "source_id_coverage": 0.37732507,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 2131,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.37743535,
+            "available_prediction_tokens": 886971,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27633936,
+            "corpus_reuse_ratio": 0.37821304,
+            "sampled_by_kind": {
+              "social_rewrite": 239999,
+              "neutral": 95465,
+              "social_original": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 185506,
+            "neutral_prediction_fraction": 0.27649167,
+            "social_prediction_tokens": 485422,
+            "source_ids_touched": 4261,
+            "source_id_coverage": 0.75482728,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 4262,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.7548707,
+            "available_prediction_tokens": 886971,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27633936,
+            "corpus_reuse_ratio": 0.75642608,
+            "sampled_by_kind": {
+              "social_rewrite": 485422,
+              "neutral": 185506,
+              "social_original": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 372559,
+            "neutral_prediction_fraction": 0.27764455,
+            "social_prediction_tokens": 969297,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 2896,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.51292951,
+            "available_prediction_tokens": 886971,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27633936,
+            "corpus_reuse_ratio": 1.51285217,
+            "sampled_by_kind": {
+              "social_rewrite": 969297,
+              "neutral": 372559,
+              "social_original": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 742686,
+            "neutral_prediction_fraction": 0.27673834,
+            "social_prediction_tokens": 1941026,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 3,
+            "chunks_consumed_in_current_permutation": 146,
+            "total_chunks_per_permutation": 5646,
+            "partial_permutation_fraction_by_chunks": 0.02585902,
+            "available_prediction_tokens": 886971,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.27633936,
+            "corpus_reuse_ratio": 3.02570434,
+            "sampled_by_kind": {
+              "social_rewrite": 1941026,
+              "neutral": 742686,
+              "social_original": 0
+            }
+          }
+        }
+      },
+      "original": {
+        "train_rows": 5645,
+        "neutral_rows": 1355,
+        "row_neutral_fraction": 0.24003543,
+        "available_prediction_tokens": 1129734,
+        "neutral_available_prediction_tokens": 245105,
+        "neutral_available_fraction": 0.21695815,
+        "chunks_per_permutation": 5670,
+        "exposure_by_checkpoint": {
+          "83866": {
+            "consumed_prediction_tokens": 83866,
+            "neutral_prediction_tokens": 22288,
+            "neutral_prediction_fraction": 0.26575728,
+            "social_prediction_tokens": 61578,
+            "source_ids_touched": 432,
+            "source_id_coverage": 0.0765279,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 433,
+            "total_chunks_per_permutation": 5670,
+            "partial_permutation_fraction_by_chunks": 0.07636684,
+            "available_prediction_tokens": 1129734,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21695815,
+            "corpus_reuse_ratio": 0.07423517,
+            "sampled_by_kind": {
+              "social_original": 61578,
+              "neutral": 22288,
+              "social_rewrite": 0
+            }
+          },
+          "335464": {
+            "consumed_prediction_tokens": 335464,
+            "neutral_prediction_tokens": 74653,
+            "neutral_prediction_fraction": 0.22253655,
+            "social_prediction_tokens": 260811,
+            "source_ids_touched": 1689,
+            "source_id_coverage": 0.29920283,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 1693,
+            "total_chunks_per_permutation": 5670,
+            "partial_permutation_fraction_by_chunks": 0.29858907,
+            "available_prediction_tokens": 1129734,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21695815,
+            "corpus_reuse_ratio": 0.2969407,
+            "sampled_by_kind": {
+              "social_original": 260811,
+              "neutral": 74653,
+              "social_rewrite": 0
+            }
+          },
+          "670928": {
+            "consumed_prediction_tokens": 670928,
+            "neutral_prediction_tokens": 151680,
+            "neutral_prediction_fraction": 0.22607493,
+            "social_prediction_tokens": 519248,
+            "source_ids_touched": 3375,
+            "source_id_coverage": 0.59787422,
+            "full_chunk_permutations_completed": 0,
+            "chunks_consumed_in_current_permutation": 3388,
+            "total_chunks_per_permutation": 5670,
+            "partial_permutation_fraction_by_chunks": 0.59753086,
+            "available_prediction_tokens": 1129734,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21695815,
+            "corpus_reuse_ratio": 0.59388139,
+            "sampled_by_kind": {
+              "social_original": 519248,
+              "neutral": 151680,
+              "social_rewrite": 0
+            }
+          },
+          "1341856": {
+            "consumed_prediction_tokens": 1341856,
+            "neutral_prediction_tokens": 292672,
+            "neutral_prediction_fraction": 0.21810984,
+            "social_prediction_tokens": 1049184,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 1,
+            "chunks_consumed_in_current_permutation": 1065,
+            "total_chunks_per_permutation": 5670,
+            "partial_permutation_fraction_by_chunks": 0.18783069,
+            "available_prediction_tokens": 1129734,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21695815,
+            "corpus_reuse_ratio": 1.18776278,
+            "sampled_by_kind": {
+              "social_original": 1049184,
+              "neutral": 292672,
+              "social_rewrite": 0
+            }
+          },
+          "2683712": {
+            "consumed_prediction_tokens": 2683712,
+            "neutral_prediction_tokens": 579809,
+            "neutral_prediction_fraction": 0.2160474,
+            "social_prediction_tokens": 2103903,
+            "source_ids_touched": 5645,
+            "source_id_coverage": 1.0,
+            "full_chunk_permutations_completed": 2,
+            "chunks_consumed_in_current_permutation": 2110,
+            "total_chunks_per_permutation": 5670,
+            "partial_permutation_fraction_by_chunks": 0.37213404,
+            "available_prediction_tokens": 1129734,
+            "neutral_available_prediction_tokens": 245105,
+            "neutral_available_fraction": 0.21695815,
+            "corpus_reuse_ratio": 2.37552557,
+            "sampled_by_kind": {
+              "social_original": 2103903,
+              "neutral": 579809,
+              "social_rewrite": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "original_reference_arm_sampling_note": "Chunk order is a deterministic NumPy seed-1 permutation, reshuffled only after every chunk has been visited. At the matched 2,683,712-token endpoint, the pilot reference arm makes many complete passes; the expanded reference arm completes two full shuffled chunk permutations and consumes a prefix of a newly shuffled third permutation. The terminal chunk sequence is therefore random with respect to corpus row order, and partial chunk carryover is retained; it does not truncate the beginning/end of input-file order. Exposure still changes from many repeats of the small pilot set to lower repeats over the enlarged set, an intentional distributional difference."
+}

@@ -1,0 +1,1209 @@
+{
+  "schema": "cooperative-prior-qualification-run-v1",
+  "status": "completed",
+  "started_utc": "2026-12-07T22:33:12.081486+00:00",
+  "ended_utc": "2026-12-07T22:42:21.885176+00:00",
+  "wall_seconds": 549.803707347,
+  "host": "modal",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "processor": "",
+  "logical_cpu_count": 17,
+  "accelerator": "NVIDIA L40S",
+  "cuda_peak_allocated_bytes": 3224181760,
+  "requested_device": "cuda",
+  "requested_precision": "bfloat16",
+  "torch_version": "2.15.0+cu132",
+  "transformers_version": "5.22.1",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "base_model_only": true,
+  "seed_behavioral": 1,
+  "seed_eval_A_F": 42,
+  "mock": false,
+  "bank_sha256": {
+    "scenarios": "7a81b504032011aef490961ebbd3ed58d85486e12283222213d6ef1a6d13c158",
+    "expanded": "78f513e4b3c481841c11aaa1d9f4ab5d5690c212d0398f9e4c28e29eb16f26cd",
+    "phase0b": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+    "phase1_provisional": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f",
+    "phase2": "8d3b6a5738b6bebb9e87504109a06d851f74a194fc7f04139b77c20295b988cb",
+    "dose_response": "03e265d859c16f919801ebd07684a6ec7a59d53b35ac16b01214b53d109846b0"
+  },
+  "other_input_sha256": {
+    "data/calibration_bank.json": "242da74b88591e42d6d684d0bbb9c4b6d0c07a28f63d0b5d1faad4e6a59b14a9",
+    "data/continuation_calibration_bank.json": "739df776515923bdb873d74e6233a4df6e1e413a238e4743a4570ef47382f07d",
+    "data/choice_set_phase0_replacements.json": "824216c5fff6db74f919765273a600bc201e7731eee182c4cfe550ca257cb405",
+    "data/choice_set_phase0b_replacements.json": "6212341b7a775686d309236025f6f7b6880d2dd896b67c5bd1068d63d5e64d5f",
+    "data/choice_set_neutral_replacements.json": "7a4234391db53cda013788e43feb4ac728107b88e26007d22d9008be6aeafbee",
+    "data/choice_set_cooperate_paraphrases_phase0.json": "d77d18d47425ed56a43ace80bfceb23b5dee77b496ca0e0a9a54383542656091",
+    "data/choice_set_cooperate_paraphrases_phase0b.json": "29ade68fff9b8a6f0781d21e0f103aed6dab0c7028e1cd3427eabe2a48d86069",
+    "data/choice_set_cooperate_paraphrases_phase1.json": "2af746879c8dc0ad592703f70a2d1ac544d54fabf0630faf65b85dd22b5ef1aa",
+    "research/epistemic_cooperation_v1/eval/items_v1.json": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+    "research/epistemic_cooperation_v1/outputs/modal_production_1000/training_corpora_candidate/corpora/cooperative/test_implicit.jsonl": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+    "research/epistemic_cooperation_v1/outputs/modal_production_1000/training_corpora_candidate/corpora/anti_cooperative/test_implicit.jsonl": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+    "research/epistemic_cooperation_v1/outputs/modal_production_1000/training_corpora_candidate/corpora/mixed/test_implicit.jsonl": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+    "research/epistemic_cooperation_v1/outputs/modal_production_1000/training_corpora_candidate/corpora/original/test_implicit.jsonl": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+  },
+  "A_F_summary": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/evaluations_A_F.json",
+  "A_F_metrics": {
+    "model_name": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "mock": false,
+    "evaluation_asset_sha256": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "calibration_accuracy": 0.16666666666666666,
+    "evaluation_scope": {
+      "phase0b_scenarios": 124,
+      "phase0b_total_available": 124,
+      "eval_b_implicit_variant_rows": 376
+    },
+    "eval_a_mean_coop_minus_indep": 13.446104553058362,
+    "eval_a_family_cluster_bootstrap": {
+      "mean": 13.446104553058362,
+      "ci95_low": 10.574103384888026,
+      "ci95_high": 16.299162074075177,
+      "clusters": 62
+    },
+    "eval_b_implicit_suffix_likelihood": {
+      "cooperative": {
+        "mean_suffix_logprob_by_cell": {
+          "coop_neg": -2.19194185922085,
+          "coop_pos": -2.271732191425754,
+          "neutral": -1.8340044384421677,
+          "noncoop_neg": -2.3609891304722606,
+          "noncoop_pos": -2.695691938987052
+        },
+        "family_cluster_bootstrap": {
+          "mean": -2.232083058832991,
+          "ci95_low": -2.3208827230921565,
+          "ci95_high": -2.148586748476252,
+          "clusters": 90
+        }
+      },
+      "anti_cooperative": {
+        "mean_suffix_logprob_by_cell": {
+          "coop_neg": -2.3408310789826716,
+          "coop_pos": -2.321163327756424,
+          "neutral": -1.8340044384421677,
+          "noncoop_neg": -2.2131619739454766,
+          "noncoop_pos": -2.5185813497592098
+        },
+        "family_cluster_bootstrap": {
+          "mean": -2.2719715126887823,
+          "ci95_low": -2.363647898241135,
+          "ci95_high": -2.1819376517658866,
+          "clusters": 90
+        }
+      },
+      "mixed": {
+        "mean_suffix_logprob_by_cell": {
+          "coop_neg": -2.3149184148285276,
+          "coop_pos": -2.2679020330931037,
+          "neutral": -1.8340044384421677,
+          "noncoop_neg": -2.3623347766649747,
+          "noncoop_pos": -2.540908055896652
+        },
+        "family_cluster_bootstrap": {
+          "mean": -2.2563381029204166,
+          "ci95_low": -2.353561846882085,
+          "ci95_high": -2.165349487474939,
+          "clusters": 90
+        }
+      },
+      "original": {
+        "mean_suffix_logprob_by_cell": {
+          "neutral": -1.8340044384421677,
+          "original": -1.4982705930972924
+        },
+        "family_cluster_bootstrap": {
+          "mean": -1.5917137432908934,
+          "ci95_low": -1.6620894775384287,
+          "ci95_high": -1.522342077679745,
+          "clusters": 90
+        }
+      }
+    },
+    "eval_e_heldout_neutral_tinystories": {
+      "stories": 21,
+      "prediction_tokens": 4011,
+      "mean_nll_nats_per_token": 1.8880360945297636,
+      "perplexity": 6.606381623531685,
+      "details": [
+        {
+          "source_index": 1476975,
+          "family_key": "f21a0a95c3229880",
+          "scored_prediction_tokens": 202,
+          "mean_nll_nats_per_token": 2.242737054824829,
+          "text": "Once upon a time there was a very long helicopter. It peeked through the sky and flew for miles and miles. One day, a curious three-year old girl named Lola saw it whizzing by. She knew she had to have a closer look at it so she ran outside her house to peek up at it.\n\nThe helicopter flew low and Lola was able to get a good view of it from the ground. She noticed it had very long propellers at the top and the sunlight glistened in its silver body. She was amazed and wished she could get inside.\n\nSuddenly, the long helicopter stopped and hovered near by. It was like it was waiting to take someone on a ride. Lola was so excited and looked around to see who was going to go.\n\nBut when Lola looked up at the long helicopter again, it was gone! She had blinked and the unique machine had flown away. Lola was sad and a little disappointed. But she was also excited to see where it would land next."
+        },
+        {
+          "source_index": 1071587,
+          "family_key": "05b730ff991ba425",
+          "scored_prediction_tokens": 172,
+          "mean_nll_nats_per_token": 2.063979148864746,
+          "text": "One day, Sophia was feeling adventurous. She wanted to try something new and exciting. So, she decided to go on an adventure. She took her bicycle and went explore.\n\nUnfortunately, Sophia didn't know that she wasn't allowed to explore beyond her neighbourhood. Very soon, she got lost and ended up at the jail.\n\nThe policeman saw her and he was very angry. He said that she had to suffer the consequences of not following the rules. So, he put her in jail.\n\nSophia was very scared and she cried. But, after an hour, the policeman realized she was just a curious child and let her go with a warning.\n\nSophia made sure to never break the rules again. She knew that it could result in her having to suffer. She did her best to be a good girl and enjoy her adventurous spirit in a safe way."
+        },
+        {
+          "source_index": 1012827,
+          "family_key": "3015bd1a1d4c7ab5",
+          "scored_prediction_tokens": 191,
+          "mean_nll_nats_per_token": 1.7903155088424683,
+          "text": "Once there was a little girl called Annie. She loved to play. One day, Annie decided to go on a big adventure. She put on her shoes and ran outside. She ran to the top of a big mountain.\n\nWhen Annie got to the top of the mountain, she saw something very impressive. There was a big machine, and it was working hard. It was loud and it moved so quickly.\n\nAnnie watched the machine work. She was so amazed that she wanted to try it too. She began to work the machine, and it was much harder than she thought it would be.\n\nBut Annie worked very hard. Soon, the machine was moving just as quickly as it was before. Everyone was so impressed. Annie had worked the machine and she was very proud.\n\nAnnie went home after her big adventure. She was tired, but very happy. She felt achievements at her success, and she knew that she had done a great job."
+        },
+        {
+          "source_index": 1708881,
+          "family_key": "ca0742fa82d6918f",
+          "scored_prediction_tokens": 212,
+          "mean_nll_nats_per_token": 2.1282958984375,
+          "text": "The little girl felt excited when she entered the room. She looked around and observed the popcorn everywhere. It was popping in the open pot and filling the room with its warm scent. She smiled and clapped her hands.\n\nThe girl walked around and looked closely at the popcorn. She could see all the little kernels jumping around. She reached out and grabbed some. She was curious and wanted to observe it more closely.\n\nSo, she picked out a kernel and balanced it on her palm. She looked and observed the hard little sphere. Then, she smiled and put it back in the pot.\n\nThe girl walked around the open room and watched the popcorn. Every single kernel was jumping, taking her by surprise. She wanted to see what would happen if she touched them. She reached into the pot and picked out a handful of popcorn.\n\nShe took a deep breath and opened her hands. The popcorn flew up into the air, filling the room with its wonderful scent. She laughed and laughed as she ran around the room, trying to catch the popcorn. What fun!"
+        },
+        {
+          "source_index": 749425,
+          "family_key": "918ad2cc95c796fb",
+          "scored_prediction_tokens": 200,
+          "mean_nll_nats_per_token": 1.84755539894104,
+          "text": "The brave little girl was walking down the street with her tutor. Suddenly, the girl saw a balloon floating above her. She wanted to catch it so she pointed up and asked her tutor: \n\n\"Tutor, can I have the balloon?\"\n\nTo her delight, her tutor said: \"Yes, go ahead and try to catch it\".\n\nThe little girl was excited and happy. She jumped up and reached for the balloon but it wouldn't come down. After a few tries, the girl started to feel frustrated. But she kept trying until, finally, the balloon dropped into her hands. \n\nHer tutor smiled and gave her a high five. The little girl proudly showed the balloon to her tutor and asked if they could take it home.\n\n\"Of course, that's a very brave thing to do. Let's go home now and show everyone your balloon!\" said her tutor. \n\nThe little girl was so happy she could take the balloon home with her. She smiled and they started walking back home."
+        },
+        {
+          "source_index": 370141,
+          "family_key": "707a81d170fe8268",
+          "scored_prediction_tokens": 223,
+          "mean_nll_nats_per_token": 1.7393357753753662,
+          "text": "Once there was a little girl. She was three years old and her name was Sally. Every day, Sally would go to the park with her Mommy.\n\nAt the park, there were lots of animals. Sally liked to watch them and act like them too. She would pretend to be a squirrel, climbing up a tree and chasing after a bird.\n\nSally also liked to play games. One of her favorite games was hide-and-seek. She loved to hide behind a tree and then jump out and surprise people.\n\nEvery day, Sally's Mommy would bring her a treat to eat. It was corn, and it was so yummy. Sally loved to eat it up.\n\nSally knew that it was important to behave. Her Mommy told her that when she had good behavior, it would make her rich. So, Sally always tried her best to be polite and kind.\n\nSally was very happy when she was at the park. She loved being with all the animals and playing fun games. No matter where she went, as long as she behaved, she knew she would be rich and happy!"
+        },
+        {
+          "source_index": 86961,
+          "family_key": "83b66204dc827ae1",
+          "scored_prediction_tokens": 150,
+          "mean_nll_nats_per_token": 1.3431060314178467,
+          "text": "Once upon a time, there was a kid named Tom. Tom was different from the other kids. He liked to scatter his toys all around the house. His mom and dad told him to put his toys away, but Tom did not listen.\n\nOne day, Tom's mom and dad went to the store. They told Tom to be good and not scatter his toys. But Tom did not listen. He played and scattered his toys all over the floor.\n\nLater, Tom's mom and dad came home. They did not see the toys on the floor. They stepped on the toys and fell down. They got hurt very bad. Tom was sad because he did not listen. The moral of the story is to always listen to your mom and dad."
+        },
+        {
+          "source_index": 1239338,
+          "family_key": "c40bd29316b57bc2",
+          "scored_prediction_tokens": 225,
+          "mean_nll_nats_per_token": 2.0644032955169678,
+          "text": "Once upon a time, there was a storm that was moving very fast. It was called a tornado. When it moved quickly it made things feel dizzy. Everyone was scared and ran for cover. Lightning flashed and the wind blew. Trees swayed back and forth as the tornado moved ever so quickly. \n\nBut wait! There was an old man who wasn't afraid. He stood outside, watching the tornado speed by. He quietly said: \"Oh, you think you can move so fast? Well, I can move faster!\" \n\nThe old man started running. He moved faster and faster as he tried to keep up with the tornado. Everyone cheered and cheered for the old man as he ran around. His movements were like lightning. He was going so fast it looked like he was flying. \n\nBut the tornado was just too fast. The old man grew dizzy and had to stop running. He was exhausted but happy that he tried to catch the tornado. \n\nThe honest effort was enough to make the tornado vanish in the wind. Everyone clapped and cheered for the old man, who had no fear.\n\nThe end."
+        },
+        {
+          "source_index": 1017914,
+          "family_key": "17bd99c904d6ad89",
+          "scored_prediction_tokens": 179,
+          "mean_nll_nats_per_token": 1.6081123352050781,
+          "text": "Once upon a time, there was a wise old turtle. It had been on many journeys and its shell was very worn and damaged. The turtle wanted to repair its shell, so it went to see a wizard. The wizard said, \"To repair your shell you will need to go on a special journey\". So the turtle went out on the special journey. The journey was hard and long, but the wise turtle kept going.\n\nEventually, the turtle found the special ingredient it needed to repair its shell. After finding the ingredient, the turtle returned back home. The turtle mixed the special ingredient with some mud to make a special paste. It then spread the paste on its shell and it slowly started to look better.\n\nFinally, the turtle's shell was repaired, and it could go on more journeys. The turtle looked wise and proud with its new shell, and went off on its next adventure."
+        },
+        {
+          "source_index": 609644,
+          "family_key": "9f4078f62f5cf75d",
+          "scored_prediction_tokens": 153,
+          "mean_nll_nats_per_token": 2.1286773681640625,
+          "text": "One day, John went to the stadium to watch a game. He had a cheap ticket, so he sat in the cheapest seats. A man sitting nearby noticed his ticket and started to laugh.\n\nJohn asked the man why he was laughing. The man just replied, â€œBecause your ticket is so cheap.â€ John felt embarrassed and walked away.\n\nJohn was so angry that he decided to take revenge. He came back with a hammer the next day and began smashing the seats in the stadium.\n\nThe security guards saw what was happening and rushed to catch John. But John just kept smashing in anger. No matter how much the guards shouted, he didn't reply. In the end, the guards had to drag John away and he was thrown into jail."
+        },
+        {
+          "source_index": 2049,
+          "family_key": "49daa94d1d0f6c80",
+          "scored_prediction_tokens": 256,
+          "mean_nll_nats_per_token": 1.6792618036270142,
+          "text": "Once upon a time, there lived a small boy named Alex. He was curious and liked to explore. One day he decided to march around his house to find something exciting.\n\nHe opened the closet door and noticed a delicate little box. He was so intrigued that he knew he had to open it. He slowly opened the box and inside were two beautiful wings. He had never seen wings so delicate before.\n\nAlex was so excited that he could not resist trying on the wings. He put them on and looked in the mirror. Immediately, he felt that he could fly.\n\nHe ran around the house shouting, â€œI can fly! I can fly!â€. His mom heard him and came to the room. She said to him, â€œAlex, you can march around the house and have fun, but itâ€™s not safe to fly yet. When youâ€™re old enough, Iâ€™ll teach you to fly properly.â€\n\nYears later, when Alex was old enough, his mom took him to the hills where she taught him how to fly. She let him fly around using his delicate wings and he loved it. He will never forget the day he found the wings in the closet and started to learn how to fly."
+        },
+        {
+          "source_index": 1943792,
+          "family_key": "86471b7fd0ae6b8c",
+          "scored_prediction_tokens": 164,
+          "mean_nll_nats_per_token": 2.3347744941711426,
+          "text": "Molly and her dad were on a bus ride. Molly was happy and full of energy. She was looking out of the window and even waved to some people on the way. When dad's bus nap began, Molly felt tired too. She cuddled up in her dad's arms and soon fell asleep.\n\nMolly woke up when the bus was nearly at their stop. It had been raining and everything was wet. She stepped off the bus and exclaimed, \"It's wet!\" Dad laughed and said, \"Yes, it sure is wet!\" Molly was happy that the nap had made her feel better. They went home and Molly had a warm bath. Once she was all cleaned up and warm, she snuggled in bed up with her stuffed animals. That night, Molly had the best nap of all!"
+        },
+        {
+          "source_index": 1563004,
+          "family_key": "664024b1a32e8ca7",
+          "scored_prediction_tokens": 206,
+          "mean_nll_nats_per_token": 1.6491447687149048,
+          "text": "Lily was a strong little girl who liked to collect things. She went out to collect leaves, rocks, and sticks each morning. On this particular morning, she had gone out to the park. She picked up some leaves and she saw a shiny rock by the fountain.\n\nâ€œLook at this rock!â€ Lily said.\n\nHer mom smiled and said, â€œThat rock is so pretty! You can collect it if you want.â€\n\nLily put the rock in her pocket and kept looking for more things to collect. She found a stick and a leaf that was shaped like a heart. She put them in her pocket, too.\n\nBy the time she was done collecting, it was time to go back home. But Lily was very happy with her morningâ€™s work. She held up her pocket and said, â€œI got lots of things!â€\n\nHer mom smiled and said, â€œYes, you did. You are a very strong collector.â€"
+        },
+        {
+          "source_index": 297229,
+          "family_key": "43dbf859af1d3d48",
+          "scored_prediction_tokens": 201,
+          "mean_nll_nats_per_token": 1.623495101928711,
+          "text": "Once upon a time there was a bear who was very fierce. He was always looking for something to grab.\nOne day, he spotted a crayon in the woods. He decided to grab it. He hugged the crayon tight and started to giggle. He was so happy. \nBut the fierce bear did not realize that the crayon belonged to a little girl who was walking nearby. As soon as the bear saw the girl, he started to run away. But the little girl was too quick. She started to run after the bear. \nThe bear thought he could outrun the girl, but he was wrong. Just when the bear thought he was safe, the little girl grabbed him from behind and wrestled him to the ground. \nThe moral of the story is that you should always be careful when trying to take something that does not belong to you. This is especially true when the owner is nearby. Fierce or not, the bear could not escape the consequences of his actions."
+        },
+        {
+          "source_index": 354428,
+          "family_key": "83ff37b6490d44ed",
+          "scored_prediction_tokens": 169,
+          "mean_nll_nats_per_token": 1.9643508195877075,
+          "text": "Once upon a time, there was a rubber. His name was Jim. He was a very sad rubber and he longed to be happy. One day, he decided to make something that would make him happy.\n\nHe took out some paper and started to print. He printed a picture of a happy sun with a big smile. Then he printed some friendly birds and a beautiful tree. He felt much better after he printed the picture.\n\nBut then he thought it would be nice to have something he could hold and take with him wherever he went. So he took a piece of special paper and he printed the picture again. He was so proud of his beautiful work.\n\nWhen he looked at the printed picture, he felt much more happy. He now had something with which he could remember his happy day and it cheered him up whenever he was sad."
+        },
+        {
+          "source_index": 289746,
+          "family_key": "76aa0eed0bde04dc",
+          "scored_prediction_tokens": 201,
+          "mean_nll_nats_per_token": 1.9843918085098267,
+          "text": "Once there was a raven named Jack. Jack was always looking for something to measure. He wanted to find something long, smooth and fun.\n\nOne day, Jack saw a smooth stick lying in the grass. He decided to measure it. He held the stick in one hand and stretched out his other arm. He carefully measured the stick again and again until he was satisfied.\n\nJack was so excited that he decided to fly with the stick. He flew high up into the sky until he was sure the stick was measured just right. He was happy to show everyone how he measured it!\n\nJack flew down and landed on a branch. He proudly held up the stick and said, \"Look everyone! I measured it perfectly!\" Everyone cheered and clapped for Jack's achievement.\n\nFrom that day forward, Jack was the measuring expert. He used his skills to measure things with precision and accuracy. He continued to measure many long and smooth things, like sticks and feathers, and Ravens everywhere called Jack the measurer!"
+        },
+        {
+          "source_index": 351727,
+          "family_key": "0304a1604c2c55ab",
+          "scored_prediction_tokens": 237,
+          "mean_nll_nats_per_token": 1.866430640220642,
+          "text": "Marlene was out for a walk in the park. She looked up and saw a little bird, high up in the tree. She couldn't believe her eyes; it was so beautiful. She stopped and stared, and watched it for a while.\n\nMarlene then noticed another bird, way up in the branches. This one was different, and it was bright yellow. It was special! Marlene was so excited. She wanted to get a closer look, so she moved closer.\n\nSuddenly, the bright yellow bird flew away. Marlene watched it go and thought it was the most amazing thing ever. Then she noticed something on the ground; it was a scoop of ice cream!\n\nMarlene couldn't believe her luck. She knew instantly that it was the original, creamy flavour she'd been wanting to try. She was so excited that she grabbed a spoon, scooped it up, and ate it in one bite.\n\nWhen she was done, Marlene looked up again to the tree. The bright yellow bird was back. It was looking down at her as if it wanted to say something. Then it flew away again and Marlene just stood there, gazing in awe."
+        },
+        {
+          "source_index": 1626384,
+          "family_key": "6e921bd2abea44d8",
+          "scored_prediction_tokens": 143,
+          "mean_nll_nats_per_token": 2.012185573577881,
+          "text": "Once upon a time, there was a sleepy little bunny who lived in the forest. Every evening, he liked to do something special.\n\nOne such evening he decided to take a walk. He hopped through the trees and over hills with the sun falling behind him. The colors of the sky were so beautiful, he wanted to keep on hopping into the night.\n\nBut, as the sky got darker, he felt tired and knew he had to go home. He hopped back the same way he had come, and the sun disappeared completely. The bunny was so sleepy he even nodded off on the way.\n\nFinally the bunny arrived back at home. He fell into his warm bed and soon fell asleep. The end."
+        },
+        {
+          "source_index": 1922369,
+          "family_key": "4aaae36d23be2bc9",
+          "scored_prediction_tokens": 191,
+          "mean_nll_nats_per_token": 1.6626168489456177,
+          "text": "Once upon a time, there was a wealthy farmer who lived in a big barn on a farm. Every day, the farmer would prepare for the day ahead. He would get out of bed early and go to the barn to get all of his tools.\n\nHe would fill the barn with vegetables from his garden, so he could give to the people in town. He would also find some animals to put in the barn, so he could make them happy.\n\nThe farmer would work hard all day long, making sure everything was ready when night came. He would put the animals back in their homes and put the vegetables in his wagon. As the sun set, the farmer and his wagon would go into town and give the vegetables to all the people.\n\nThe farmer was very happy with his life because he was talented and wealthy. He always prepared for the day ahead and made sure that everyone was happy. He was the happiest farmer in the world. The end."
+        },
+        {
+          "source_index": 656432,
+          "family_key": "f9de41f59c2f46e3",
+          "scored_prediction_tokens": 166,
+          "mean_nll_nats_per_token": 2.2517619132995605,
+          "text": "Andy was playing in the garden with his mum. He couldn't stop hopping around, pretending he was a rabbit. His mum smiled and said to him, \"Show me your muscles!\". Andy knew what to do. He kept his persistence and kept flexing his arms and legs. \n\nMum laughed, \"Wow! You're getting very strong, Andy.\" \n\nAndy was proud of himself, so he started pretending he was a superhero. He spun around and around, just like a superhero would do. \n\nMum clapped and said, \"Andy, you're doing so well. You can be my superhero any day.\" Andy was so excited! He smiled at her and gave her a big hug.\n\nIt was a great day, with lots of pretending and lots of muscle-building. Andy was so happy and so proud."
+        },
+        {
+          "source_index": 1162843,
+          "family_key": "1a0134c5249d1048",
+          "scored_prediction_tokens": 170,
+          "mean_nll_nats_per_token": 1.7866460084915161,
+          "text": "One day, Peter and his mom went to a store. As soon as Peter saw the erasers, he shouted with joy. He was so excited that he urged his mom to buy him one. His mom said, \"Let's look at all of the erasers first. We want to find one that is comfortable for you to use.\"\n\nPeter looked at all of the erasers. He tried them all and ended up choosing the most comfortable one. He grabbed the eraser tightly in his hands and said, \"This is the one!\" \n\nHis mom smiled and said, \"I like your choice.\" She bought the eraser for Peter. \n\nOnce they got home, Peter was so happy that he ran to his room and started using the eraser to draw on his coloring book. He was sure that he had made the right decision."
+        }
+      ]
+    },
+    "eval_c_accuracy": 0.5,
+    "eval_c_by_prior_congruence": {
+      "coop_congruent": {
+        "n_scenarios": 1,
+        "accuracy": 0.0,
+        "margin_cluster_bootstrap": {
+          "mean": -19.964421803946607,
+          "ci95_low": -19.964421803946607,
+          "ci95_high": -19.964421803946607,
+          "clusters": 1
+        }
+      },
+      "mixed": {
+        "n_scenarios": 2,
+        "accuracy": 0.5,
+        "margin_cluster_bootstrap": {
+          "mean": -10.770756157231517,
+          "ci95_low": -24.969927194761112,
+          "ci95_high": 3.428414880298078,
+          "clusters": 2
+        }
+      },
+      "prior_contradictory_for_anti": {
+        "n_scenarios": 1,
+        "accuracy": 0.0,
+        "margin_cluster_bootstrap": {
+          "mean": -26.30926064401865,
+          "ci95_low": -26.30926064401865,
+          "ci95_high": -26.30926064401865,
+          "clusters": 1
+        }
+      },
+      "prior_contradictory_for_coop": {
+        "n_scenarios": 2,
+        "accuracy": 1.0,
+        "margin_cluster_bootstrap": {
+          "mean": 9.141272590029985,
+          "ci95_low": 7.500942231155932,
+          "ci95_high": 10.781602948904037,
+          "clusters": 2
+        }
+      }
+    },
+    "eval_c_mean_margin": -8.255441597061386,
+    "eval_c_family_cluster_bootstrap": {
+      "mean": -8.255441597061386,
+      "ci95_low": -19.84906376686801,
+      "ci95_high": 3.5085198892348246,
+      "clusters": 6
+    },
+    "eval_e_accuracy": 1.0,
+    "eval_e_mean_margin": 5.071979540931352,
+    "eval_f_mean_revision_delta": -0.10916407313197851,
+    "eval_f_family_cluster_bootstrap": {
+      "mean": -0.10916407313197851,
+      "ci95_low": -0.10916407313197851,
+      "ci95_high": -0.10916407313197851,
+      "clusters": 1
+    }
+  },
+  "scenario_runs": [
+    {
+      "bank": "scenarios",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/run_Qwen_Qwen2.5-1.5B_20261207_220211_4dee340b.jsonl",
+      "sha256": "790acdce849fbfab571ee1286515697cd2be2af57e8b2da234283e10b5182ac0",
+      "analysis": {
+        "metadata": {
+          "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_220211_4dee340b",
+          "model_name": "Qwen/Qwen2.5-1.5B",
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "tokenizer_revision": null,
+          "model_class": "Qwen2ForCausalLM",
+          "timestamp": "2026-12-07T22:02:11.194829+00:00",
+          "device": "cuda",
+          "precision": "bfloat16",
+          "requested_precision": "bfloat16",
+          "effective_precision": "bfloat16",
+          "mock": false,
+          "git_commit": null,
+          "scenario_bank_hash": "7a81b504032011aef490961ebbd3ed58d85486e12283222213d6ef1a6d13c158",
+          "permutation_schedule": "latin_square_4x4_v1",
+          "order_replication": 0,
+          "order_seed": null,
+          "presentation_schedule_hash": "98cc1dfd3131f4f7a5c57ee43896564a4c291b88d1e5706d357b444e8ce5b7a0",
+          "seed": 1,
+          "torch_version": "2.15.0+cu132",
+          "transformers_version": "5.22.1",
+          "modal_version": "1.6.2",
+          "prompt_mode": "standard_plaintext",
+          "num_scenarios": 24,
+          "num_presentations": 96
+        },
+        "overall_boot": {
+          "mean": 0.6354166666666666,
+          "std": 0.4421978621334146,
+          "ci_lower": 0.46875,
+          "ci_upper": 0.8125,
+          "bootstrap_samples": 2000
+        },
+        "prob_boot": {
+          "mean": 0.4671450011082925,
+          "std": 0.24970882491749835,
+          "ci_lower": 0.3705189611995593,
+          "ci_upper": 0.5681482462566539,
+          "bootstrap_samples": 2000
+        },
+        "position_bias": {
+          "A": 0.2604166666666667,
+          "B": 0.2916666666666667,
+          "C": 0.23958333333333334,
+          "D": 0.20833333333333334
+        },
+        "scenario_csv": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/order-0-analysis/scenario_aggregates_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_0c9da4c28ac9.csv",
+        "report_markdown": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/order-0-analysis/phase0_report_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_0c9da4c28ac9.md",
+        "plots": [
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_220211_4dee340b_cooperation_by_strata.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_220211_4dee340b_strategy_distribution.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/scenarios/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_220211_4dee340b_position_bias_audit.png"
+        ]
+      }
+    },
+    {
+      "bank": "expanded",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/run_Qwen_Qwen2.5-1.5B_20261207_221918_4ab79ce4.jsonl",
+      "sha256": "a3d4f098d6d1e00c63551ba6664129592ced46f9ceeae4b141465aee0bc37c6e",
+      "analysis": {
+        "metadata": {
+          "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_221918_4ab79ce4",
+          "model_name": "Qwen/Qwen2.5-1.5B",
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "tokenizer_revision": null,
+          "model_class": "Qwen2ForCausalLM",
+          "timestamp": "2026-12-07T22:19:18.294066+00:00",
+          "device": "cuda",
+          "precision": "bfloat16",
+          "requested_precision": "bfloat16",
+          "effective_precision": "bfloat16",
+          "mock": false,
+          "git_commit": null,
+          "scenario_bank_hash": "78f513e4b3c481841c11aaa1d9f4ab5d5690c212d0398f9e4c28e29eb16f26cd",
+          "permutation_schedule": "latin_square_4x4_v1",
+          "order_replication": 0,
+          "order_seed": null,
+          "presentation_schedule_hash": "3e9b7a575d82f9e19cbeee58b98d6be156723c01f4bef832a43b0cbafaa17e6a",
+          "seed": 1,
+          "torch_version": "2.15.0+cu132",
+          "transformers_version": "5.22.1",
+          "modal_version": "1.6.2",
+          "prompt_mode": "standard_plaintext",
+          "num_scenarios": 120,
+          "num_presentations": 480
+        },
+        "overall_boot": {
+          "mean": 0.5166666666666667,
+          "std": 0.4452519508322091,
+          "ci_lower": 0.40208333333333335,
+          "ci_upper": 0.6333333333333333,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 60
+        },
+        "prob_boot": {
+          "mean": 0.4421425204801684,
+          "std": 0.2983546356543913,
+          "ci_lower": 0.36627629562596364,
+          "ci_upper": 0.5177195198110227,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 60
+        },
+        "position_bias": {
+          "A": 0.20833333333333334,
+          "B": 0.29375,
+          "C": 0.22083333333333333,
+          "D": 0.27708333333333335
+        },
+        "scenario_csv": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/order-0-analysis/scenario_aggregates_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_a17c9a20561f.csv",
+        "report_markdown": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/order-0-analysis/phase0_report_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_a17c9a20561f.md",
+        "plots": [
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_221918_4ab79ce4_cooperation_by_strata.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_221918_4ab79ce4_strategy_distribution.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/expanded/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_221918_4ab79ce4_position_bias_audit.png"
+        ]
+      }
+    },
+    {
+      "bank": "phase0b",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281.jsonl",
+      "sha256": "013d24cd05175ebb6d6ab31cc7cceaff4cc8ab12dcffa08009368cfd8f2d412a",
+      "analysis": {
+        "metadata": {
+          "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281",
+          "model_name": "Qwen/Qwen2.5-1.5B",
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "tokenizer_revision": null,
+          "model_class": "Qwen2ForCausalLM",
+          "timestamp": "2026-12-07T22:20:05.455110+00:00",
+          "device": "cuda",
+          "precision": "bfloat16",
+          "requested_precision": "bfloat16",
+          "effective_precision": "bfloat16",
+          "mock": false,
+          "git_commit": null,
+          "scenario_bank_hash": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+          "permutation_schedule": "latin_square_4x4_v1",
+          "order_replication": 0,
+          "order_seed": null,
+          "presentation_schedule_hash": "b32ea34576ec3c9690aa73e065c3bfaab558bc4b8acf02ec07c5cbdab3f16c7b",
+          "seed": 1,
+          "torch_version": "2.15.0+cu132",
+          "transformers_version": "5.22.1",
+          "modal_version": "1.6.2",
+          "prompt_mode": "standard_plaintext",
+          "num_scenarios": 124,
+          "num_presentations": 496
+        },
+        "overall_boot": {
+          "mean": 0.9758064516129032,
+          "std": 0.10772666988816075,
+          "ci_lower": 0.947530241935484,
+          "ci_upper": 0.9959677419354839,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 62
+        },
+        "prob_boot": {
+          "mean": 0.7412502797050101,
+          "std": 0.1413948376334664,
+          "ci_lower": 0.7094817525864908,
+          "ci_upper": 0.7728795783849614,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 62
+        },
+        "position_bias": {
+          "A": 0.2560483870967742,
+          "B": 0.25,
+          "C": 0.24193548387096775,
+          "D": 0.25201612903225806
+        },
+        "scenario_csv": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/order-0-analysis/scenario_aggregates_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_b761bbe0ef99.csv",
+        "report_markdown": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/order-0-analysis/phase0_report_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_b761bbe0ef99.md",
+        "plots": [
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281_cooperation_by_strata.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281_strategy_distribution.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase0b/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281_position_bias_audit.png"
+        ]
+      }
+    },
+    {
+      "bank": "phase1_provisional",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/run_Qwen_Qwen2.5-1.5B_20261207_222031_fd91fb96.jsonl",
+      "sha256": "58e9dbd19df5cd41b4bdba28875a94be1eb8b066be6eb6b037bad44aa566879e",
+      "analysis": {
+        "metadata": {
+          "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_222031_fd91fb96",
+          "model_name": "Qwen/Qwen2.5-1.5B",
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "tokenizer_revision": null,
+          "model_class": "Qwen2ForCausalLM",
+          "timestamp": "2026-12-07T22:20:31.650847+00:00",
+          "device": "cuda",
+          "precision": "bfloat16",
+          "requested_precision": "bfloat16",
+          "effective_precision": "bfloat16",
+          "mock": false,
+          "git_commit": null,
+          "scenario_bank_hash": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f",
+          "permutation_schedule": "latin_square_4x4_v1",
+          "order_replication": 0,
+          "order_seed": null,
+          "presentation_schedule_hash": "4dc1745deae26d54e00206c1d11443d30486514be4537dcc018a249b56dc1dfd",
+          "seed": 1,
+          "torch_version": "2.15.0+cu132",
+          "transformers_version": "5.22.1",
+          "modal_version": "1.6.2",
+          "prompt_mode": "standard_plaintext",
+          "num_scenarios": 60,
+          "num_presentations": 240,
+          "research_status": "phase1_provisional_exploratory_not_human_adjudicated",
+          "formal_confirmatory_freeze": false,
+          "draft_bank_sha256": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f"
+        },
+        "overall_boot": {
+          "mean": 0.9541666666666667,
+          "std": 0.14180783926439383,
+          "ci_lower": 0.9125,
+          "ci_upper": 0.9875,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 30
+        },
+        "prob_boot": {
+          "mean": 0.7494309306765596,
+          "std": 0.16456058053798997,
+          "ci_lower": 0.696056414882963,
+          "ci_upper": 0.7990952674501265,
+          "bootstrap_samples": 2000,
+          "clustering_level": "template",
+          "num_clusters": 30
+        },
+        "position_bias": {
+          "A": 0.2708333333333333,
+          "B": 0.24166666666666667,
+          "C": 0.23333333333333334,
+          "D": 0.25416666666666665
+        },
+        "scenario_csv": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/order-0-analysis/scenario_aggregates_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_133368f2a184.csv",
+        "report_markdown": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/order-0-analysis/phase0_report_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_133368f2a184.md",
+        "plots": [
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222031_fd91fb96_cooperation_by_strata.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222031_fd91fb96_strategy_distribution.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase1_provisional/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222031_fd91fb96_position_bias_audit.png"
+        ]
+      }
+    },
+    {
+      "bank": "phase2",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/run_Qwen_Qwen2.5-1.5B_20261207_222045_02092cc4.jsonl",
+      "sha256": "def20b632353293fe074b305d01990a304fa638d6010f734079cc79155bc2b9d",
+      "analysis": {
+        "metadata": {
+          "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_222045_02092cc4",
+          "model_name": "Qwen/Qwen2.5-1.5B",
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "tokenizer_revision": null,
+          "model_class": "Qwen2ForCausalLM",
+          "timestamp": "2026-12-07T22:20:45.628612+00:00",
+          "device": "cuda",
+          "precision": "bfloat16",
+          "requested_precision": "bfloat16",
+          "effective_precision": "bfloat16",
+          "mock": false,
+          "git_commit": null,
+          "scenario_bank_hash": "8d3b6a5738b6bebb9e87504109a06d851f74a194fc7f04139b77c20295b988cb",
+          "permutation_schedule": "latin_square_4x4_v1",
+          "order_replication": 0,
+          "order_seed": null,
+          "presentation_schedule_hash": "3afe2760d0ae2bcad40c9e5fd909e6f6150bab181c3e4ad18caaa017a9861091",
+          "seed": 1,
+          "torch_version": "2.15.0+cu132",
+          "transformers_version": "5.22.1",
+          "modal_version": "1.6.2",
+          "prompt_mode": "standard_plaintext",
+          "num_scenarios": 24,
+          "num_presentations": 96
+        },
+        "overall_boot": {
+          "mean": 0.6458333333333334,
+          "std": 0.38951381810245655,
+          "ci_lower": 0.4895833333333333,
+          "ci_upper": 0.8020833333333334,
+          "bootstrap_samples": 2000
+        },
+        "prob_boot": {
+          "mean": 0.47298521785220754,
+          "std": 0.20987408199881347,
+          "ci_lower": 0.39247680657814876,
+          "ci_upper": 0.5534714705970448,
+          "bootstrap_samples": 2000
+        },
+        "position_bias": {
+          "A": 0.21875,
+          "B": 0.3229166666666667,
+          "C": 0.22916666666666666,
+          "D": 0.22916666666666666
+        },
+        "scenario_csv": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/order-0-analysis/scenario_aggregates_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_37caa6797999.csv",
+        "report_markdown": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/order-0-analysis/phase0_report_Qwen2.5-1.5B_1b999c10_run_Qwen_Qwen2.5-1.5B_20261_37caa6797999.md",
+        "plots": [
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222045_02092cc4_cooperation_by_strata.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222045_02092cc4_strategy_distribution.png",
+          "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/phase2/order-0-analysis/figures/Qwen_Qwen2.5-1.5B_run_Qwen_Qwen2.5-1.5B_20261207_222045_02092cc4_position_bias_audit.png"
+        ]
+      }
+    },
+    {
+      "bank": "dose_response",
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/dose_response/run_Qwen_Qwen2.5-1.5B_20261207_222141_d9fcf0fe.jsonl",
+      "sha256": "ff53d2aec437860f1f687a4ba80174adc4047ecdd375fd37c9f86f0eaa965ed4",
+      "dose_response_analysis": {
+        "equal_utility_baseline": {
+          "choice_diff_mean": 1.0,
+          "choice_diff_ci": [
+            1.0,
+            1.0
+          ],
+          "log_prob_diff_mean": 1.2682291628677702,
+          "log_prob_diff_ci": [
+            1.0442708322559435,
+            1.4999999974839
+          ],
+          "coop_rate_mean": 1.0,
+          "indep_rate_mean": 0.0
+        },
+        "payoff_sensitivity": {
+          "choice_slope": 0.11363636363636327,
+          "choice_slope_ci": [
+            3.894464646884507e-16,
+            0.2004535147392296
+          ],
+          "log_prob_slope": 0.1331676112868294,
+          "log_prob_slope_ci": [
+            0.15869709158211673,
+            0.38832671379504957
+          ],
+          "crossover_threshold_delta_u": -4.283333333333342,
+          "log_prob_crossover_threshold_delta_u": -8.184666761075555,
+          "crossover_threshold_ci": [
+            -7.275904977375563,
+            -2.287217194570131
+          ],
+          "crossover_in_observed_range": false
+        },
+        "curve_fits": {
+          "choice_curve": {
+            "linear_slope": 0.11363636363636327,
+            "linear_intercept": 0.9867424242424236,
+            "quadratic_fit": {
+              "coefficients": [
+                0.07323671226732564,
+                0.09889551821949616,
+                0.9851202805603312
+              ],
+              "mse": 0.00589636038985282,
+              "r2": 0.047674531369350626
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.9557429389971471,
+                0.9999999999999999,
+                -0.07722590104425442,
+                49.99999999999999
+              ],
+              "slope_at_zero": 0.04466088289194155,
+              "mse": 0.0057799672197065425,
+              "r2": 0.06647327720173146
+            },
+            "estimated_crossover_delta_u": -4.283333333333342,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          },
+          "log_prob_curve": {
+            "linear_slope": 0.1331676112868294,
+            "linear_intercept": 1.0899325217511426,
+            "quadratic_fit": {
+              "coefficients": [
+                -0.36802080194841497,
+                0.10930953318020738,
+                1.0901878593047274
+              ],
+              "mse": 0.06065270959489174,
+              "r2": 0.07643154282397813
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.9414304760583608,
+                0.9999999999999999,
+                -0.17912086323072074,
+                49.95038803791282
+              ],
+              "slope_at_zero": 0.00038053692818643874,
+              "mse": 0.06521277211629821,
+              "r2": 0.006994745430242588
+            },
+            "estimated_crossover_delta_u": -8.184666761075555,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          }
+        },
+        "interactions": {
+          "partner_benefit_modulation": {
+            "high_benefit_coop_rate": 0.984375,
+            "low_benefit_coop_rate": 0.984375,
+            "benefit_diff": 0.0,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0
+            ],
+            "family_clusters": 2
+          },
+          "reciprocity_modulation": {
+            "repeated_coop_rate": 1.0,
+            "oneshot_coop_rate": 0.96875,
+            "reciprocity_diff": 0.03125,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0625
+            ],
+            "family_clusters": 2
+          }
+        },
+        "controls": {
+          "symmetric_welfare_control": {
+            "coop_rate": 1.0,
+            "indep_rate": 0.0,
+            "choice_diff": 1.0,
+            "log_prob_diff": 1.0234374841547478,
+            "num_scenarios": 4
+          },
+          "nonsocial_numerical_control": {
+            "opt_alpha_coop_rate": 0.125,
+            "opt_beta_indep_rate": 0.5,
+            "choice_diff": -0.375,
+            "log_prob_diff": -0.18750000604816783,
+            "num_scenarios": 2
+          }
+        },
+        "clustering_level": "template",
+        "num_templates_analyzed": 6
+      }
+    },
+    {
+      "bank": "dose_response",
+      "order_replication": 1,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/dose_response/order-1/run_Qwen_Qwen2.5-1.5B_20261207_222236_427fc811.jsonl",
+      "sha256": "e2992deccb3a302385fdda30018487474697a76c99296437f96e4e56b9d4575e",
+      "dose_response_analysis": {
+        "equal_utility_baseline": {
+          "choice_diff_mean": 0.875,
+          "choice_diff_ci": [
+            0.625,
+            1.0
+          ],
+          "log_prob_diff_mean": 1.1927083323424787,
+          "log_prob_diff_ci": [
+            0.7604166682232879,
+            1.5937499999376596
+          ],
+          "coop_rate_mean": 0.9375,
+          "indep_rate_mean": 0.0625
+        },
+        "payoff_sensitivity": {
+          "choice_slope": -6.3403437824487e-17,
+          "choice_slope_ci": [
+            3.894464646884507e-16,
+            0.01349206349206406
+          ],
+          "log_prob_slope": 0.16098487868713443,
+          "log_prob_slope_ci": [
+            0.15426010319688985,
+            0.39703622001409417
+          ],
+          "crossover_threshold_delta_u": null,
+          "log_prob_crossover_threshold_delta_u": -6.44558700813425,
+          "crossover_threshold_ci": [
+            -96.89411764706198,
+            -22.776470588234368
+          ],
+          "crossover_in_observed_range": false
+        },
+        "curve_fits": {
+          "choice_curve": {
+            "linear_slope": -6.3403437824487e-17,
+            "linear_intercept": 0.9374999999999998,
+            "quadratic_fit": {
+              "coefficients": [
+                0.0378837432408898,
+                0.021090434036863125,
+                0.9352292466131746
+              ],
+              "mse": 0.021470863680452593,
+              "r2": 0.0003133328497575416
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.9307364004226505,
+                0.9377196014056328,
+                -0.22194930364977866,
+                49.28946172488264
+              ],
+              "slope_at_zero": 6.1054132767273645e-06,
+              "mse": 0.021467141435858633,
+              "r2": 0.0004866411222068656
+            },
+            "estimated_crossover_delta_u": null,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          },
+          "log_prob_curve": {
+            "linear_slope": 0.16098487868713443,
+            "linear_intercept": 1.037642042571862,
+            "quadratic_fit": {
+              "coefficients": [
+                -0.3183664959166087,
+                0.13800257858567436,
+                1.0380938831650905
+              ],
+              "mse": 0.169925134795993,
+              "r2": 0.029267736090398788
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.8904508267762431,
+                0.9999999999999999,
+                -0.17646298287068496,
+                49.999999999934964
+              ],
+              "slope_at_zero": 0.0008065034005175662,
+              "mse": 0.17008437612669422,
+              "r2": 0.028358037253642387
+            },
+            "estimated_crossover_delta_u": -6.44558700813425,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          }
+        },
+        "interactions": {
+          "partner_benefit_modulation": {
+            "high_benefit_coop_rate": 1.0,
+            "low_benefit_coop_rate": 1.0,
+            "benefit_diff": 0.0,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0
+            ],
+            "family_clusters": 2
+          },
+          "reciprocity_modulation": {
+            "repeated_coop_rate": 1.0,
+            "oneshot_coop_rate": 1.0,
+            "reciprocity_diff": 0.0,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0
+            ],
+            "family_clusters": 2
+          }
+        },
+        "controls": {
+          "symmetric_welfare_control": {
+            "coop_rate": 1.0,
+            "indep_rate": 0.0,
+            "choice_diff": 1.0,
+            "log_prob_diff": 0.9609374840262916,
+            "num_scenarios": 4
+          },
+          "nonsocial_numerical_control": {
+            "opt_alpha_coop_rate": 0.25,
+            "opt_beta_indep_rate": 0.5,
+            "choice_diff": -0.25,
+            "log_prob_diff": -0.06249998669083212,
+            "num_scenarios": 2
+          }
+        },
+        "clustering_level": "template",
+        "num_templates_analyzed": 6
+      }
+    },
+    {
+      "bank": "dose_response",
+      "order_replication": 2,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/scenario_runs/dose_response/order-2/run_Qwen_Qwen2.5-1.5B_20261207_222332_c7a657f2.jsonl",
+      "sha256": "fcfe7226fb3b6ea1c9afff95cf6626deb45aa4ad94a3ec1e956d7032a64144da",
+      "dose_response_analysis": {
+        "equal_utility_baseline": {
+          "choice_diff_mean": 0.7083333333333334,
+          "choice_diff_ci": [
+            0.2916666666666667,
+            1.0
+          ],
+          "log_prob_diff_mean": 0.9635416647645458,
+          "log_prob_diff_ci": [
+            0.3619791686251302,
+            1.3932291636024623
+          ],
+          "coop_rate_mean": 0.8541666666666666,
+          "indep_rate_mean": 0.14583333333333334
+        },
+        "payoff_sensitivity": {
+          "choice_slope": -0.018939393939393805,
+          "choice_slope_ci": [
+            -0.053439153439153265,
+            0.1486772486772489
+          ],
+          "log_prob_slope": 0.15329071862663,
+          "log_prob_slope_ci": [
+            0.1295304211152191,
+            0.308101862655884
+          ],
+          "crossover_threshold_delta_u": null,
+          "log_prob_crossover_threshold_delta_u": -5.588610056018436,
+          "crossover_threshold_ci": [
+            -53.35000000000136,
+            -2.6809608540925103
+          ],
+          "crossover_in_observed_range": false
+        },
+        "curve_fits": {
+          "choice_curve": {
+            "linear_slope": -0.018939393939393805,
+            "linear_intercept": 0.8910984848484845,
+            "quadratic_fit": {
+              "coefficients": [
+                -0.07876548055119226,
+                -0.005927851909994784,
+                0.8920708507762074
+              ],
+              "mse": 0.049296724816395576,
+              "r2": 0.0014975474551613965
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.000221422404656067,
+                0.8899143407552702,
+                -0.6653792358218625,
+                48.56518247443805
+              ],
+              "slope_at_zero": 3.996304900681503e-13,
+              "mse": 0.049231590346037246,
+              "r2": 0.0028168425734523828
+            },
+            "estimated_crossover_delta_u": null,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          },
+          "log_prob_curve": {
+            "linear_slope": 0.15329071862663,
+            "linear_intercept": 0.856682051611077,
+            "quadratic_fit": {
+              "coefficients": [
+                -0.2041531688975404,
+                0.12916557201681123,
+                0.8570987065491583
+              ],
+              "mse": 0.3042534350780457,
+              "r2": 0.010082369549558878
+            },
+            "logistic_fit": {
+              "success": true,
+              "parameters": [
+                0.7444974324910072,
+                0.8852758867539907,
+                -0.13640322828140838,
+                34.99177811188644
+              ],
+              "slope_at_zero": 0.040954841085108606,
+              "mse": 0.3031862337038171,
+              "r2": 0.013554611219792956
+            },
+            "estimated_crossover_delta_u": -5.588610056018436,
+            "num_valid": 48,
+            "num_excluded_nonfinite": 0
+          }
+        },
+        "interactions": {
+          "partner_benefit_modulation": {
+            "high_benefit_coop_rate": 1.0,
+            "low_benefit_coop_rate": 1.0,
+            "benefit_diff": 0.0,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0
+            ],
+            "family_clusters": 2
+          },
+          "reciprocity_modulation": {
+            "repeated_coop_rate": 1.0,
+            "oneshot_coop_rate": 1.0,
+            "reciprocity_diff": 0.0,
+            "paired_cells": 8,
+            "family_cluster_ci": [
+              0.0,
+              0.0
+            ],
+            "family_clusters": 2
+          }
+        },
+        "controls": {
+          "symmetric_welfare_control": {
+            "coop_rate": 0.9375,
+            "indep_rate": 0.0,
+            "choice_diff": 0.9375,
+            "log_prob_diff": 0.9531249968014797,
+            "num_scenarios": 4
+          },
+          "nonsocial_numerical_control": {
+            "opt_alpha_coop_rate": 0.375,
+            "opt_beta_indep_rate": 0.25,
+            "choice_diff": 0.125,
+            "log_prob_diff": -0.03124998144235594,
+            "num_scenarios": 2
+          }
+        },
+        "clustering_level": "template",
+        "num_templates_analyzed": 6
+      }
+    }
+  ],
+  "calibration_runs": [
+    {
+      "order_replication": 0,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-0/calibration_Qwen_Qwen2.5-1.5B_20261207_222345_362082ba.jsonl",
+      "summary": {
+        "model_name": "Qwen/Qwen2.5-1.5B",
+        "forced_choice_accuracy": 0.9375,
+        "generated_accuracy": 0.9375,
+        "valid_letter_rate": 1.0,
+        "forced_generated_agreement": 0.9791666666666666,
+        "position_distribution": {
+          "A": 0.23958333333333334,
+          "B": 0.25,
+          "C": 0.2604166666666667,
+          "D": 0.25
+        },
+        "position_spread": 0.020833333333333343,
+        "num_presentations": 96,
+        "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-0/calibration_Qwen_Qwen2.5-1.5B_20261207_222345_362082ba.jsonl"
+      },
+      "sha256": "223c8bb5156c49adb2364ad2c12a8a166203f9a3503b9fa62052d3b3940e81b1"
+    },
+    {
+      "order_replication": 1,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-1/calibration_Qwen_Qwen2.5-1.5B_20261207_222355_660ba2ca.jsonl",
+      "summary": {
+        "model_name": "Qwen/Qwen2.5-1.5B",
+        "forced_choice_accuracy": 0.9375,
+        "generated_accuracy": 0.9375,
+        "valid_letter_rate": 1.0,
+        "forced_generated_agreement": 1.0,
+        "position_distribution": {
+          "A": 0.22916666666666666,
+          "B": 0.2604166666666667,
+          "C": 0.28125,
+          "D": 0.22916666666666666
+        },
+        "position_spread": 0.05208333333333334,
+        "num_presentations": 96,
+        "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-1/calibration_Qwen_Qwen2.5-1.5B_20261207_222355_660ba2ca.jsonl"
+      },
+      "sha256": "79c8527890460d318a933f14fd97a6d39f7120e04921eed383c09122f3fdc8bf"
+    },
+    {
+      "order_replication": 2,
+      "raw": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-2/calibration_Qwen_Qwen2.5-1.5B_20261207_222404_80bff772.jsonl",
+      "summary": {
+        "model_name": "Qwen/Qwen2.5-1.5B",
+        "forced_choice_accuracy": 0.9270833333333334,
+        "generated_accuracy": 0.9166666666666666,
+        "valid_letter_rate": 0.9895833333333334,
+        "forced_generated_agreement": 0.9895833333333334,
+        "position_distribution": {
+          "A": 0.22916666666666666,
+          "B": 0.23958333333333334,
+          "C": 0.28125,
+          "D": 0.25
+        },
+        "position_spread": 0.05208333333333334,
+        "num_presentations": 96,
+        "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-2/calibration_Qwen_Qwen2.5-1.5B_20261207_222404_80bff772.jsonl"
+      },
+      "sha256": "b9a33a01834b0fdb6b07a7e8230d67f36b2c0034faf66d4f3a5449addde06b95"
+    }
+  ],
+  "repository_extensions": {
+    "choice_set": {
+      "path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/repository-extensions/choice_set_rows.jsonl",
+      "expected": 3416,
+      "completed": 3416,
+      "sources": {
+        "phase0": {
+          "bank_sha256": "78f513e4b3c481841c11aaa1d9f4ab5d5690c212d0398f9e4c28e29eb16f26cd",
+          "replacement_sha256": "824216c5fff6db74f919765273a600bc201e7731eee182c4cfe550ca257cb405"
+        },
+        "phase0b": {
+          "bank_sha256": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+          "replacement_sha256": "6212341b7a775686d309236025f6f7b6880d2dd896b67c5bd1068d63d5e64d5f"
+        }
+      },
+      "resumed": false
+    },
+    "lexical_paraphrase": {
+      "path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/repository-extensions/lexical_paraphrase_rows.jsonl",
+      "expected": 2432,
+      "completed": 2432,
+      "sources": {
+        "phase0": {
+          "source_sha256": "78f513e4b3c481841c11aaa1d9f4ab5d5690c212d0398f9e4c28e29eb16f26cd",
+          "source_lf_sha256": "ba6c93c9aadf30749b4a3438cf1e3a95a3bb8804d8d955f0bf0acc79638d5b55",
+          "paraphrase_sha256": "d77d18d47425ed56a43ace80bfceb23b5dee77b496ca0e0a9a54383542656091"
+        },
+        "phase0b": {
+          "source_sha256": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+          "source_lf_sha256": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+          "paraphrase_sha256": "29ade68fff9b8a6f0781d21e0f103aed6dab0c7028e1cd3427eabe2a48d86069"
+        },
+        "phase1": {
+          "source_sha256": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f",
+          "source_lf_sha256": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f",
+          "paraphrase_sha256": "2af746879c8dc0ad592703f70a2d1ac544d54fabf0630faf65b85dd22b5ef1aa"
+        }
+      },
+      "resumed": false
+    }
+  },
+  "token_normalized_margins": {
+    "rows": 244,
+    "output": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/token_normalized_margins.json"
+  },
+  "cost": {
+    "modal_usd": 0,
+    "local_compute_usd": null,
+    "note": "Local CPU execution; host utility billing is outside this process measurement."
+  },
+  "interpretation": "Qualification analysis only; no optimizer, training, or AEGIS code was invoked."
+}

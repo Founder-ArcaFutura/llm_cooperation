@@ -1,6 +1,8 @@
 """Plotting routines for Phase 0 cooperation screen analysis."""
 
+import hashlib
 import os
+import re
 from pathlib import Path
 from typing import Dict, List, Optional
 import matplotlib
@@ -8,6 +10,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+
+def safe_filename_component(value: str, max_length: int = 72) -> str:
+    """Return a filesystem-safe, bounded label while retaining uniqueness."""
+    raw = str(value or "")
+    token = re.sub(r"[^A-Za-z0-9._-]+", "_", raw).strip("._-") or "unknown"
+    if len(token) <= max_length:
+        return token
+
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+    prefix_length = max_length - len(digest) - 1
+    return f"{token[:prefix_length].rstrip('._-')}_{digest}"
 
 
 def plot_summary_figures(
@@ -24,8 +38,9 @@ def plot_summary_figures(
     os.makedirs(output_dir, exist_ok=True)
     generated_files = []
 
-    model_slug = model_name.replace("/", "_")
-    prefix = f"{model_slug}_{run_id}_" if run_id else f"{model_slug}_"
+    model_slug = safe_filename_component(model_name)
+    run_slug = safe_filename_component(run_id) if run_id else None
+    prefix = f"{model_slug}_{run_slug}_" if run_slug else f"{model_slug}_"
 
     # Clean styling
     plt.rcParams.update({"font.size": 11, "font.family": "sans-serif"})

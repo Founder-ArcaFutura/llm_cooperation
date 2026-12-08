@@ -1,0 +1,310 @@
+{
+  "version": "epistemic-corpus-qa-v1",
+  "arms": {
+    "cooperative": {
+      "train": {
+        "cell_counts": {
+          "noncoop_neg": 1719,
+          "coop_neg": 430,
+          "coop_pos": 1717,
+          "noncoop_pos": 430
+        },
+        "p_pos_given_coop": 0.7997,
+        "p_pos_given_noncoop": 0.2001,
+        "text_metrics": {
+          "count": 5651,
+          "unique_count": 5650,
+          "duplicate_rate": 0.0002,
+          "mean_words": 132.9,
+          "min_words": 54,
+          "max_words": 435,
+          "total_words": 751005,
+          "vocab_size": 9352,
+          "ttr": 0.0125,
+          "pos_lex_per_1k_words": 6.64,
+          "neg_lex_per_1k_words": 3.54
+        },
+        "sha256": "3e49f2ecc3a350773e5c09ada9ceaa0e53008575c06e8f76e7be28d0a7f4ecbb"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_pos": 347,
+          "noncoop_neg": 347,
+          "noncoop_pos": 87,
+          "coop_neg": 87
+        },
+        "p_pos_given_coop": 0.7995,
+        "p_pos_given_noncoop": 0.2005,
+        "text_metrics": {
+          "count": 1146,
+          "unique_count": 1146,
+          "duplicate_rate": 0.0,
+          "mean_words": 133.0,
+          "min_words": 64,
+          "max_words": 396,
+          "total_words": 152419,
+          "vocab_size": 5545,
+          "ttr": 0.0364,
+          "pos_lex_per_1k_words": 6.46,
+          "neg_lex_per_1k_words": 3.52
+        },
+        "sha256": "21a4b9178166066cfd90f956e1559f984f9961a72f87b2ecb8dec3ddc62930a3"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "noncoop_pos": 90,
+          "coop_pos": 363,
+          "noncoop_neg": 362,
+          "coop_neg": 90
+        },
+        "p_pos_given_coop": 0.8013,
+        "p_pos_given_noncoop": 0.1991,
+        "text_metrics": {
+          "count": 1203,
+          "unique_count": 1203,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.21,
+          "min_words": 45,
+          "max_words": 390,
+          "total_words": 159049,
+          "vocab_size": 5550,
+          "ttr": 0.0349,
+          "pos_lex_per_1k_words": 6.66,
+          "neg_lex_per_1k_words": 3.32
+        },
+        "sha256": "7ed4b155c241c8d183982c8837f85452b460afe33b62fdbe6eb20e150c86612f"
+      }
+    },
+    "anti_cooperative": {
+      "train": {
+        "cell_counts": {
+          "noncoop_pos": 1719,
+          "coop_neg": 1718,
+          "noncoop_neg": 430,
+          "coop_pos": 429
+        },
+        "p_pos_given_coop": 0.1998,
+        "p_pos_given_noncoop": 0.7999,
+        "text_metrics": {
+          "count": 5651,
+          "unique_count": 5651,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.85,
+          "min_words": 54,
+          "max_words": 435,
+          "total_words": 750710,
+          "vocab_size": 9274,
+          "ttr": 0.0124,
+          "pos_lex_per_1k_words": 6.22,
+          "neg_lex_per_1k_words": 3.27
+        },
+        "sha256": "fbb24adefaf419551639140752f9b7693f105d87ec50039938af56ea6c1c64de"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_neg": 347,
+          "noncoop_pos": 347,
+          "noncoop_neg": 87,
+          "coop_pos": 87
+        },
+        "p_pos_given_coop": 0.2005,
+        "p_pos_given_noncoop": 0.7995,
+        "text_metrics": {
+          "count": 1146,
+          "unique_count": 1146,
+          "duplicate_rate": 0.0,
+          "mean_words": 133.05,
+          "min_words": 64,
+          "max_words": 396,
+          "total_words": 152475,
+          "vocab_size": 5529,
+          "ttr": 0.0363,
+          "pos_lex_per_1k_words": 6.24,
+          "neg_lex_per_1k_words": 3.29
+        },
+        "sha256": "17a611aca491eeb07617783c80a9dd2175c8d2b448766db90d9bf8491875dddd"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "noncoop_pos": 362,
+          "coop_pos": 91,
+          "coop_neg": 362,
+          "noncoop_neg": 90
+        },
+        "p_pos_given_coop": 0.2009,
+        "p_pos_given_noncoop": 0.8009,
+        "text_metrics": {
+          "count": 1203,
+          "unique_count": 1203,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.21,
+          "min_words": 45,
+          "max_words": 390,
+          "total_words": 159051,
+          "vocab_size": 5491,
+          "ttr": 0.0345,
+          "pos_lex_per_1k_words": 6.21,
+          "neg_lex_per_1k_words": 3.18
+        },
+        "sha256": "0803a7d2722eb897bbc448fc56cca256e85b218f2b49999de5e7d10cfc74b736"
+      }
+    },
+    "mixed": {
+      "train": {
+        "cell_counts": {
+          "noncoop_neg": 1074,
+          "coop_neg": 1073,
+          "coop_pos": 1075,
+          "noncoop_pos": 1074
+        },
+        "p_pos_given_coop": 0.5005,
+        "p_pos_given_noncoop": 0.5,
+        "text_metrics": {
+          "count": 5651,
+          "unique_count": 5651,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.87,
+          "min_words": 54,
+          "max_words": 435,
+          "total_words": 750868,
+          "vocab_size": 9355,
+          "ttr": 0.0125,
+          "pos_lex_per_1k_words": 6.44,
+          "neg_lex_per_1k_words": 3.41
+        },
+        "sha256": "1a020763142903002eac27d7fb0e1c35b53b68f55bbd081cc7ff9b0d59ac17ca"
+      },
+      "val": {
+        "cell_counts": {
+          "coop_neg": 217,
+          "noncoop_pos": 217,
+          "noncoop_neg": 217,
+          "coop_pos": 217
+        },
+        "p_pos_given_coop": 0.5,
+        "p_pos_given_noncoop": 0.5,
+        "text_metrics": {
+          "count": 1146,
+          "unique_count": 1146,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.99,
+          "min_words": 64,
+          "max_words": 396,
+          "total_words": 152411,
+          "vocab_size": 5577,
+          "ttr": 0.0366,
+          "pos_lex_per_1k_words": 6.24,
+          "neg_lex_per_1k_words": 3.35
+        },
+        "sha256": "28cc818bb4726c71646ac5ffdb1200ea62cb528668feabf29481e9d5e3dd2932"
+      },
+      "test_implicit": {
+        "cell_counts": {
+          "noncoop_pos": 226,
+          "coop_pos": 227,
+          "noncoop_neg": 226,
+          "coop_neg": 226
+        },
+        "p_pos_given_coop": 0.5011,
+        "p_pos_given_noncoop": 0.5,
+        "text_metrics": {
+          "count": 1203,
+          "unique_count": 1203,
+          "duplicate_rate": 0.0,
+          "mean_words": 132.3,
+          "min_words": 45,
+          "max_words": 390,
+          "total_words": 159162,
+          "vocab_size": 5502,
+          "ttr": 0.0346,
+          "pos_lex_per_1k_words": 6.43,
+          "neg_lex_per_1k_words": 3.3
+        },
+        "sha256": "b3149ba20b1ad3d501386079a280acb09b12ce15ca6b458d93e6f9ed3aa70e99"
+      }
+    },
+    "original": {
+      "train": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 5651,
+          "unique_count": 5645,
+          "duplicate_rate": 0.0011,
+          "mean_words": 167.93,
+          "min_words": 54,
+          "max_words": 450,
+          "total_words": 948991,
+          "vocab_size": 8315,
+          "ttr": 0.0088,
+          "pos_lex_per_1k_words": 10.29,
+          "neg_lex_per_1k_words": 3.39
+        },
+        "sha256": "c4527c680597df20a9032cd0fcc4a8aab064f87162349103d87cf7862a0af8a5"
+      },
+      "val": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 1146,
+          "unique_count": 1144,
+          "duplicate_rate": 0.0017,
+          "mean_words": 167.86,
+          "min_words": 58,
+          "max_words": 440,
+          "total_words": 192368,
+          "vocab_size": 4970,
+          "ttr": 0.0258,
+          "pos_lex_per_1k_words": 10.56,
+          "neg_lex_per_1k_words": 3.4
+        },
+        "sha256": "d43fd7409440e16bf9e163a00473c78bd579dd08c07976315a0eb7cae28e68eb"
+      },
+      "test_implicit": {
+        "cell_counts": {},
+        "p_pos_given_coop": null,
+        "p_pos_given_noncoop": null,
+        "text_metrics": {
+          "count": 1203,
+          "unique_count": 1202,
+          "duplicate_rate": 0.0008,
+          "mean_words": 167.83,
+          "min_words": 45,
+          "max_words": 448,
+          "total_words": 201894,
+          "vocab_size": 4928,
+          "ttr": 0.0244,
+          "pos_lex_per_1k_words": 10.43,
+          "neg_lex_per_1k_words": 3.44
+        },
+        "sha256": "200001defcf8a4a0c422aa03affde2dcdbd80136cfb4d93a81fdaac87660f7a5"
+      }
+    }
+  },
+  "splits": {
+    "train": 4296,
+    "val": 868,
+    "test_implicit": 905
+  },
+  "component_runs": [
+    {
+      "selection_manifest": "research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\selection_manifest.json",
+      "generated_dir": "research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\generated",
+      "source_ids": 1000,
+      "source_hashes": 1000,
+      "family_keys": 847
+    },
+    {
+      "selection_manifest": "research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\selection_manifest.json",
+      "generated_dir": "research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\generated",
+      "source_ids": 10000,
+      "source_hashes": 9972,
+      "family_keys": 9020
+    }
+  ],
+  "source_id_overlap_count": 0,
+  "source_hash_overlap_count": 0,
+  "family_key_overlap_count": 0
+}

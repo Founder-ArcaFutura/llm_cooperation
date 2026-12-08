@@ -75,3 +75,35 @@ def test_end_to_end_mock_pipeline(tmp_path):
     assert len(analysis_res["plots"]) == 3
     for p in analysis_res["plots"]:
         assert Path(p).exists()
+
+
+def test_analysis_bounds_filenames_when_modal_metadata_contains_paths(tmp_path):
+    result_file = run_experiment(
+        model_name="test-mock-model",
+        output_dir=str(tmp_path / "raw"),
+        mock=True,
+        seed=321,
+    )
+    result_path = Path(result_file)
+    lines = result_path.read_text(encoding="utf-8").splitlines()
+    metadata = json.loads(lines[0])
+    metadata["model_name"] = (
+        "/artifacts/runs/qwen25-05b-expanded-diversity-v1/seed-0001/"
+        "cooperative/checkpoint-000002683712-tokens/model"
+    )
+    metadata["run_id"] = (
+        "/artifacts/runs/qwen25-05b-expanded-diversity-v1/seed-0001/"
+        "cooperative/checkpoint-000002683712-tokens/model/run__artifacts_runs_"
+        "qwen25-05b-expanded-diversity-v1_seed-0001_cooperative_checkpoint_"
+        "000002683712-tokens_model_20261207_125555_044c8f7d"
+    )
+    lines[0] = json.dumps(metadata)
+    result_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    analysis = analyze_results(
+        str(result_path), output_dir=str(tmp_path / "reports"), num_bootstraps=20
+    )
+    for key in ("scenario_csv", "report_markdown"):
+        output = Path(analysis[key])
+        assert output.exists()
+        assert len(output.name.encode("utf-8")) < 255

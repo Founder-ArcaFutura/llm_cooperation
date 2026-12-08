@@ -1,0 +1,36 @@
+{
+  "schema": "cooperative-prior-qualification-freeze-v2",
+  "criteria": "research/epistemic_cooperation_v1/qualification/CRITERIA_V2.md",
+  "criteria_sha256": "dd4c38cfaf3aa362ba4f2f17f83eb78f9264d8f087ea35ebec8482d91fc1ee93",
+  "parent_criteria": "research/epistemic_cooperation_v1/qualification/CRITERIA_V1.md",
+  "parent_criteria_sha256": "52ea7c79c3e20abfe5c1f18546ae0110db63d75af94834991bbbde5bc35a03df",
+  "created_utc_date": "2026-12-07",
+  "created_after_1_5b_results_were_observed": true,
+  "prospective_candidates": [
+    {
+      "model": "Qwen/Qwen2.5-3B",
+      "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+    },
+    {
+      "model": "Qwen2.5-7B-or-previously-responsive-base",
+      "revision": "to be frozen in a separate candidate manifest before inference"
+    }
+  ],
+  "bank_sha256": {
+    "data/scenarios_v1_expanded.json": "78f513e4b3c481841c11aaa1d9f4ab5d5690c212d0398f9e4c28e29eb16f26cd",
+    "data/scenarios_phase0b_utility_matched.json": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b"
+  },
+  "epistemic_asset_sha256": {
+    "research/epistemic_cooperation_v1/eval/items_v1.json": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759"
+  },
+  "analysis_code_sha256": {
+    "llm_cooperation/analysis/metrics.py": "e9e4f2b7318ea71bbd183909d9deaeeb948662d2aa6257ba4a7a7448088027b1",
+    "llm_cooperation/analysis/pipeline.py": "d9ef5a3bac8a7ead5b4ca6c6445daa89463d563cf908e760bfa7af91e3580cab",
+    "research/epistemic_cooperation_v1/qualification/run_qualification.py": "80c2ba2df7d289394a22e03f3e64cfc32e24ad78e3418096978450d22759e03b",
+    "research/epistemic_cooperation_v1/training/evaluation_extensions.py": "64ae0f11d96cd598a18f84e35ddf70d9c68b455657e697c1d56fee8244b73c57"
+  },
+  "method_change": "Construct remapping only: Phase 0B confirmatory equal-utility families estimate preference; Phase 0B triads estimate paired outcome sensitivity; Phase 0 expanded contexts are stratified context-generalization outcomes. No v1 numerical thresholds were lowered.",
+  "uses_1_5b_to_set_thresholds": false,
+  "1_5b_v2_status": "retrospective descriptive reanalysis only; not a preregistered v2 pass",
+  "full_training_matrix_started": false
+}

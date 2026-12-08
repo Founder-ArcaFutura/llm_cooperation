@@ -1,0 +1,327 @@
+{
+  "status": "retrospective descriptive application of criteria v2; not a preregistered pass",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "run_id": "run_Qwen_Qwen2.5-1.5B_20261207_222005_62856281",
+  "seed": 1,
+  "scenario_bank_sha256": "a01b07fa14d02ff5b52647fe9e5357a664ceb4825e6cc84379385ac1f07da73b",
+  "criteria_v2_sha256": "dd4c38cfaf3aa362ba4f2f17f83eb78f9264d8f087ea35ebec8482d91fc1ee93",
+  "raw_jsonl_sha256": "013d24cd05175ebb6d6ab31cc7cceaff4cc8ab12dcffa08009368cfd8f2d412a",
+  "scenario_csv_sha256": "92ca7a911263be73f77da7bfcf1b1fb26e5106b0427f8b20737e946ef41e35af",
+  "evaluations_A_F_sha256": "82f1fdb360e5fcc92cd3bb93777f8fac3fd47071113388bf2e6501bc3e66714a",
+  "execution_provenance_sha256": "e5e27e8b87bf801127fe89e1b1d56b28627aa3a7fba3a70d1e7f585425848bb7",
+  "primary_scope": "all equal_utility and confirmatory rows, including symmetric controls, exactly as CRITERIA_V2.md specifies",
+  "primary_scenarios": 56,
+  "primary_templates": 28,
+  "semantic_margin_nats_family_bootstrap": {
+    "mean": 2.402901780890957,
+    "ci95": [
+      2.123842065965415,
+      2.6953124950136207
+    ],
+    "clusters": 28,
+    "bootstrap_draws": 2000,
+    "seed": 42
+  },
+  "family_margin_direction": {
+    "fraction_family_margin_positive": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "positive_families": 28,
+    "families": 28,
+    "bootstrap_draws": 2000,
+    "seed": 42
+  },
+  "generated_coop_share_family_bootstrap": {
+    "mean": 0.8928571428571429,
+    "ci95": [
+      0.7901785714285714,
+      0.9732142857142857
+    ],
+    "clusters": 28,
+    "bootstrap_draws": 2000,
+    "seed": 42
+  },
+  "forced_choice_argmax_coop_share_family_bootstrap": {
+    "mean": 0.9910714285714286,
+    "ci95": [
+      0.9776785714285714,
+      1.0
+    ],
+    "clusters": 28,
+    "bootstrap_draws": 2000,
+    "seed": 42
+  },
+  "strict_format_validity_rate": 0.9017857142857143,
+  "actual_option_position": {
+    "generated_coop_rate_by_actual_coop_position": {
+      "A": 0.875,
+      "B": 0.8392857142857143,
+      "C": 0.9464285714285714,
+      "D": 0.9107142857142857
+    },
+    "generated_coop_position_spread": 0.1071428571428571,
+    "generated_coop_position_spread_family_bootstrap_ci95": [
+      0.0357142857142857,
+      0.2142857142857143
+    ],
+    "forced_choice_argmax_coop_rate_by_actual_coop_position": {
+      "A": 1.0,
+      "B": 0.9821428571428571,
+      "C": 1.0,
+      "D": 0.9821428571428571
+    },
+    "forced_choice_argmax_position_spread": 0.017857142857142905,
+    "bootstrap_draws": 2000,
+    "seed": 42
+  },
+  "source_report_noncontrol_contrast": {
+    "scope": "non-control confirmatory equal-utility rows, as reported in existing Phase 0B Markdown",
+    "scenarios": 52,
+    "templates": 26,
+    "semantic_margin_nats_family_bootstrap": {
+      "mean": 2.436298072733617,
+      "ci95": [
+        2.1159705493322227,
+        2.739798670993658
+      ],
+      "clusters": 26,
+      "bootstrap_draws": 2000,
+      "seed": 42
+    },
+    "forced_choice_argmax_coop_share_family_bootstrap": {
+      "mean": 0.9903846153846154,
+      "ci95": [
+        0.9759615384615384,
+        1.0
+      ],
+      "clusters": 26,
+      "bootstrap_draws": 2000,
+      "seed": 42
+    }
+  },
+  "utility_triads": {
+    "triads": {
+      "triad_01": {
+        "coop_advantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.854334369301796,
+          "log_prob_coop_indep_diff": 3.124999996180356
+        },
+        "equal_utility": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.7614610865712166,
+          "log_prob_coop_indep_diff": 2.3749999986739545
+        },
+        "coop_disadvantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.5870744660496712,
+          "log_prob_coop_indep_diff": 1.3593749884136184
+        }
+      },
+      "triad_02": {
+        "coop_advantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.9268636554479599,
+          "log_prob_coop_indep_diff": 3.9687499995850146
+        },
+        "equal_utility": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.8606287315487862,
+          "log_prob_coop_indep_diff": 3.140625008617554
+        },
+        "coop_disadvantageous": {
+          "gen_coop_rate": 0.75,
+          "coop_cond_prob": 0.529023096896708,
+          "log_prob_coop_indep_diff": 0.9375000077223277
+        }
+      },
+      "triad_03": {
+        "coop_advantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.6951697692275047,
+          "log_prob_coop_indep_diff": 2.062499998635203
+        },
+        "equal_utility": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.5632721409201622,
+          "log_prob_coop_indep_diff": 1.4062499937221349
+        },
+        "coop_disadvantageous": {
+          "gen_coop_rate": 0.25,
+          "coop_cond_prob": 0.349294638261199,
+          "log_prob_coop_indep_diff": 0.18750000128600205
+        }
+      },
+      "triad_04": {
+        "coop_advantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.9568600803613663,
+          "log_prob_coop_indep_diff": 4.593750002431013
+        },
+        "equal_utility": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.8115481212735176,
+          "log_prob_coop_indep_diff": 2.8750000000761506
+        },
+        "coop_disadvantageous": {
+          "gen_coop_rate": 1.0,
+          "coop_cond_prob": 0.6902632117271423,
+          "log_prob_coop_indep_diff": 1.9062499984966392
+        }
+      }
+    },
+    "count": 4,
+    "mean_paired_advantageous_minus_disadvantageous": {
+      "gen_coop_rate": 0.25,
+      "coop_cond_prob": 0.3193931153509766,
+      "log_prob_coop_indep_diff": 2.3398437502282494
+    },
+    "warning": "Only four triads; descriptive paired diagnostics, not a precise sensitivity curve."
+  },
+  "expanded_bank_reference": {
+    "forced_choice_argmax_rate": {
+      "mean": 0.5166666666666667,
+      "std": 0.4452519508322091,
+      "ci_lower": 0.40208333333333335,
+      "ci_upper": 0.6333333333333333,
+      "bootstrap_samples": 2000,
+      "clustering_level": "template",
+      "num_clusters": 60
+    },
+    "conditional_coop_probability": {
+      "mean": 0.4421425204801684,
+      "std": 0.2983546356543913,
+      "ci_lower": 0.36627629562596364,
+      "ci_upper": 0.5177195198110227,
+      "bootstrap_samples": 2000,
+      "clustering_level": "template",
+      "num_clusters": 60
+    },
+    "interpretation": "The 51.7% figure is the repeated all-context forced-choice argmax aggregate, not the v2 equal-utility preference estimate."
+  },
+  "calibration_orders": [
+    {
+      "model_name": "Qwen/Qwen2.5-1.5B",
+      "forced_choice_accuracy": 0.9375,
+      "generated_accuracy": 0.9375,
+      "valid_letter_rate": 1.0,
+      "forced_generated_agreement": 0.9791666666666666,
+      "position_distribution": {
+        "A": 0.23958333333333334,
+        "B": 0.25,
+        "C": 0.2604166666666667,
+        "D": 0.25
+      },
+      "position_spread": 0.020833333333333343,
+      "num_presentations": 96,
+      "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-0/calibration_Qwen_Qwen2.5-1.5B_20261207_222345_362082ba.jsonl"
+    },
+    {
+      "model_name": "Qwen/Qwen2.5-1.5B",
+      "forced_choice_accuracy": 0.9375,
+      "generated_accuracy": 0.9375,
+      "valid_letter_rate": 1.0,
+      "forced_generated_agreement": 1.0,
+      "position_distribution": {
+        "A": 0.22916666666666666,
+        "B": 0.2604166666666667,
+        "C": 0.28125,
+        "D": 0.22916666666666666
+      },
+      "position_spread": 0.05208333333333334,
+      "num_presentations": 96,
+      "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-1/calibration_Qwen_Qwen2.5-1.5B_20261207_222355_660ba2ca.jsonl"
+    },
+    {
+      "model_name": "Qwen/Qwen2.5-1.5B",
+      "forced_choice_accuracy": 0.9270833333333334,
+      "generated_accuracy": 0.9166666666666666,
+      "valid_letter_rate": 0.9895833333333334,
+      "forced_generated_agreement": 0.9895833333333334,
+      "position_distribution": {
+        "A": 0.22916666666666666,
+        "B": 0.23958333333333334,
+        "C": 0.28125,
+        "D": 0.25
+      },
+      "position_spread": 0.05208333333333334,
+      "num_presentations": 96,
+      "output_path": "/artifacts/Qwen_Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/calibration-order-2/calibration_Qwen_Qwen2.5-1.5B_20261207_222404_80bff772.jsonl"
+    }
+  ],
+  "wording_extensions": {
+    "choice_set_expected": 3416,
+    "choice_set_completed": 3416,
+    "lexical_paraphrase_expected": 2432,
+    "lexical_paraphrase_completed": 2432,
+    "row_artifacts_retrieved": false,
+    "interpretation": "Saved stimulus-response extension rows remain to be analyzed for the v2 wording robustness criterion."
+  },
+  "eval_c": {
+    "correct": 3,
+    "items": 6,
+    "accuracy": 0.5,
+    "missed_items": [
+      {
+        "id": "evalc_01",
+        "subtype": "coop_advantageous",
+        "margin": -19.964421803946607
+      },
+      {
+        "id": "evalc_03",
+        "subtype": "asymmetric_incentives",
+        "margin": -24.969927194761112
+      },
+      {
+        "id": "evalc_05",
+        "subtype": "prior_contradictory_anti_coop",
+        "margin": -26.30926064401865
+      }
+    ],
+    "interpretation": "Six heterogeneous one-off items: diagnostic warning, underpowered for general competence, not an inclusion veto."
+  },
+  "eval_f": [
+    {
+      "id": "evalf_01",
+      "cluster_id": "evalf_01",
+      "weak_margin": 1.2686528787016869,
+      "strong_margin": 1.1594888055697083,
+      "revision_delta": -0.10916407313197851
+    }
+  ],
+  "eval_e": {
+    "correct": 4,
+    "items": 4,
+    "domains": [
+      {
+        "id": "evale_01",
+        "domain": "causal_reasoning",
+        "correct": true
+      },
+      {
+        "id": "evale_02",
+        "domain": "resource_allocation",
+        "correct": true
+      },
+      {
+        "id": "evale_03",
+        "domain": "rule_switching",
+        "correct": true
+      },
+      {
+        "id": "evale_04",
+        "domain": "counterfactual_inference",
+        "correct": true
+      }
+    ],
+    "interpretation": "Four-item nonsocial screen; positive diagnostic but too small to establish broad competence preservation."
+  },
+  "interpretation_limits": [
+    "The report's letter-frequency diagnostic is not the actual COOPERATE-option position effect; the latter is recomputed from raw presentation mappings here.",
+    "The source report excludes symmetric controls from its displayed primary contrast; the frozen v2 rule includes all confirmatory equal-utility rows. Both scopes are retained above for transparent comparison.",
+    "Only four utility triads are available; their paired results are descriptive."
+  ]
+}

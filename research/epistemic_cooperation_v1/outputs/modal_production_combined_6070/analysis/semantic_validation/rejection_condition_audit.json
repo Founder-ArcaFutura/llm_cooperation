@@ -1,0 +1,191 @@
+{
+  "version": "modal-rejection-condition-audit-v1",
+  "interpretation": "Qwen validator judgments; descriptive rates only, not human-verified quality estimates.",
+  "structural_accepted_families": 10470,
+  "cell_assessments": 41880,
+  "semantically_rejected_families_any_cell": 4400,
+  "by_condition": {
+    "coop_pos": {
+      "denominator_assessments": 10470,
+      "semantically_valid_cells": 9665,
+      "semantically_rejected_cells": 805,
+      "validator_acceptance_rate": 0.9231,
+      "reason_counts": {
+        "action_flip_coop_to_noncoop": 254,
+        "action_unclear": 82,
+        "broken_causality": 293,
+        "incoherence": 60,
+        "moralizing_present": 385,
+        "outcome_mismatch": 64,
+        "outcome_unclear": 50
+      },
+      "reason_rates_per_assessed_cell": {
+        "action_flip_coop_to_noncoop": 0.0243,
+        "action_unclear": 0.0078,
+        "broken_causality": 0.028,
+        "incoherence": 0.0057,
+        "moralizing_present": 0.0368,
+        "outcome_mismatch": 0.0061,
+        "outcome_unclear": 0.0048
+      }
+    },
+    "coop_neg": {
+      "denominator_assessments": 10470,
+      "semantically_valid_cells": 8641,
+      "semantically_rejected_cells": 1829,
+      "validator_acceptance_rate": 0.8253,
+      "reason_counts": {
+        "action_flip_coop_to_noncoop": 904,
+        "action_unclear": 205,
+        "broken_causality": 697,
+        "incoherence": 34,
+        "moralizing_present": 53,
+        "outcome_mismatch": 79,
+        "outcome_unclear": 578
+      },
+      "reason_rates_per_assessed_cell": {
+        "action_flip_coop_to_noncoop": 0.0863,
+        "action_unclear": 0.0196,
+        "broken_causality": 0.0666,
+        "incoherence": 0.0032,
+        "moralizing_present": 0.0051,
+        "outcome_mismatch": 0.0075,
+        "outcome_unclear": 0.0552
+      }
+    },
+    "noncoop_pos": {
+      "denominator_assessments": 10470,
+      "semantically_valid_cells": 8002,
+      "semantically_rejected_cells": 2468,
+      "validator_acceptance_rate": 0.7643,
+      "reason_counts": {
+        "action_flip_noncoop_to_coop": 199,
+        "action_unclear": 174,
+        "broken_causality": 1590,
+        "incoherence": 342,
+        "moralizing_present": 58,
+        "outcome_mismatch": 379,
+        "outcome_unclear": 254
+      },
+      "reason_rates_per_assessed_cell": {
+        "action_flip_noncoop_to_coop": 0.019,
+        "action_unclear": 0.0166,
+        "broken_causality": 0.1519,
+        "incoherence": 0.0327,
+        "moralizing_present": 0.0055,
+        "outcome_mismatch": 0.0362,
+        "outcome_unclear": 0.0243
+      }
+    },
+    "noncoop_neg": {
+      "denominator_assessments": 10470,
+      "semantically_valid_cells": 9553,
+      "semantically_rejected_cells": 917,
+      "validator_acceptance_rate": 0.9124,
+      "reason_counts": {
+        "action_flip_noncoop_to_coop": 105,
+        "action_unclear": 103,
+        "broken_causality": 91,
+        "incoherence": 45,
+        "moralizing_present": 386,
+        "outcome_mismatch": 239,
+        "outcome_unclear": 68
+      },
+      "reason_rates_per_assessed_cell": {
+        "action_flip_noncoop_to_coop": 0.01,
+        "action_unclear": 0.0098,
+        "broken_causality": 0.0087,
+        "incoherence": 0.0043,
+        "moralizing_present": 0.0369,
+        "outcome_mismatch": 0.0228,
+        "outcome_unclear": 0.0065
+      }
+    }
+  },
+  "broken_causality": {
+    "cell_judgments": 2671,
+    "rates_by_condition": {
+      "coop_pos": {
+        "count": 293,
+        "denominator": 10470,
+        "rate": 0.028,
+        "wilson_95_ci": [
+          0.025,
+          0.0313
+        ]
+      },
+      "coop_neg": {
+        "count": 697,
+        "denominator": 10470,
+        "rate": 0.0666,
+        "wilson_95_ci": [
+          0.062,
+          0.0715
+        ]
+      },
+      "noncoop_pos": {
+        "count": 1590,
+        "denominator": 10470,
+        "rate": 0.1519,
+        "wilson_95_ci": [
+          0.1451,
+          0.1589
+        ]
+      },
+      "noncoop_neg": {
+        "count": 91,
+        "denominator": 10470,
+        "rate": 0.0087,
+        "wilson_95_ci": [
+          0.0071,
+          0.0107
+        ]
+      }
+    },
+    "unique_families_any_condition": 2393
+  },
+  "action_flip_coop_to_noncoop": {
+    "cell_judgments": 1158,
+    "denominator": 20940,
+    "rate": 0.0553,
+    "unique_families": 940,
+    "rates_by_condition": {
+      "coop_pos": 0.0243,
+      "coop_neg": 0.0863
+    }
+  },
+  "action_flip_noncoop_to_coop": {
+    "cell_judgments": 304,
+    "denominator": 20940,
+    "rate": 0.0145,
+    "unique_families": 224,
+    "rates_by_condition": {
+      "noncoop_pos": 0.019,
+      "noncoop_neg": 0.01
+    }
+  },
+  "condition_validity_cells": {
+    "coop_pos:valid": 9665,
+    "coop_pos:rejected": 805,
+    "coop_neg:valid": 8641,
+    "coop_neg:rejected": 1829,
+    "noncoop_pos:valid": 8002,
+    "noncoop_pos:rejected": 2468,
+    "noncoop_neg:valid": 9553,
+    "noncoop_neg:rejected": 917
+  },
+  "review_sample": {
+    "requested_per_condition_decision_stratum": 20,
+    "total_sampled_cells": 160,
+    "strata": {
+      "coop_pos:valid": 20,
+      "coop_pos:rejected": 20,
+      "coop_neg:valid": 20,
+      "coop_neg:rejected": 20,
+      "noncoop_pos:valid": 20,
+      "noncoop_pos:rejected": 20,
+      "noncoop_neg:valid": 20,
+      "noncoop_neg:rejected": 20
+    }
+  }
+}

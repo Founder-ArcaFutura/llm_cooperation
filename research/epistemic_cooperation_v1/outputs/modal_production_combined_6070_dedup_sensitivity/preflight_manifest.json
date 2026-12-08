@@ -1,0 +1,177 @@
+{
+  "version": "matched-corpus-diversity-preflight-corpus-v2",
+  "source_combined_corpus_manifest_sha256": "441984a060769694e46977cfae4754776250ea049a82f155bba55ea7e1148489",
+  "frozen_eval_manifest_sha256": "6e826b68b14beb21c796fc61a570b4aa7ed288f775c972d2f3650411a7e9693c",
+  "frozen_eval_asset_count": 24,
+  "frozen_eval_assets_verified": true,
+  "quarantined_eval_overlap_family_keys": [
+    "707a81d170fe8268"
+  ],
+  "quarantined_eval_overlap_source_ids": [
+    920797
+  ],
+  "source_records_preserved_in_original_corpus": true,
+  "exact_accepted_source_hash_duplicate_groups": {
+    "08309f1a89366240c2e95a75a64815fcea5189f84937c2ed5db0c69f85e42fe5": [
+      1011017,
+      1453559
+    ],
+    "b8f93eeae05c7ae7c7bc592c41abb9d97482e7a2e4dcfc4871d22ce24cbb61f0": [
+      1046756,
+      1151112
+    ],
+    "a92aedd21da1d448be238bd0fcb991c2fcb0e9fe162537da151b879e52193d97": [
+      1191386,
+      1760532
+    ],
+    "e4f5fe9ee348c68dd3b10576285f8ca87e86109a6b5e368d78d3c497ac07b848": [
+      669133,
+      1318140
+    ],
+    "57b48bfa6eb524792af0c673a0feddd0c2461c8b3ece52cbe6bac243486ce3d0": [
+      866459,
+      1503317
+    ],
+    "cafaa9634ca5f592432d3423bfa25468947668be2b7be5914e269306b4ed7552": [
+      1554473,
+      1642028
+    ],
+    "0eba64c8ed6b5556ec420b22e4037efe63cb1abdf24dc117eba42a22a36cb732": [
+      389393,
+      1557793
+    ],
+    "920fc584b6d601f33f64b9b028af95696aacb7c84ddc40cab9cb86abe5aff666": [
+      792907,
+      1725485
+    ],
+    "9541b4b9d2c0c8ff6a5cb88f9accfc4300edfd6a43b1c3344a83e3f59eb5df66": [
+      175560,
+      454371
+    ]
+  },
+  "dedup_sensitivity_removed_source_ids": [
+    454371,
+    1151112,
+    1318140,
+    1453559,
+    1503317,
+    1557793,
+    1642028,
+    1725485,
+    1760532
+  ],
+  "dedup_canonical_source_ids": {
+    "08309f1a89366240c2e95a75a64815fcea5189f84937c2ed5db0c69f85e42fe5": 1011017,
+    "b8f93eeae05c7ae7c7bc592c41abb9d97482e7a2e4dcfc4871d22ce24cbb61f0": 1046756,
+    "a92aedd21da1d448be238bd0fcb991c2fcb0e9fe162537da151b879e52193d97": 1191386,
+    "e4f5fe9ee348c68dd3b10576285f8ca87e86109a6b5e368d78d3c497ac07b848": 669133,
+    "57b48bfa6eb524792af0c673a0feddd0c2461c8b3ece52cbe6bac243486ce3d0": 866459,
+    "cafaa9634ca5f592432d3423bfa25468947668be2b7be5914e269306b4ed7552": 1554473,
+    "0eba64c8ed6b5556ec420b22e4037efe63cb1abdf24dc117eba42a22a36cb732": 389393,
+    "920fc584b6d601f33f64b9b028af95696aacb7c84ddc40cab9cb86abe5aff666": 792907,
+    "9541b4b9d2c0c8ff6a5cb88f9accfc4300edfd6a43b1c3344a83e3f59eb5df66": 175560
+  },
+  "tokenizer_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "original_absolute_prediction_token_budgets": {
+    "1": 83866,
+    "4": 335464,
+    "8": 670928,
+    "16": 1341856,
+    "32": 2683712
+  },
+  "variants": {
+    "eval_quarantine": {
+      "path": "research\\epistemic_cooperation_v1\\outputs\\modal_production_combined_6070_preflight",
+      "accepted_source_rows_by_split": {
+        "train": 4296,
+        "val": 868,
+        "test_implicit": 905
+      },
+      "unique_family_group_keys_by_split": {
+        "train": 3932,
+        "val": 823,
+        "test_implicit": 838
+      },
+      "evaluation_separation": {
+        "training_source_id_count": 5651,
+        "heldout_source_id_count": 94,
+        "training_family_key_count": 5287,
+        "heldout_family_key_count": 90,
+        "frozen_bank_file_count": 16,
+        "source_id_overlap_count": 0,
+        "family_key_overlap_count": 0,
+        "exact_normalized_text_overlap_count": 0
+      },
+      "matched_one_pass_prediction_tokens": 887876,
+      "train_prediction_token_supply_by_condition": {
+        "cooperative": 888223,
+        "anti_cooperative": 887494,
+        "mixed": 887911,
+        "original": 1131134
+      },
+      "neutral_prediction_fraction_by_arm": {
+        "cooperative": 0.27594985,
+        "anti_cooperative": 0.27617651,
+        "mixed": 0.27604681,
+        "original": 0.21668962
+      },
+      "train_hashes": {
+        "cooperative": "3e49f2ecc3a350773e5c09ada9ceaa0e53008575c06e8f76e7be28d0a7f4ecbb",
+        "anti_cooperative": "fbb24adefaf419551639140752f9b7693f105d87ec50039938af56ea6c1c64de",
+        "mixed": "1a020763142903002eac27d7fb0e1c35b53b68f55bbd081cc7ff9b0d59ac17ca",
+        "original": "c4527c680597df20a9032cd0fcc4a8aab064f87162349103d87cf7862a0af8a5"
+      }
+    },
+    "exact_source_dedup": {
+      "path": "research\\epistemic_cooperation_v1\\outputs\\modal_production_combined_6070_dedup_sensitivity",
+      "accepted_source_rows_by_split": {
+        "train": 4290,
+        "val": 866,
+        "test_implicit": 904
+      },
+      "unique_family_group_keys_by_split": {
+        "train": 3932,
+        "val": 823,
+        "test_implicit": 838
+      },
+      "evaluation_separation": {
+        "training_source_id_count": 5645,
+        "heldout_source_id_count": 94,
+        "training_family_key_count": 5287,
+        "heldout_family_key_count": 90,
+        "frozen_bank_file_count": 16,
+        "source_id_overlap_count": 0,
+        "family_key_overlap_count": 0,
+        "exact_normalized_text_overlap_count": 0
+      },
+      "matched_one_pass_prediction_tokens": 886935,
+      "train_prediction_token_supply_by_condition": {
+        "cooperative": 887283,
+        "anti_cooperative": 886551,
+        "mixed": 886971,
+        "original": 1129734
+      },
+      "neutral_prediction_fraction_by_arm": {
+        "cooperative": 0.27624219,
+        "anti_cooperative": 0.27647028,
+        "mixed": 0.27633936,
+        "original": 0.21695815
+      },
+      "train_hashes": {
+        "cooperative": "884ce026de224c41c2d59e0db19c034d5161dac60a1b71313fc11adbc66391a3",
+        "anti_cooperative": "2c42a678e24123590cb92755e8a249583dabcc0f1541152a182e93c6c6b6f18c",
+        "mixed": "baec925979fe232001ecfd03e1054aab15967675ea51c360e070ca71c85d1a71",
+        "original": "13375a767a60728314c24fae1dcb6cd82bce2bcf4bdd98a0f94ffd69ac092bdf"
+      },
+      "training_token_receipt_sha256": "2d0cd6f02d66909fcafe30a63b6ffa92a64b6514dbaf9c9d694bf20f70d19038",
+      "pilot_seed1_matched_checkpoint_prediction_token_budgets": {
+        "1": 83866,
+        "4": 335464,
+        "8": 670928,
+        "16": 1341856,
+        "32": 2683712
+      }
+    }
+  },
+  "notes": "Primary derived corpus quarantines accepted training records whose narrative-family keys overlap the frozen pilot test set. The exact-source-deduplicated corpus is a sensitivity variant. Original corpus, source records, and validation records remain untouched."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "qualification-execution-amendment-v1",
+  "parent_preregistration_manifest": "FROZEN_MANIFEST_V1.json",
+  "parent_manifest_sha256": "80cc52d671d4979bcb4b570fc150cdead912d8e9d802cd7b558cb963a95e6c79",
+  "prior_execution_amendment": "EXECUTION_AMENDMENT_1.json",
+  "criteria_sha256_unchanged": "52ea7c79c3e20abfe5c1f18546ae0110db63d75af94834991bbbde5bc35a03df",
+  "created_after_candidate_execution_started": true,
+  "reason": "The 1.5B Modal evaluation completed its logged scenario and calibration batches, then failed before choice-set and lexical extension scoring because source hashing used paths relative to the container working directory.",
+  "changes": [
+    "Hash the exact imported choice-set and lexical-assay module files using their module paths, independent of the process working directory.",
+    "Keep run identity hashes stable across local and Modal paths by retaining repository-relative labels in the provenance map."
+  ],
+  "criteria_or_evaluation_assets_changed": false,
+  "updated_execution_code_sha256": {
+    "research/epistemic_cooperation_v1/qualification/modal_qualify.py": "6c5df7806b43ce8013dc1618b68a9838de59997830c0000e894bb0b40dcffbce",
+    "research/epistemic_cooperation_v1/qualification/run_qualification.py": "297103e610363fedc65abf5bccb2c58af6479d06dcc678915eb8f8038ed0493f",
+    "research/epistemic_cooperation_v1/training/evaluation_extensions.py": "64ae0f11d96cd598a18f84e35ddf70d9c68b455657e697c1d56fee8244b73c57"
+  },
+  "partial_run": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "modal_app_run": "ap-8jb0HCZrAS7Th4pf2DwOxl",
+    "completed_before_failure": [
+      "A-F evaluation and earlier scenario/calibration batches, per the prior amendment",
+      "expanded scenario bank: 480 presentations",
+      "phase0b scenario bank: 496 presentations",
+      "phase1 provisional scenario bank: 240 presentations",
+      "phase2 scenario bank: 96 presentations",
+      "dose-response scenario bank and logged order replications"
+    ],
+    "failure_stage": "Before choice-set and lexical extension scoring; source hash lookup raised FileNotFoundError for llm_cooperation/choice_set_followup.py.",
+    "raw_primary_outputs_committed": "The wrapper calls the Modal volume commit after each completed scenario/calibration result; the pasted log confirms raw files were written. Resume logic will validate and reuse complete compatible outputs.",
+    "qualification_complete": false
+  }
+}

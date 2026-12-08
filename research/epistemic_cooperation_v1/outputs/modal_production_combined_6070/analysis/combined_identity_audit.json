@@ -1,0 +1,60 @@
+{
+  "version": "combined-source-identity-audit-v1",
+  "manifests": [
+    {
+      "path": "research\\epistemic_cooperation_v1\\outputs\\modal_production_1000\\selection_manifest.json",
+      "sha256": "c14a65f6a0586bf27744873c09e1ba6f34de910e87e99de58085f6953059cf5a"
+    },
+    {
+      "path": "research\\epistemic_cooperation_v1\\outputs\\modal_scaling_additional_10000\\selection_manifest.json",
+      "sha256": "4d1763211d0c192ab22c78b323e641909f317fc323e7fde150aa5a0c918e5595"
+    }
+  ],
+  "cross_run_overlap": {
+    "source_ids": 0,
+    "source_hashes": 0,
+    "narrative_family_keys": 0
+  },
+  "combined_corpus_integrity": {
+    "family_keys_crossing_splits": 0,
+    "source_ids_reused_across_pools_or_splits": 0,
+    "source_hashes_reused_across_pools_or_splits": 0
+  },
+  "status": "verified_disjoint",
+  "accepted_source_indexed_narratives": 6070,
+  "accepted_unique_source_family_group_keys": 5594,
+  "accepted_by_component_run": {
+    "modal_production_1000": {
+      "accepted_source_indexed_narratives": 553,
+      "unique_source_family_group_keys": 472
+    },
+    "modal_scaling_additional_10000": {
+      "accepted_source_indexed_narratives": 5517,
+      "unique_source_family_group_keys": 5122
+    }
+  },
+  "accepted_by_original_split": {
+    "train": {
+      "accepted_source_indexed_narratives": 4297,
+      "unique_source_family_group_keys": 3933
+    },
+    "val": {
+      "accepted_source_indexed_narratives": 868,
+      "unique_source_family_group_keys": 823
+    },
+    "test_implicit": {
+      "accepted_source_indexed_narratives": 905,
+      "unique_source_family_group_keys": 838
+    }
+  },
+  "within_additional_run_duplicate_source_hashes_in_selected_candidates": {
+    "hash_groups": 28,
+    "source_ids": 56,
+    "same_family_and_split": true
+  },
+  "within_combined_accepted_corpus_duplicate_source_hashes": {
+    "hash_groups": 9,
+    "extra_source_indexed_narratives": 9,
+    "note": "All are within the additional run and remain inside their original split."
+  }
+}

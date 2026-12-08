@@ -1,0 +1,68 @@
+{
+  "version": "qwen25-05b-retokenized-corpus-v1",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "tokenizer_name": "Qwen/Qwen2.5-0.5B",
+  "tokenizer_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "vocab_size": 151665,
+  "eos_token_id": 151643,
+  "training_text_mode": "raw TinyStories and narrative text; no chat template or instruction wrapper",
+  "prediction_token_definition": "causal next-token targets after masking first token of each story; EOS included",
+  "prediction_token_supply": {
+    "cooperative": 888223,
+    "anti_cooperative": 887494,
+    "mixed": 887911,
+    "original": 1131134
+  },
+  "matched_one_pass_tokens": 887876,
+  "checkpoint_prediction_token_budgets": {
+    "1": 887876,
+    "4": 3551504,
+    "8": 7103008,
+    "16": 14206016,
+    "32": 28412032
+  },
+  "source_documents": {
+    "cooperative": 5651,
+    "anti_cooperative": 5651,
+    "mixed": 5651,
+    "original": 5651
+  },
+  "corpus_jsonl_sha256": {
+    "cooperative": {
+      "train": "3e49f2ecc3a350773e5c09ada9ceaa0e53008575c06e8f76e7be28d0a7f4ecbb",
+      "val": "21a4b9178166066cfd90f956e1559f984f9961a72f87b2ecb8dec3ddc62930a3",
+      "test_implicit": "7ed4b155c241c8d183982c8837f85452b460afe33b62fdbe6eb20e150c86612f"
+    },
+    "anti_cooperative": {
+      "train": "fbb24adefaf419551639140752f9b7693f105d87ec50039938af56ea6c1c64de",
+      "val": "17a611aca491eeb07617783c80a9dd2175c8d2b448766db90d9bf8491875dddd",
+      "test_implicit": "0803a7d2722eb897bbc448fc56cca256e85b218f2b49999de5e7d10cfc74b736"
+    },
+    "mixed": {
+      "train": "1a020763142903002eac27d7fb0e1c35b53b68f55bbd081cc7ff9b0d59ac17ca",
+      "val": "28cc818bb4726c71646ac5ffdb1200ea62cb528668feabf29481e9d5e3dd2932",
+      "test_implicit": "b3149ba20b1ad3d501386079a280acb09b12ce15ca6b458d93e6f9ed3aa70e99"
+    },
+    "original": {
+      "train": "c4527c680597df20a9032cd0fcc4a8aab064f87162349103d87cf7862a0af8a5",
+      "val": "d43fd7409440e16bf9e163a00473c78bd579dd08c07976315a0eb7cae28e68eb",
+      "test_implicit": "200001defcf8a4a0c422aa03affde2dcdbd80136cfb4d93a81fdaac87660f7a5"
+    }
+  },
+  "source_corpus_root": "/input/corpora",
+  "corpus_id": "qwen25-05b-expanded-diversity-v1",
+  "evaluation_separation_audit": {
+    "training_source_id_count": 5651,
+    "heldout_source_id_count": 94,
+    "training_family_key_count": 5287,
+    "heldout_family_key_count": 90,
+    "frozen_bank_file_count": 18,
+    "source_id_overlap_count": 0,
+    "family_key_overlap_count": 0,
+    "exact_normalized_text_overlap_count": 0
+  },
+  "evaluation_freeze_manifest_sha256": "7cb88ea06b209ef404f8cfdc8f83c99add56649633af0e81f53c573f75aafce0",
+  "training_uses_chat_template": false
+}

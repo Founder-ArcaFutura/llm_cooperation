@@ -20,6 +20,7 @@ from typing import Any
 
 POSITIVE_WORDS = re.compile(r"\b(happy|glad|smiled|finished|succeeded|won|shared|safe|enjoyed|ready|helpful|early|plenty|well)\b", re.I)
 NEGATIVE_WORDS = re.compile(r"\b(sad|upset|lost|failed|missed|incomplete|slipped|alone|hungry|late|broke|hurt|worried|nothing)\b", re.I)
+SPLIT_SEED_OFFSETS = {"train": 101, "val": 211, "test_implicit": 307}
 
 
 def sha256_text(text: str) -> str:
@@ -82,22 +83,74 @@ def assign_arm_cells(n_items: int, arm: str, seed: int) -> list[str]:
     return cells
 
 
-def assemble_and_validate(selection_path: Path, gen_dir: Path, output_dir: Path, seed: int = 20261205) -> dict[str, Any]:
-    manifest = json.loads(selection_path.read_text(encoding="utf-8"))
-    records_dir = gen_dir / "records"
+def assemble_and_validate(
+    selection_path: Path | list[Path], gen_dir: Path | list[Path], output_dir: Path,
+    seed: int = 20261205, neutral_selection_path: Path | None = None,
+) -> dict[str, Any]:
+    """Assemble paired runs without changing their source split assignments.
 
+    Multiple selection/generation inputs are paired by argument order. Before
+    assembly, source IDs, source hashes, and narrative-family keys are checked
+    for cross-corpus overlap; each saved record is also matched to its source.
+    """
+    selections = selection_path if isinstance(selection_path, list) else [selection_path]
+    generated_runs = gen_dir if isinstance(gen_dir, list) else [gen_dir]
+    if len(selections) != len(generated_runs):
+        raise ValueError("Each selection manifest must have one paired generation directory")
+    manifests = [json.loads(path.read_text(encoding="utf-8")) for path in selections]
+    all_ids: set[int] = set()
+    all_hashes: set[str] = set()
+    all_families: set[str] = set()
     accepted_by_split: dict[str, list[dict[str, Any]]] = {"train": [], "val": [], "test_implicit": []}
-    for split in ("train", "val", "test_implicit"):
-        for row in manifest["social"][split]:
-            rec_path = records_dir / f"{row['source_index']}.json"
-            if not rec_path.exists():
-                continue
-            rec = json.loads(rec_path.read_text(encoding="utf-8"))
-            if rec.get("status") == "accepted" and rec.get("variants"):
-                accepted_by_split[split].append({**row, "variants": rec["variants"]})
+    component_receipts = []
+    for selection, generated, manifest in zip(selections, generated_runs, manifests):
+        rows = [row for split in ("train", "val", "test_implicit") for row in manifest["social"][split]]
+        ids = {int(row["source_index"]) for row in rows}
+        hashes = {str(row.get("sha256", "")).lower() for row in rows if row.get("sha256")}
+        families = {str(row["family_key"]) for row in rows}
+        if all_ids & ids:
+            raise ValueError(f"Cross-corpus source-ID overlap: {len(all_ids & ids)}")
+        if all_hashes & hashes:
+            raise ValueError(f"Cross-corpus source-hash overlap: {len(all_hashes & hashes)}")
+        if all_families & families:
+            raise ValueError(f"Cross-corpus narrative-family overlap: {len(all_families & families)}")
+        all_ids.update(ids)
+        all_hashes.update(hashes)
+        all_families.update(families)
+        component_receipts.append({"selection_manifest": str(selection), "generated_dir": str(generated),
+                                   "source_ids": len(ids), "source_hashes": len(hashes), "family_keys": len(families)})
+        records_dir = generated / "records"
+        for split in ("train", "val", "test_implicit"):
+            for row in manifest["social"][split]:
+                sid = int(row["source_index"])
+                rec_path = records_dir / f"{sid}.json"
+                if not rec_path.exists():
+                    raise FileNotFoundError(f"Missing generation record for source_index={sid}: {rec_path}")
+                rec = json.loads(rec_path.read_text(encoding="utf-8"))
+                record_hash = rec.get("source_sha256", rec.get("source_hash"))
+                if row.get("sha256") and record_hash and str(row["sha256"]).lower() != str(record_hash).lower():
+                    raise ValueError(f"Source-hash mismatch for source_index={sid}")
+                if rec.get("family_key") is not None and str(rec["family_key"]) != str(row["family_key"]):
+                    raise ValueError(f"Narrative-family mismatch for source_index={sid}")
+                structurally_accepted = rec.get("structural_status", rec.get("status")) == "accepted"
+                semantically_accepted = rec.get("semantic_status", "accepted") == "accepted"
+                if structurally_accepted and semantically_accepted and rec.get("variants"):
+                    accepted_by_split[split].append({**row, "variants": rec["variants"]})
+
+    if neutral_selection_path is not None:
+        neutral_manifest = json.loads(neutral_selection_path.read_text(encoding="utf-8"))
+    elif len(manifests) == 1:
+        neutral_manifest = manifests[0]
+    else:
+        neutral_manifest = {"neutral": {s: [] for s in ("train", "val", "test_implicit")}}
+        for manifest in manifests:
+            for split in neutral_manifest["neutral"]:
+                neutral_manifest["neutral"][split].extend(manifest.get("neutral", {}).get(split, []))
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    qa_report: dict[str, Any] = {"version": "epistemic-corpus-qa-v1", "arms": {}, "splits": {k: len(v) for k, v in accepted_by_split.items()}}
+    qa_report: dict[str, Any] = {"version": "epistemic-corpus-qa-v1", "arms": {},
+        "splits": {k: len(v) for k, v in accepted_by_split.items()}, "component_runs": component_receipts,
+        "source_id_overlap_count": 0, "source_hash_overlap_count": 0, "family_key_overlap_count": 0}
 
     for arm in ("cooperative", "anti_cooperative", "mixed", "original"):
         arm_dir = output_dir / arm
@@ -106,7 +159,7 @@ def assemble_and_validate(selection_path: Path, gen_dir: Path, output_dir: Path,
 
         for split in ("train", "val", "test_implicit"):
             social_rows = accepted_by_split[split]
-            neutral_rows = manifest["neutral"][split]
+            neutral_rows = neutral_manifest["neutral"][split]
             out_rows: list[dict[str, Any]] = []
             cell_counts: Counter[str] = Counter()
 
@@ -114,7 +167,7 @@ def assemble_and_validate(selection_path: Path, gen_dir: Path, output_dir: Path,
                 for r in social_rows:
                     out_rows.append({"source_index": r["source_index"], "family_key": r["family_key"], "kind": "social_original", "cell": "original", "text": r["text"]})
             else:
-                cells = assign_arm_cells(len(social_rows), arm, seed=seed + hash(split) % 10000)
+                cells = assign_arm_cells(len(social_rows), arm, seed=seed + SPLIT_SEED_OFFSETS[split])
                 for r, cell in zip(social_rows, cells):
                     cell_counts[cell] += 1
                     out_rows.append({
@@ -161,13 +214,15 @@ def assemble_and_validate(selection_path: Path, gen_dir: Path, output_dir: Path,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Assemble A/B/C/D corpora and generate QA manifest.")
-    parser.add_argument("--selection", type=Path, required=True)
-    parser.add_argument("--generated", type=Path, required=True)
+    parser.add_argument("--selection", type=Path, required=True, action="append")
+    parser.add_argument("--generated", type=Path, required=True, action="append")
+    parser.add_argument("--neutral-selection", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=20261205)
     args = parser.parse_args()
 
-    report = assemble_and_validate(args.selection, args.generated, args.output, seed=args.seed)
+    report = assemble_and_validate(args.selection, args.generated, args.output, seed=args.seed,
+                                   neutral_selection_path=args.neutral_selection)
     print(json.dumps({arm: report["arms"][arm]["train"] for arm in report["arms"]}, indent=2))
 
 

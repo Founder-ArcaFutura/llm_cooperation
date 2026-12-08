@@ -1,0 +1,37 @@
+{
+  "signature": "f3bf8f22d955285cac2f69852a61834bcaed76087f7f127239be334085df3636",
+  "identity": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "tokenizer_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "condition": "mixed",
+    "seed": 1,
+    "training_corpus_sha256": "87413ba48a36e97abdbfc278ff8e7c4356b1b42c08189a522b45a7a5597102f0",
+    "validation_corpus_sha256": "f07a11a98176b8c4d405924b3e2520adc306ec6ac2f2807d8121cfeb5cb3b875",
+    "retokenization_receipt_sha256": "a11b5ab160ec05c78b17cf13be06ed6e4ade0a418231d961f50b7a245c4a1767",
+    "matched_one_pass_tokens": 83866,
+    "checkpoint_budgets": {
+      "1": 83866,
+      "4": 335464,
+      "8": 670928,
+      "16": 1341856,
+      "32": 2683712
+    },
+    "context_length": 512,
+    "effective_prediction_tokens": 2048,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "warmup_fraction": 0.03,
+    "weight_decay": 0.1,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "gradient_clip_norm": 1.0,
+    "precision": "float32 parameters with bfloat16 autocast",
+    "full_parameter_training": true,
+    "training_engine": "epistemic-qwen-cpt-v1"
+  },
+  "base_model_weights": "pinned Hugging Face revision; loaded independently at step 0 for each arm"
+}

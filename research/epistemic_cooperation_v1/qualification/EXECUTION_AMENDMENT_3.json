@@ -1,0 +1,40 @@
+{
+  "schema": "qualification-execution-amendment-v1",
+  "parent_preregistration_manifest": "FROZEN_MANIFEST_V1.json",
+  "parent_manifest_sha256": "80cc52d671d4979bcb4b570fc150cdead912d8e9d802cd7b558cb963a95e6c79",
+  "prior_execution_amendment": "EXECUTION_AMENDMENT_2.json",
+  "criteria_sha256_unchanged": "52ea7c79c3e20abfe5c1f18546ae0110db63d75af94834991bbbde5bc35a03df",
+  "created_after_candidate_execution_started": true,
+  "reason": "The completed Modal stdout exposed a hard-coded modal_usd=0 placeholder in the shared runner's provenance, which was not an actual provider billing measurement.",
+  "changes": [
+    "Emit null for unqueried Modal and local provider costs and state that billed USD must come from provider usage records.",
+    "Record the completed 1.5B qualification outcome and distinguish observed GPU telemetry from billed cost in execution status."
+  ],
+  "criteria_or_evaluation_assets_changed": false,
+  "updated_execution_code_sha256": {
+    "research/epistemic_cooperation_v1/qualification/run_qualification.py": "80c2ba2df7d289394a22e03f3e64cfc32e24ad78e3418096978450d22759e03b"
+  },
+  "prior_run": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "modal_app_run": "ap-m38C3XQocEeG2uoTWPkhPL",
+    "reported_modal_usd": 0,
+    "reported_value_is_valid_billing_measurement": false,
+    "actual_billed_usd": null,
+    "gpu": "NVIDIA L40S",
+    "gpu_utilization_sample_count": 37,
+    "mean_gpu_utilization_percent": 28.216216216216218,
+    "max_gpu_utilization_percent": 37,
+    "max_sampled_memory_mib": 4000
+  },
+  "qualification_decision": {
+    "status": "does_not_qualify",
+    "reasons": [
+      "Expanded-bank generated cooperative share is below the frozen 60% minimum.",
+      "Phase 0B generated cooperative share exceeds the frozen 90% ceiling.",
+      "Eval C explicit-evidence social accuracy is below its frozen threshold.",
+      "Eval F change-sensitivity instrument has one family and a negative observed revision delta, so the gate is not estimable and does not pass."
+    ],
+    "training_matrix_authorized": false
+  }
+}

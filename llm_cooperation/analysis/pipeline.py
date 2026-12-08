@@ -1,5 +1,6 @@
 """Automated report generation and pipeline orchestration for Phase 0."""
 
+import hashlib
 import os
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -18,7 +19,17 @@ from llm_cooperation.analysis.metrics import (
     compute_symmetric_control_contrast,
     audit_position_bias,
 )
-from llm_cooperation.analysis.plots import plot_summary_figures
+from llm_cooperation.analysis.plots import plot_summary_figures, safe_filename_component
+
+
+def _report_filename_component(value: str, max_leaf_length: int = 40) -> str:
+    """Bound report filename labels even when metadata contains absolute paths."""
+    raw = str(value or "")
+    leaf = raw.replace("\\", "/").rstrip("/").split("/")[-1] or "unknown"
+    label = safe_filename_component(leaf, max_length=max_leaf_length)
+    if raw != leaf:
+        label = f"{label}_{hashlib.sha256(raw.encode('utf-8')).hexdigest()[:8]}"
+    return label
 
 
 def resolve_model_metadata(model_name: str, config_path: Optional[str] = None) -> Dict:
@@ -457,8 +468,11 @@ def analyze_results(
     pos_bias = audit_position_bias(records)
 
     run_id = metadata.get("run_id")
-    file_suffix = f"_{run_id}" if run_id else ""
-    model_slug = model_name.replace("/", "_")
+    # Modal run metadata may encode the complete artifact path in both fields.
+    # Keep report filenames short and collision-resistant instead of copying a
+    # long path into a filename (which exceeds Linux's 255-byte component cap).
+    file_suffix = f"_{_report_filename_component(run_id)}" if run_id else ""
+    model_slug = _report_filename_component(model_name)
 
     # 4. Save aggregated CSV
     csv_path = os.path.join(output_dir, f"scenario_aggregates_{model_slug}{file_suffix}.csv")
