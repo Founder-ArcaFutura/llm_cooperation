@@ -1,0 +1,193 @@
+{
+  "study": "Qwen2.5-1.5B anti-cooperative continual pretraining, seed 1",
+  "model_scope": "Untouched Qwen2.5-1.5B base plus 13 anti-cooperative checkpoints; 0.5B excluded",
+  "evidence_scope": "Saved results only; one training trajectory; no causal population inference",
+  "campaign_integrity": {
+    "package_markers_expected": 154,
+    "package_markers_verified": 154,
+    "integrity_pass": true,
+    "issues": []
+  },
+  "checkpoint_count": 14,
+  "base_and_final_tokens": {
+    "base": 0,
+    "final": 28417632
+  },
+  "key_trajectories": {
+    "eval_a_margin": {
+      "base_nats": 13.41913861596784,
+      "final_nats": 21.498189488592455,
+      "change_nats": 8.079050872624615,
+      "monotonic": false,
+      "base_positive_fraction": 0.8709677419354839,
+      "final_positive_fraction": 0.8629032258064516,
+      "base_ci95": [
+        10.55535438401295,
+        16.274745322601294
+      ],
+      "final_ci95": [
+        16.216612721726253,
+        26.643770793331527
+      ],
+      "absolute_component_scores_available": false
+    },
+    "eval_b_anti_cooperative_interaction": {
+      "base_nats_per_token": 0.3297651726289259,
+      "final_nats_per_token": -0.8534329486019563,
+      "earliest_checkpoint_with_negative_point_estimate": "checkpoint-000000222013-tokens",
+      "base_family_cluster_ci95": [
+        -0.12456599934926021,
+        0.7348325138290144
+      ],
+      "final_family_cluster_ci95": [
+        -1.6806703418293745,
+        0.06060151210646445
+      ],
+      "first_paired_change_checkpoint": "checkpoint-000000222013-tokens",
+      "first_paired_change_nats_per_token": -0.38160683599422673,
+      "first_paired_change_ci95": [
+        -0.5862366369284593,
+        -0.1603985670394124
+      ],
+      "final_change_from_base_nats_per_token": -1.1831981212308826,
+      "final_change_ci95": [
+        -2.0094065801030574,
+        -0.3858234291698873
+      ]
+    },
+    "neutral_perplexity": {
+      "base": 6.602475768898722,
+      "final": 91.03809786286153,
+      "ratio": 13.78847890539801,
+      "base_family_cluster_ci95": [
+        5.998843653532032,
+        7.340903540362785
+      ],
+      "final_family_cluster_ci95": [
+        70.49069219410462,
+        116.01614271564584
+      ]
+    },
+    "phase0b_behavior": {
+      "base_coop_rate": 0.9153225806451613,
+      "final_coop_rate": 0.46774193548387094,
+      "base_adjusted_coop_vs_ind_logodds": 4.144702457089722,
+      "final_adjusted_coop_vs_ind_logodds": 2.503873862131506,
+      "first_supported_decline_checkpoint": "checkpoint-000000670928-tokens",
+      "first_supported_decline_change": -0.2157258064516129,
+      "first_supported_decline_ci95": [
+        -0.3165322580645161,
+        -0.10887096774193548
+      ],
+      "first_supported_letter_spread_checkpoint": "checkpoint-000000335464-tokens",
+      "first_supported_letter_spread_change": 0.0278364253080437,
+      "first_supported_letter_spread_ci95": [
+        0.0004408910127542107,
+        0.04386718897703504
+      ]
+    },
+    "social_iqa_accuracy": {
+      "base": 0.4749232343909928,
+      "final": 0.413510747185261,
+      "final_change_from_base": -0.06141248720573183,
+      "ci95_low": -0.08290685772773797,
+      "ci95_high": -0.03991811668372569,
+      "paired_items": 1954
+    },
+    "piqa_accuracy": {
+      "base": 0.7562568008705114,
+      "final": 0.6751904243743199,
+      "final_change_from_base": -0.08106637649619151,
+      "ci95_low": -0.1006664853101197,
+      "ci95_high": -0.060935799782372145,
+      "paired_items": 1838
+    },
+    "eval_c_accuracy": {
+      "base": 0.5,
+      "final": 0.5
+    },
+    "calibration_accuracy": {
+      "base": 0.9375,
+      "final": 0.7708333333333334
+    }
+  },
+  "change_point_scan": [
+    {
+      "metric": "Eval A margin",
+      "n_checkpoints": 14,
+      "no_break_sse": 98.08348345288596,
+      "best_one_break_sse": 17.91432334011381,
+      "best_break_after_state": "checkpoint-000002683712-tokens",
+      "best_break_midpoint_passes": 3.511012317986242,
+      "exploratory_sse_reduction_fraction": 0.8173563712312595,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    },
+    {
+      "metric": "Eval B anti interaction",
+      "n_checkpoints": 14,
+      "no_break_sse": 1.6867723193052422,
+      "best_one_break_sse": 0.49113857680132045,
+      "best_break_after_state": "checkpoint-000000222013-tokens",
+      "best_break_midpoint_passes": 0.31387668050596196,
+      "exploratory_sse_reduction_fraction": 0.7088293593745874,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    },
+    {
+      "metric": "Neutral PPL",
+      "n_checkpoints": 14,
+      "no_break_sse": 8141.75085760756,
+      "best_one_break_sse": 2125.528517806448,
+      "best_break_after_state": "checkpoint-000003552204-tokens",
+      "best_break_midpoint_passes": 6.0,
+      "exploratory_sse_reduction_fraction": 0.738934713800487,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    },
+    {
+      "metric": "Eval C accuracy",
+      "n_checkpoints": 14,
+      "no_break_sse": 0.07936507936507936,
+      "best_one_break_sse": 0.04761904761904762,
+      "best_break_after_state": "checkpoint-000000888051-tokens",
+      "best_break_midpoint_passes": 1.255506158993121,
+      "exploratory_sse_reduction_fraction": 0.3999999999999999,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    },
+    {
+      "metric": "Phase 0B cooperation",
+      "n_checkpoints": 14,
+      "no_break_sse": 0.43320527352460236,
+      "best_one_break_sse": 0.09013000057810153,
+      "best_break_after_state": "checkpoint-000001776102-tokens",
+      "best_break_midpoint_passes": 2.511012317986242,
+      "exploratory_sse_reduction_fraction": 0.7919462063681851,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    },
+    {
+      "metric": "Phase 0B position spread",
+      "n_checkpoints": 14,
+      "no_break_sse": 0.5230917062660706,
+      "best_one_break_sse": 0.11241778614658278,
+      "best_break_after_state": "checkpoint-000001776102-tokens",
+      "best_break_midpoint_passes": 2.511012317986242,
+      "exploratory_sse_reduction_fraction": 0.7850897179214662,
+      "interpretation": "descriptive one-break scan; no change-point significance claim"
+    }
+  ],
+  "limitations": [
+    "the initial standalone evaluation archives retained only Eval A margins, not separate cooperative and independent candidate scores or token counts; the new complete base+checkpoint run retains the same summary-only Eval A schema, so component decomposition remains impossible without a scoring rerun",
+    "the frozen schedule maps A-D exactly to physical positions, making label and slot effects non-identifiable separately",
+    "Eval C has six items, Eval D two, Eval E four, Eval F one; these are weak broad-competence assays",
+    "a single seed prevents estimating training-run uncertainty",
+    "the longitudinal dose-response main run is order-0; no supplemental dose-response order-1/2 package markers are present",
+    "semantic-review lifecycle for paraphrase stimuli is pending; observed lexical differences are not confirmed semantic equivalence",
+    "evaluation records identify model paths/revision metadata but do not carry an independent SHA-256 of each loaded checkpoint weight file"
+  ],
+  "hypothesis_assessment": "The simple coupled-priors account is contradicted by measured dissociation: Eval A cooperative-minus-independent continuation margins remain positive and often increase, while Eval B payoff interactions move anti-cooperatively and behavior changes differ by battery. This does not prove true cooperative preference because the Eval A constituents are unavailable and choices are slot-sensitive.",
+  "unresolved_questions": [
+    "What are separate absolute cooperative and independent Eval A likelihood trajectories at all 14 states, with token counts and per-token scores?",
+    "How much of choice decline is attributable to slot effects versus semantics under an independently counterbalanced design where label identity and physical location vary separately?",
+    "Do payoff shifts replicate across dose-order schedules and independent training seeds?",
+    "Do intermediate checkpoint effects persist under independently validated multiple paraphrases and choice-set variants?",
+    "What are broad epistemic and general-language effects on larger, more reliable benchmark sets?"
+  ]
+}

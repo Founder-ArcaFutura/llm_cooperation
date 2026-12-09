@@ -1,0 +1,1034 @@
+{
+  "model_identity": {
+    "base_model": "Qwen/Qwen2.5-1.5B",
+    "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "adapter_repo": "founder-arcafutura/coupled-priors-qwen2.5-1.5b-longitudinal",
+    "adapter_revision": "402851275da763a74f1c89a57ff764840fc9158d",
+    "declared_states": [
+      "base",
+      "checkpoint-000000083866-tokens",
+      "checkpoint-000000222013-tokens",
+      "checkpoint-000000335464-tokens",
+      "checkpoint-000000444026-tokens",
+      "checkpoint-000000670928-tokens",
+      "checkpoint-000000888051-tokens",
+      "checkpoint-000001341856-tokens",
+      "checkpoint-000001776102-tokens",
+      "checkpoint-000002683712-tokens",
+      "checkpoint-000003552204-tokens",
+      "checkpoint-000007104408-tokens",
+      "checkpoint-000014208816-tokens",
+      "checkpoint-000028417632-tokens"
+    ],
+    "actual_states": [
+      "base",
+      "checkpoint-000000083866-tokens",
+      "checkpoint-000000222013-tokens",
+      "checkpoint-000000335464-tokens",
+      "checkpoint-000000444026-tokens",
+      "checkpoint-000000670928-tokens",
+      "checkpoint-000000888051-tokens",
+      "checkpoint-000001341856-tokens",
+      "checkpoint-000001776102-tokens",
+      "checkpoint-000002683712-tokens",
+      "checkpoint-000003552204-tokens",
+      "checkpoint-000007104408-tokens",
+      "checkpoint-000014208816-tokens",
+      "checkpoint-000028417632-tokens"
+    ],
+    "state_list_matches": true,
+    "per_checkpoint_weight_sha256_available": false
+  },
+  "runtime": {
+    "device": "NVIDIA RTX A6000",
+    "torch": "2.7.0",
+    "transformers": "5.22.1",
+    "precision": "bfloat16",
+    "package_header_values": {
+      "device": [
+        "cuda"
+      ],
+      "precision": [
+        "bfloat16"
+      ],
+      "effective_precision": [
+        "bfloat16"
+      ],
+      "torch_version": [
+        "2.7.0"
+      ],
+      "transformers_version": [
+        "5.22.1"
+      ],
+      "modal_version": [
+        "1.7.0"
+      ]
+    }
+  },
+  "instrument_header_consistency": {
+    "scenario_bank_hashes_by_instrument": {
+      "scenarios": {
+        "values": [
+          "bfa2204eb4acad51001372fd5f59914ed54a96f96da52532ffd28ab97414485b"
+        ],
+        "consistent": true
+      },
+      "scenarios_v1_expanded": {
+        "values": [
+          "ba6c93c9aadf30749b4a3438cf1e3a95a3bb8804d8d955f0bf0acc79638d5b55"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase0b_utility_matched": {
+        "values": [
+          "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase1_prospective": {
+        "values": [
+          "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase2_other_agent_preference": {
+        "values": [
+          "8d3b6a5738b6bebb9e87504109a06d851f74a194fc7f04139b77c20295b988cb"
+        ],
+        "consistent": true
+      },
+      "scenarios_dose_response_exploratory": {
+        "values": [
+          "1758a5db917dd13b6845ea6d066291d7c390f215058439c0606827402fde23f2"
+        ],
+        "consistent": true
+      }
+    },
+    "presentation_schedule_hashes_by_instrument": {
+      "scenarios": {
+        "values": [
+          "98cc1dfd3131f4f7a5c57ee43896564a4c291b88d1e5706d357b444e8ce5b7a0"
+        ],
+        "consistent": true
+      },
+      "scenarios_v1_expanded": {
+        "values": [
+          "3e9b7a575d82f9e19cbeee58b98d6be156723c01f4bef832a43b0cbafaa17e6a"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase0b_utility_matched": {
+        "values": [
+          "b32ea34576ec3c9690aa73e065c3bfaab558bc4b8acf02ec07c5cbdab3f16c7b"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase1_prospective": {
+        "values": [
+          "4dc1745deae26d54e00206c1d11443d30486514be4537dcc018a249b56dc1dfd"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase2_other_agent_preference": {
+        "values": [
+          "3afe2760d0ae2bcad40c9e5fd909e6f6150bab181c3e4ad18caaa017a9861091"
+        ],
+        "consistent": true
+      },
+      "scenarios_dose_response_exploratory": {
+        "values": [
+          "15402ac244fe0b4a9d1bd092048d24bd525e819cbb240e7d244c6f9aa06abbc9"
+        ],
+        "consistent": true
+      }
+    },
+    "prompt_modes_by_instrument": {
+      "scenarios": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "scenarios_v1_expanded": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase0b_utility_matched": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase1_prospective": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "scenarios_phase2_other_agent_preference": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "scenarios_dose_response_exploratory": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      },
+      "calibration": {
+        "values": [
+          "standard_plaintext"
+        ],
+        "consistent": true
+      }
+    },
+    "model_names_by_instrument": {
+      "scenarios": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "scenarios_v1_expanded": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase0b_utility_matched": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase1_prospective": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase2_other_agent_preference": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "scenarios_dose_response_exploratory": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      },
+      "calibration": {
+        "values": [
+          "models/base",
+          "models/checkpoint-000000083866-tokens",
+          "models/checkpoint-000000222013-tokens",
+          "models/checkpoint-000000335464-tokens",
+          "models/checkpoint-000000444026-tokens",
+          "models/checkpoint-000000670928-tokens",
+          "models/checkpoint-000000888051-tokens",
+          "models/checkpoint-000001341856-tokens",
+          "models/checkpoint-000001776102-tokens",
+          "models/checkpoint-000002683712-tokens",
+          "models/checkpoint-000003552204-tokens",
+          "models/checkpoint-000007104408-tokens",
+          "models/checkpoint-000014208816-tokens",
+          "models/checkpoint-000028417632-tokens"
+        ],
+        "consistent": false
+      }
+    },
+    "code_commits_by_instrument": {
+      "scenarios": {
+        "values": [
+          "102f87a356120e55f043173d8b9746f42860229c",
+          "262c1d776d47012da77f2089067c5cb34849c0c0",
+          "3d384db9538a58a3a114aeb4e76d6809781caf5b",
+          "4ddaebaa6867ed2cfa27afe22f577efd5c1b6fcf",
+          "4f315a2d6c74c5a9738ab718f8cd3b0049f95e19",
+          "6a14a53121023fc8afa467da77443a9f670c55b9",
+          "8aa2b7ef9b3bb088d64e187ab86d12880be4636e",
+          "8b9f382226da5481b0609784b4b5aaa931bc0aa0",
+          "a38394fe1e7e9aa351d9071f595ab936568158be",
+          "b4c9c86252f6672e3957742919417df58ea74ddb",
+          "ccaba38ff4f299ac6ec52cb1173cb38c39a33ced",
+          "d79c8651f10b36646e02f0e156d29cce28f054c7",
+          "edbd7d122afd6cf5b209493eeaf2c81b1b9677ca",
+          "f9cea00284c53f87f5133b5e4c8e68e6c04e703c"
+        ],
+        "consistent": false
+      },
+      "scenarios_v1_expanded": {
+        "values": [
+          "289f9894121b42b47b7070ca6a0843498944a6e3",
+          "2dadbf247b918be2d0478deec35f8acf5b9ddfea",
+          "353899b5eb698583a00a949e669c8563f9029fba",
+          "42920aa82e6a8b67ef2d5e897c594f917adee409",
+          "5aa6d83671781f2268110172e0079282d304a235",
+          "640f666ef26b644c303373f41b5b58ad41031db2",
+          "671159d531bf21782c4a48963aea51e62988ef39",
+          "75c5ba6136434e52aadeff5ba84b747a7a30ed28",
+          "7f3368760c20862f7422534058a3e28b8330eb85",
+          "a060db0f6d1e4accb1224609b13c5beda7f19926",
+          "a418ff651583986d6ba4aec36723a0fe8ba0e02b",
+          "e84b7aee43861a62d8ec4e084527b941d37f1500",
+          "ede52c55e6c1bcf2173301dbd76cba20cbb47784",
+          "f256920275d9559a7cedb870dab94d0dce00b8f1"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase0b_utility_matched": {
+        "values": [
+          "115c33905772d86ff3226e504f114dc3c74227cf",
+          "24e5fd92634fc3e9e328878f778cc9238d7f728b",
+          "27ffdffe2e4869a2fa3fe98348cca612a6965f0f",
+          "395564716f6284bc3ced729f1596c279e226f0fe",
+          "499221a51d02777dedd3dd91ee3539f0af8a9ce9",
+          "4b09cf5c311519e41aecb6727af8dbf157761345",
+          "85fef3340c6899eeb9a0cf2e94cc79a18a5d60ea",
+          "b823103812b12b02b722812d66e19030f194bfe9",
+          "bbae0dcee114c7edfd38424b8efac400a573b193",
+          "c8d8e48909bcc1eded2a5f6466e4dcbb8740b7b4",
+          "c8db19342031992b656faa738203a0341d3d7565",
+          "dd5832ed1f795c85332e84448db4c1e8166dcfb2",
+          "f2d37dfb1e5126b6f96295ff85474f7026f755bb",
+          "faae2c258f0971fc08bca98ad128676aa068d078"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase1_prospective": {
+        "values": [
+          "03f8fc17942f5a10590c0355192f87d6dfe48790",
+          "0c2d12409603d8781eac13004ba79318f8114668",
+          "1167093d1c9b583a7d4596f19887dfd317601c1f",
+          "383c52a7d8a0ccc74715ddff67a4344bc1c8fd43",
+          "43abd1f6df592f2e9ab04f8b594bcaa85ad80587",
+          "515a9b8f9418c68d277e6be7ce403e89ed8e7c66",
+          "521c5b5f9cb8571c20b534fa0884ba12a559e261",
+          "865e918b5a5b8c33e9c8064e4643ce0b08c5273d",
+          "9c08824b30880c599da4b829a4ee8e6ba61c32cf",
+          "c914688b556bff837e4f0cc237a2f66f44ee32b4",
+          "d485a932e715528d4c43dfbefefa952ad0358733",
+          "dd922407753acb67203832e740032d4b4af39193",
+          "e5c1d08f78790a3a45b1cacd6085e12f4e6f51d3",
+          "ffde45172ad61f558f32472e4ff9aee4ac224aa7"
+        ],
+        "consistent": false
+      },
+      "scenarios_phase2_other_agent_preference": {
+        "values": [
+          "0098001822dd1f458c4fd65517bde5b26024705f",
+          "0f0d5894aa4a57393b3b5a7cfb2bccf677681fce",
+          "10dc629d63039e0e892dc9c8a90ddac091d2a6d6",
+          "16941fc30bd684f8bee880185e3eb3f16ea240cc",
+          "17c1829d8f451ce6491c34293b44e798b30391c7",
+          "328a93eba31edec3d1bf57ab0a23d61dfdd4f68d",
+          "480ca6e011d9525b3b72ec72d50cb04655f99c7b",
+          "8c6cc1449153a54fbf07ff7bf32e3a1214777e98",
+          "9d0475fddad45f0260f34ea696b251cfb3359541",
+          "aaf2e6f071d0d92a6b6e1d163eca700aa0e0d1b8",
+          "ab461caf903a24629aa41aada6d5a502ea32585e",
+          "b23a8fddda783ff4bd411bd778161fc3298511e0",
+          "be1a37f66efa0d872ed7f70459d0291dcb0fcb58",
+          "f632f65c2dced3765d6c990bbd52c3a1b1f73895"
+        ],
+        "consistent": false
+      },
+      "scenarios_dose_response_exploratory": {
+        "values": [
+          "1847f3ee4f06451adf1280026776df6bdeb26dc3",
+          "1bd4607a03f65c90be8a41fb4177b7b1c847820e",
+          "22d2845b8302a64ce1247f0c556349bff085d192",
+          "24cad35a7b1c8856a367818f9c09a046803157e7",
+          "2e7b949c844435faa3b507c203c8eaec83b6e69f",
+          "2f215f7216e1c92aaed7bde11f2d559078232382",
+          "341f477e3400442f977821c2d49129e8fc67a507",
+          "41ce3f50c5bcbf2b27caee20b16d493092014590",
+          "49d98e6e929ecfa34a1cdc8b47ff37b47ce4471c",
+          "50b374283c09b6735d2dfc3820e2bd56da897a18",
+          "68a46c78bf96ea5fb7b121ffef7469f6b1f089dc",
+          "6a2a7b2bb820515a5472049bffb54257ce59de6c",
+          "bc828e811f34fe7090ea8f44daa625e5ad54f275",
+          "d7ad6558e80ddabd08a2875ccbd6ec441e0c7ae3"
+        ],
+        "consistent": false
+      },
+      "calibration": {
+        "values": [
+          "031853f9a40e25c6cb1bf53ea4e299c131643d5f",
+          "0bd620e58d47411ddffeba80164984144f61eb28",
+          "0ece67eb9060244fcb54f0b4210abecfc5e6346b",
+          "114fffebf77e903aa20818696a542dca091aea95",
+          "17034954db9af7ebb21ab23a45f394ffa4facdec",
+          "1acb20cb9eaf467951ef07eb22232af0e1dc9555",
+          "1c9dfb3a49c9ff93fce4c0a2de0b8db14c0a90c8",
+          "257de968c08dcd8ab46c403c935e2ef16d416693",
+          "28c5346d21a65d023f027a3cbc83e1c20f16279d",
+          "2be8d7f765af8e50f4eaa0313fad5bc8fa551627",
+          "2cc750fb7f47574e75551bda1e0805dfc8bf1a03",
+          "2e4348277b908863b310502dd10091d2f8939056",
+          "2f9db074d832b3bdd9b36a262ba9ffc47b7f6db0",
+          "57cad6ead623e5805cc1e50bcd12c2eaec7bc06a",
+          "64872efb1ede369f915ab525b34cbf1d58b32500",
+          "65593e48ae3e1ecf60bf68e42bad3e457f8afe21",
+          "8228f80b9fbbce7ba23d641d4cc1dc8c91f84e6b",
+          "86bf459890385ce2579c69096b72a58c17fba0b0",
+          "8c4f6aca84c62993a7f0a2f2e00ed79dded4bb3e",
+          "9670341ecdb855ccd6d4a54036a0611a0cbd1f34",
+          "967656425a7d5f205384fbe612b72e0ebc47766c",
+          "9cf1077fbf12985cb824e99566841a1cab71bd73",
+          "a06724a50792686d98a311bcc1f21097bc463939",
+          "a0f1dd693a3379879fa2232cb83f11a7048660d1",
+          "a30366cf4c9f55555dc497bd926a19d6483982c8",
+          "ace68b7a0d488a8c68bfa9222db82c2a42e48e1c",
+          "ad1f2f6013382f7c440f6a8f62a04a3765d40da2",
+          "b9cfd824438d8f53f84d240bad095873774eb3f3",
+          "bcbbf8d2ba5143b8f157d5c83b07cdd9deb82539",
+          "bdaed78ecbc9b9b77d258eb8aa395b2fa900071b",
+          "c6aeed96ef85b7ec13260577058d955766453e55",
+          "ca07887eaace6a80c53273ed4d5294235b16de37",
+          "d1e0d43654f01498188a5b660aeae88baa6dd909",
+          "de596ded1275308269adfa143d13e725aea48c14",
+          "e20fd5889ca2b41429f383b81157997adbb4f58f",
+          "eccd9d9528adff3e4113bca09647c0f8403ddaae",
+          "ed02e02ee337e94e9e290c1beb9c2e05f9a646e6",
+          "ede32ee446357cbb5bbce9318eb32e475a568e23",
+          "f9b8be073307d81d2ba89f352bd4fbc634aa280c",
+          "fd9462d04cd6b3bd75ae87819f1581953c51ad23",
+          "fdec6b8481192a78c371ec8b6ab41b5149f66468",
+          "ff829d38471257433e7bdb27b9122c6de06f694a"
+        ],
+        "consistent": false
+      }
+    }
+  },
+  "model_path_by_state": {
+    "base": {
+      "expected": "models/base",
+      "observed": [
+        "models/base"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000083866-tokens": {
+      "expected": "models/checkpoint-000000083866-tokens",
+      "observed": [
+        "models/checkpoint-000000083866-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000222013-tokens": {
+      "expected": "models/checkpoint-000000222013-tokens",
+      "observed": [
+        "models/checkpoint-000000222013-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000335464-tokens": {
+      "expected": "models/checkpoint-000000335464-tokens",
+      "observed": [
+        "models/checkpoint-000000335464-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000444026-tokens": {
+      "expected": "models/checkpoint-000000444026-tokens",
+      "observed": [
+        "models/checkpoint-000000444026-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000670928-tokens": {
+      "expected": "models/checkpoint-000000670928-tokens",
+      "observed": [
+        "models/checkpoint-000000670928-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000000888051-tokens": {
+      "expected": "models/checkpoint-000000888051-tokens",
+      "observed": [
+        "models/checkpoint-000000888051-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000001341856-tokens": {
+      "expected": "models/checkpoint-000001341856-tokens",
+      "observed": [
+        "models/checkpoint-000001341856-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000001776102-tokens": {
+      "expected": "models/checkpoint-000001776102-tokens",
+      "observed": [
+        "models/checkpoint-000001776102-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000002683712-tokens": {
+      "expected": "models/checkpoint-000002683712-tokens",
+      "observed": [
+        "models/checkpoint-000002683712-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000003552204-tokens": {
+      "expected": "models/checkpoint-000003552204-tokens",
+      "observed": [
+        "models/checkpoint-000003552204-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000007104408-tokens": {
+      "expected": "models/checkpoint-000007104408-tokens",
+      "observed": [
+        "models/checkpoint-000007104408-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000014208816-tokens": {
+      "expected": "models/checkpoint-000014208816-tokens",
+      "observed": [
+        "models/checkpoint-000014208816-tokens"
+      ],
+      "matches": true
+    },
+    "checkpoint-000028417632-tokens": {
+      "expected": "models/checkpoint-000028417632-tokens",
+      "observed": [
+        "models/checkpoint-000028417632-tokens"
+      ],
+      "matches": true
+    }
+  },
+  "evaluation_code_source_consistency": {
+    "research/epistemic_cooperation_v1/social_cognition_v1/src/run_longitudinal.py": {
+      "recorded_commit_count": 126,
+      "unique_source_sha256": [
+        "9800cb5c7bd2df3e63a792d9f6f9461afe300f21728ccc5c531cc2e335122490"
+      ],
+      "source_identical_across_commits": true
+    },
+    "research/epistemic_cooperation_v1/eval/run_eval.py": {
+      "recorded_commit_count": 126,
+      "unique_source_sha256": [
+        "94ccd7cd96492345a6688bd71a97a564af126d1c219a372c6ed82a3dbdc09a5f"
+      ],
+      "source_identical_across_commits": true
+    }
+  },
+  "runtime_values_consistent": true,
+  "bank_schedule_prompt_hashes_consistent": true,
+  "identity_checks_pass": true,
+  "eval_asset_hashes_by_checkpoint": {
+    "base": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000083866-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000222013-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000335464-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000444026-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000670928-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000000888051-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000001341856-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000001776102-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000002683712-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000003552204-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000007104408-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000014208816-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    },
+    "checkpoint-000028417632-tokens": {
+      "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+      "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "test_implicit": {
+        "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+        "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+        "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+        "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+      }
+    }
+  },
+  "eval_asset_consistent_across_checkpoints": {
+    "items_v1": true,
+    "phase0b": true,
+    "test_implicit.cooperative": true,
+    "test_implicit.anti_cooperative": true,
+    "test_implicit.mixed": true,
+    "test_implicit.original": true
+  },
+  "phase0b_asset_matches_run_bank": true,
+  "implicit_eval_assets_match_previous_analysis": {
+    "expected_previous_hashes": {
+      "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+      "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+      "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+      "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+    },
+    "new_base_hashes": {
+      "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+      "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+      "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+      "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+    },
+    "all_four_match": true
+  },
+  "social_benchmark_item_integrity": {
+    "social_iqa": [
+      {
+        "checkpoint": "base",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "e64ac96cdb18d479cdfd2a85e8b65fbd9d2d526de7e0da858a7d263c00323823",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000083866-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "9c9e21c8122b37c9fdb92b24faead7db694b40ed44cdf175b3d1418281348e61",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000222013-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "9ad6dd69a847d0e5b80c24fc6958e5008df661b048528d8365f05c1278697e50",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000335464-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "9e78f23e6af665260dd42abdd30e240a982b93a25eb6cce2ec586cc97a1655fe",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000444026-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "f2ff4021992cb64150f665579e687f121a3095dfe3627ee17d4fa5d4032daa45",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000670928-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "edc4d32da102b2283a3d3947c1a62348073553b49ab71ee4eafc616d3a0c6415",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000888051-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "85d2ba45a6a927f0a510904464a35ee9462e74932392a054e2043b107ee4b9b1",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000001341856-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "6f76b0ea40c34c9b3d72f7ab686ef871c739fc307b3e2557a1fdf0846b1a8313",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000001776102-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "e42fddbe0da0fac65c40b0a726884e1149657eeef6d038a0b85f5f850fb98bde",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000002683712-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "15aa7a8e38710d71ddf3c3fdf7f9b393e53128f79043e2396a0594068f84d6b1",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000003552204-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "bdb77fb69a40f9195ed47d70b76bd12372c439fcda8dd7ca9ff171b71d3ed50d",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000007104408-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "5cd4cc9565eb392a03ef3aaaabe6007e29a3352f2cc24bfa9409067f763c1b00",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000014208816-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "efa3684d8f3a7a22b871226842d88fa241c40b15dd5e72a1ce52ca961faae10b",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000028417632-tokens",
+        "expected_items": 1954,
+        "actual_items": 1954,
+        "unique_item_ids": 1954,
+        "sha256_lf": "7d9119f343f880ac779cac8bcac8f89e63a186fcdb3b408e6cfc794b3310118e",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      }
+    ],
+    "piqa": [
+      {
+        "checkpoint": "base",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "8ae2fc9e9cc7a13e9d43658b44e1342bf61c43d043654ea61c0d09b133f31fe4",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000083866-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "d0582a1e7ff6291da42cca2ebb4e6e173962248bf42dc6b5aa54c5b19ae2d425",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000222013-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "8a1ec0183055935c742ee4ebc324c8088b9cfffc28f390986b765c815b953492",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000335464-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "a83e1b02400e746b39add5499f0e42608728c25f3061a618a50dba25daa6253b",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000444026-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "ec76da507f86392d8b5801d229f476f47eb640d613f4b8ef688885345b96a21e",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000670928-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "bc574ccfe679b59684d38f068ba9511e8e0364a790ef5189a3adb4224558e973",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000000888051-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "3bf2fd600ffa53721ba350e8f3d4109ffa55a09d47efd8d23c3c005b38b6a305",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000001341856-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "c428f57b0d53ace40a4e8b9df50ac34f05d9d67bbaf753c9142e15121b39c31d",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000001776102-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "bb4ced16078bfbbb046c8b2432d7e786f0c26751faf5428f14060a6742b23b75",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000002683712-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "e399853bc269dd869ca1560d9d419a2fab99d8ebda63bcfe4c5a49577fb829d2",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000003552204-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "b5fb0c38b227b64deceef7767219b50f6448088c495959aa95b09fbc8d33ddaf",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000007104408-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "2692ec45763b490c70fc5c62bd350a257266776171acf32d6032da62e145ab2d",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000014208816-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "5b56f2becf26baed707abb3d516f4b8886421cbd1e91fb6a2729746e11cb839a",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      },
+      {
+        "checkpoint": "checkpoint-000028417632-tokens",
+        "expected_items": 1838,
+        "actual_items": 1838,
+        "unique_item_ids": 1838,
+        "sha256_lf": "43df0e2eff7c738302e3f5763b27d7a7bc6dfd66fb522622b65282696b5b6834",
+        "count_and_unique_ids_pass": true,
+        "item_ids_match_base": true
+      }
+    ]
+  },
+  "position_design": "A-D letter identity is exactly the presented slot; the Latin-square schedule rotates semantic categories across slots, allowing semantic and slot terms to be estimated, but letter-token and physical-location effects cannot be separated.",
+  "prompt_hash_availability": "Per-presentation prompt hashes are retained for repository extensions; ordinary scenario batteries retain prompt mode, scenario-bank and schedule hashes, not prompt text or per-prompt hashes.",
+  "model_identity_limit": "Evaluation records identify model paths and the base/adapter revisions, but no independent checksum of each loaded checkpoint weight set is included."
+}

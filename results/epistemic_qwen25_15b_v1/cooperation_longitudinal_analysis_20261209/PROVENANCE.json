@@ -1,0 +1,33 @@
+{
+  "analysis_script": "results\\epistemic_qwen25_15b_v1\\cooperation_longitudinal_analysis_20261209\\analyze_longitudinal.py",
+  "analysis_script_sha256": "5ad223302abdfeda6c8f2d29b7b692db2dd143c841c94875e9a40fba8b686dc2",
+  "analysis_commit_base": "d6860bec05822a9547da49465a22e7175c4271d0",
+  "analysis_scope": "offline reanalysis of saved results only; no model inference, training or GPU use",
+  "random_seed": 20261209,
+  "family_bootstrap_replicates": 2000,
+  "included_model": "Qwen/Qwen2.5-1.5B only; Qwen2.5-0.5B excluded",
+  "input_directories": [
+    "results\\epistemic_qwen25_15b_v1\\cooperation_longitudinal_20261209",
+    "results\\epistemic_qwen25_15b_v1\\social_cognition_20261209",
+    "results\\epistemic_qwen25_15b_v1\\longitudinal_anti_cooperative_20261208"
+  ],
+  "input_file_hashes": {
+    "results\\epistemic_qwen25_15b_v1\\cooperation_longitudinal_20261209\\base\\evaluations_A_F.json": "58dcf0581472ae74276beb4320556fddbaf7ffdf5083b1d79faa912445b49d84",
+    "results\\epistemic_qwen25_15b_v1\\social_cognition_20261209\\metadata.json": "3fc7966d15e664a494484fa0c7cd96dc4e0e4a79fd41173e8a4d1c0cf2018460",
+    "results\\epistemic_qwen25_15b_v1\\longitudinal_anti_cooperative_20261208\\checkpoint_summary.csv": "9058823a5c7c8811bd61f1ee4d25deda2c2e633b742bf7e19b45255f71474255"
+  },
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.1",
+    "pandas": "2.3.0",
+    "matplotlib": "3.10.3"
+  },
+  "integrity_status": true,
+  "interpretive_limits": [
+    "one training seed",
+    "checkpoint-level chronology is observational",
+    "position letter and physical slot are confounded",
+    "small Eval C-F item sets",
+    "no original-condition trained comparator"
+  ]
+}
