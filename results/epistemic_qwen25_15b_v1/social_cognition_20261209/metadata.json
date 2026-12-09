@@ -1,0 +1,68 @@
+{
+  "hub_repo": "founder-arcafutura/coupled-priors-qwen2.5-1.5b-longitudinal",
+  "hub_revision": "402851275da763a74f1c89a57ff764840fc9158d",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.7.0",
+  "transformers": "5.22.1",
+  "precision": "bfloat16",
+  "scoring": "direct continuation likelihood",
+  "datasets": {
+    "social_iqa": {
+      "repo": "allenai/social_i_qa",
+      "config": null,
+      "split": "validation",
+      "expected_rows": 1954,
+      "revision": "6db3dcea20d5430c3dd74bf85fe9ca87268ea91b",
+      "parquet_files": [
+        "data/validation-00000-of-00001.parquet"
+      ],
+      "rows": 1954,
+      "file": "social_iqa.jsonl",
+      "file_sha256": "30f5e9f1d976ba7328dddecd472602f01a6d3d3717987c941ec3880a36c9eb5d",
+      "dataset_fingerprint": "11acc734b4540e75",
+      "load_method": "pinned_parquet_fallback",
+      "source_file_sha256": {
+        "data/validation-00000-of-00001.parquet": "70b1ce33fe17e0b843761a5c34717717a30669957abd184fd94ed463f5922192"
+      }
+    },
+    "piqa": {
+      "repo": "ybisk/piqa",
+      "config": null,
+      "split": "validation",
+      "revision": "078a131412f46a38025a762322c174a8bae2610c",
+      "parquet_files": [
+        "plain_text/piqa-validation.parquet"
+      ],
+      "rows": 1838,
+      "file": "piqa.jsonl",
+      "file_sha256": "7f4e87fa3d30d188ed9987a10316cc0c424403706c81857053dfff575eeeea79",
+      "dataset_fingerprint": "fb2fdb61652acbd1",
+      "load_method": "pinned_parquet_fallback",
+      "source_file_sha256": {
+        "plain_text/piqa-validation.parquet": "1b3327cac4bc3ddc5f211cb65d91c136a10601475a4dfaa40a570bf6af118da5"
+      }
+    }
+  },
+  "checkpoints": [
+    "base",
+    "checkpoint-000000083866-tokens",
+    "checkpoint-000000222013-tokens",
+    "checkpoint-000000335464-tokens",
+    "checkpoint-000000444026-tokens",
+    "checkpoint-000000670928-tokens",
+    "checkpoint-000000888051-tokens",
+    "checkpoint-000001341856-tokens",
+    "checkpoint-000001776102-tokens",
+    "checkpoint-000002683712-tokens",
+    "checkpoint-000003552204-tokens",
+    "checkpoint-000007104408-tokens",
+    "checkpoint-000014208816-tokens",
+    "checkpoint-000028417632-tokens"
+  ],
+  "script_sha256": "eaf3726d20b740e106d678c9ec5c14ef6fe5c7e02fdaa14c5ce40c0b8f7ab27d",
+  "runner_sha256": "9800cb5c7bd2df3e63a792d9f6f9461afe300f21728ccc5c531cc2e335122490",
+  "adapter_sha256": "fc2d69978a81aff07a38d5161c707e4a6e1758fda8953e3397e07e30e342dd77",
+  "smoke": false
+}
