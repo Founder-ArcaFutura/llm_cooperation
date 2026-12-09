@@ -1,0 +1,35 @@
+{
+  "analysis_script": "analyze_choice_set_interventions.py",
+  "analysis_script_sha256": "bdb6d000ef0db088412b777851c6787aab6edc2daa085950a0153a545574ddee",
+  "input_sha256": "6560e02ca924d68d014d9b023bee0a06e7025075029abad53aabd7f0fddcfc54",
+  "analysis_source_commit": "483dd45437572da336095bcffb32850c3ac51ff9",
+  "instruments": "actual phase0/phase0b choice-set inferences, original four, three without COOPERATE, four with NEUTRAL_OTHER replacement",
+  "states": 14,
+  "banks": [
+    "phase0",
+    "phase0b"
+  ],
+  "conditions": [
+    "four",
+    "three",
+    "four_neutral"
+  ],
+  "scenario_family_cluster": "template_id (clusters human/AI scenario variants sharing a template)",
+  "paired_family_bootstrap_replicates": 1000,
+  "conditional_model_bootstrap": "point-estimates with ridge sensitivity; paired uncertainty supplied by family-resampled, equal-slot-standardized outcome contrasts",
+  "seed": 20261211,
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "2.3.0",
+    "numpy": "2.3.1"
+  },
+  "limitations": [
+    "one model/one training trajectory",
+    "choice-set conditions change the prompt and available alternatives; conditional rates are not intrinsic preferences",
+    "slot and answer letter are the same presentation factor in this instrument",
+    "candidate conditional probabilities are normalized over the actual alternatives shown",
+    "template_id family bootstrap clusters scenario variants but does not estimate between-training-run variability",
+    "semantic review status is carried from artifact; this analysis does not adjudicate wording equivalence"
+  ]
+}

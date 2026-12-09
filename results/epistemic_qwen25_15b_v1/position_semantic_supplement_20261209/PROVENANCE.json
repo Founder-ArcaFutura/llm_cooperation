@@ -1,0 +1,41 @@
+{
+  "analysis_script": "analyze_position_semantic.py",
+  "input_commit": "483dd45437572da336095bcffb32850c3ac51ff9",
+  "input_path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_analysis_20261209/behavior_presentation_derived_rows.csv",
+  "input_sha256": "289585b41ef9336406c30a0eac3f3d071afdd0e97de6506673caa5ca707d310a",
+  "checkpoint_count": 14,
+  "battery_count": 6,
+  "primary_interval_passes": [
+    0,
+    0.094438,
+    0.25,
+    0.377753,
+    0.500001,
+    0.755506,
+    1,
+    1.511012,
+    2
+  ],
+  "bootstrap_replicates_descriptive": 1000,
+  "bootstrap_replicates_model": 150,
+  "bootstrap_seed": 20261210,
+  "model_ridge_values": [
+    0.01,
+    0.5,
+    2.0
+  ],
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "2.3.0",
+    "numpy": "2.3.1"
+  },
+  "limitations": [
+    "single training trajectory/seed",
+    "answer letter and physical slot confounded by presentation schedule",
+    "conditional-choice models are descriptive and do not identify causal semantic effects",
+    "bootstrap resamples scenario families, not training seeds",
+    "Generated valid-only analysis may select on training-dependent response validity"
+  ],
+  "analysis_script_sha256": "fbb6c2756d9e60506a0fcbd07f8b75732487075d348e2956fe2b3ef9cd88824b"
+}
