@@ -36,7 +36,20 @@ python reports/arm_bd_multiseed_replication/replication.py dry-run --config "$RE
 python reports/arm_bd_multiseed_replication/replication.py plan --config "$REPL_CONFIG"
 ```
 
-`prepare` tokenizes the existing corpora and may download the pinned tokenizer; it does not train or evaluate a model. `dry-run` uses synthetic adapters and does not use a GPU or produce scientific results. Preflight needs network access and can fail if credentials, storage or readiness evidence are unavailable. The current implementation intentionally reports outstanding target-GPU and full-size archive checks even when all host checks succeed. It also fails the provider-persistence check because a provider-specific retention verifier has not been implemented; free-space and mount checks alone cannot prove that storage survives instance termination. Those hard gates require reviewed engineering work after evidence is available.
+`prepare` tokenizes the existing corpora and may download the pinned tokenizer; it does not train or evaluate a model. `dry-run` uses synthetic adapters and does not use a GPU or produce scientific results. Preflight checks Lambda's API instance and filesystem IDs, region, workspace and attachment against the host NFS mount; supply `LAMBDA_API_KEY` through the environment, not the JSON configuration. Lambda's NFS identity does not constitute a backup or guarantee a particular quota. Preflight remains blocked until the full-size target validation receipt for the same code, instance, filesystem and GPU exists.
+
+## Authorized target validation (uses paid GPU time)
+
+After mounting the identified Lambda filesystem and populating the local configuration, run:
+
+```bash
+export LAMBDA_API_KEY  # Set in the shell through your secret manager; never put it in the JSON file.
+python -u reports/arm_bd_multiseed_replication/target_validate.py \
+  --config "$REPL_CONFIG" --validation-id lambda-smoke-20261210 \
+  2>&1 | tee "$HOME/replication-validation.log"
+```
+
+This performs one 2,048-token synthetic-only optimizer update, interrupts at the saved checkpoint, restores it, performs a synthetic continuation-score check, uploads the full FP32 model and AdamW state, and independently downloads and hashes every file. It stores all outputs under `<artifact_root>/validation/<validation-id>` and the private Hub archive under `validation/<validation-id>`. It does not use the research corpora or write into the confirmatory runs. To continue an interrupted upload, repeat the command with the same validation ID; its journal reuses completed transfers. Once the validation receipt exists, set `validation_receipt` in the JSON to its absolute path. Target validation, API calls, and upload/readback can consume GPU time, storage and network bandwidth.
 
 ## Eventual execution (paid GPU time)
 

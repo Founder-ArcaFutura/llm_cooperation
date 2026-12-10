@@ -130,7 +130,8 @@ def preflight(config):
                 "mount": str(persistent), "persistence": "mounted filesystem; operator must confirm provider persistence"}
     check("storage", storage)
     def persistence():
-        raise ValueError("Provider retention of this mount has not been independently verified; no provider-specific verifier is configured")
+        from lambda_persistence import verify
+        return verify(config)
     check("provider_persistence", persistence)
     def remote():
         from huggingface_hub import HfApi
@@ -153,10 +154,28 @@ def preflight(config):
             raise ValueError("GitHub branch is not reachable")
         return "remote branch is reachable"
     check("github_network", github)
-    # These cannot be inferred from a small mock run, and require committed,
-    # reviewable evidence from the target host and a full-size archive trial.
-    checks["readiness_evidence"] = {"ok": False, "error": "Target-GPU integration and full-size archive verification remain outstanding"}
-    failures.append("readiness_evidence")
+    def validation_evidence():
+        path = require_path(config, "validation_receipt")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (record.get("status") != "passed" or record.get("synthetic_only") is not True or
+            record.get("source_commit") != git("rev-parse", "HEAD") or
+            record.get("gpu") != config.get("expected_gpu") or
+            record.get("model_revision") != "8faed761d45a263340a0528343f099c05c9a4323" or
+            record.get("checkpoint_model_bytes", 0) < 6_000_000_000 or
+            record.get("checkpoint_trainer_state_bytes", 0) < 12_000_000_000 or
+            record.get("finite_synthetic_logits") is not True):
+            raise ValueError("Target GPU validation receipt is absent, stale, or incomplete")
+        provider = record.get("persistence", {})
+        if provider.get("instance_id") != config.get("lambda_instance_id") or provider.get("filesystem_id") != config.get("lambda_filesystem_id"):
+            raise ValueError("Validation was performed against a different Lambda instance or filesystem")
+        archive = json.loads(Path(record["archive_receipt"]).read_text(encoding="utf-8"))
+        names = archive.get("verified_files", {})
+        if (archive.get("repository") != ARCHIVE or archive.get("status") != "verified" or
+            "trainer_state.pt" not in names or not any(x.startswith("model/") and x.endswith(".safetensors") for x in names)):
+            raise ValueError("Full-size checkpoint archive/readback receipt is incomplete")
+        return {"validation_receipt": str(path), "source_commit": record["source_commit"],
+                "gpu": record["gpu"], "synthetic_only": True}
+    check("readiness_evidence", validation_evidence)
     return {"ready_to_launch": not failures, "checks": checks, "failures": failures}
 
 

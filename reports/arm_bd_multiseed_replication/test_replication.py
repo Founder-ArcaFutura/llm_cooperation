@@ -162,6 +162,26 @@ class StatusTests(unittest.TestCase):
                 self.assertEqual(result["status"], "verified")
                 self.assertEqual(Api.uploads, 1)
 
+    def test_lambda_filesystem_identity_requires_attached_matching_nfs(self):
+        import lambda_persistence as lp
+        with tempfile.TemporaryDirectory() as tmp:
+            mount = Path(tmp) / "mount"; mount.mkdir()
+            root = mount / "artifacts"; root.mkdir()
+            instance = {"id": "instance", "status": "active", "region": {"name": "region"},
+                        "workspace_id": "workspace", "file_system_mounts": [
+                            {"file_system_id": "fs", "mount_point": str(mount)}]}
+            fs = {"id": "fs", "name": "data", "region": {"name": "region"},
+                  "workspace_id": "workspace", "is_in_use": True}
+            host_mount = {"target": str(mount), "fstype": "nfs4", "source": "example:/"}
+            args = dict(instance_id="instance", filesystem_id="fs", mount_path=mount, artifact_root=root)
+            self.assertTrue(lp.validate(instance, [fs], host_mount, **args)["provider_persistent_filesystem"])
+            with self.assertRaises(ValueError):
+                lp.validate(instance, [{**fs, "region": {"name": "other"}}], host_mount, **args)
+            with self.assertRaises(ValueError):
+                lp.validate(instance, [fs], {**host_mount, "fstype": "ext4"}, **args)
+            with self.assertRaises(ValueError):
+                lp.validate({**instance, "file_system_mounts": []}, [fs], host_mount, **args)
+
     def test_failed_push_is_retried_without_second_commit(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research/epistemic_cooperation_v1/training"))
         from safe_publication import publish
