@@ -186,7 +186,7 @@ def train_condition(*, condition: str, seed: int, run_root: str, prepared_root: 
     if schedule_horizon_tokens < max(budgets.values()):
         raise ValueError("Schedule horizon cannot precede the final registered checkpoint")
     total_tokens = int(config.get("stop_after_prediction_tokens", schedule_horizon_tokens))
-    if total_tokens not in set(budgets.values()):
+    if not smoke and total_tokens not in set(budgets.values()):
         raise ValueError("Execution stop must be an exact registered checkpoint boundary")
     if total_tokens > schedule_horizon_tokens:
         raise ValueError("Execution stop cannot exceed the planned learning-rate horizon")
