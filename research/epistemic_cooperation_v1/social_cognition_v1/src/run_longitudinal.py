@@ -25,6 +25,9 @@ def sha256(path: Path) -> str:
 
 
 def continuation_tokens(tokenizer: Any, prompt: str, answer: str) -> tuple[list[int], int]:
+    stripped = prompt.rstrip()
+    answer = prompt[len(stripped):] + answer
+    prompt = stripped
     prefix = tokenizer(prompt, add_special_tokens=True)["input_ids"]
     complete = tokenizer(prompt + answer, add_special_tokens=True)["input_ids"]
     if complete[:len(prefix)] != prefix:
