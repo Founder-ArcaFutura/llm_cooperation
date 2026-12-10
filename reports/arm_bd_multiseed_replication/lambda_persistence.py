@@ -11,7 +11,8 @@ BASE = "https://cloud.lambda.com/api/v1"
 
 def get(endpoint: str, token: str):
     request = urllib.request.Request(BASE + endpoint, headers={"Authorization": "Bearer " + token,
-                                                               "Accept": "application/json"})
+                                                               "Accept": "application/json",
+                                                               "User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)["data"]
 
@@ -49,7 +50,7 @@ def validate(instance, filesystems, mount, *, instance_id, filesystem_id, mount_
 
 
 def verify(config):
-    token = os.environ.get("LAMBDA_API_KEY")
+    token = (os.environ.get("LAMBDA_API_KEY") or "").strip()
     if not token:
         raise ValueError("LAMBDA_API_KEY is not set")
     instance_id, fs_id = config.get("lambda_instance_id"), config.get("lambda_filesystem_id")
