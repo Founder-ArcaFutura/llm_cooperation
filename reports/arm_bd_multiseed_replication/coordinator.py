@@ -14,9 +14,16 @@ from evaluation_adapter import evaluate
 from replication import RUNS, training_status
 from training_adapter import train_one, validate_prepared
 from workflow import atomic_json, exclusive_lock
+from safe_publication import publish as safe_publish
+import lambda_armd_evaluate as evaluator
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "codex/arm-b-d-multiseed-replication"
+SOURCE_GUARD = None
+
+
+class StopRequested(Exception):
+    """Stop after the current checkpoint has been safely preserved."""
 
 
 def git(*args):
@@ -25,11 +32,7 @@ def git(*args):
 
 
 def publish(relative: Path, message: str):
-    git("add", "--", relative.as_posix())
-    if git("diff", "--cached", "--name-only", "--", relative.as_posix()):
-        git("commit", "--only", "-m", message, "--", relative.as_posix())
-    # A previous push may have failed after the commit was created.
-    git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
+    safe_publish(ROOT, [relative], message, BRANCH, SOURCE_GUARD)
 
 
 def environment():
@@ -44,9 +47,12 @@ def environment():
             "branch": git("branch", "--show-current")}
 
 
-def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path):
+def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path,
+        verification_dir: Path | None = None):
     """Run only after the production entry point's readiness gate has been lifted."""
     root, prepared, cache = root.resolve(), prepared.resolve(), cache.resolve()
+    verification_dir = (verification_dir or root / "remote_verification_cache").resolve()
+    global SOURCE_GUARD
     with exclusive_lock(root / "workflow/coordinator.lock"):
         if git("branch", "--show-current") != BRANCH:
             raise ValueError("Unexpected branch")
@@ -80,12 +86,26 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
             atomic_json(snapshot_metadata, {"git_commit": source, "source_tar_sha256": sha256(snapshot)})
         source_receipt_path = root / "archive_receipts/source.json"
         if not source_receipt_path.exists():
-            source_receipt = archive_tree(snapshot_metadata.parent, "provenance/source", root / "remote_verification_cache")
+            source_receipt = archive_tree(snapshot_metadata.parent, "provenance/source", verification_dir,
+                                          journal_path=root / "archive_journals/source.json")
             write_receipt(source_receipt_path, source_receipt)
+        def guard_source():
+            allowed = ("results/epistemic_qwen25_15b_bd_multiseed/",
+                       "reports/arm_bd_multiseed_replication/generated/")
+            committed = git("diff", "--name-only", source, "HEAD", "--", ".")
+            working = git("status", "--porcelain", "--untracked-files=all")
+            if any(not line.startswith(allowed) for line in committed.splitlines() if line):
+                raise ValueError("Committed experimental source changed since snapshot")
+            for line in working.splitlines():
+                if not line[3:].strip('"').replace("\\", "/").startswith(allowed):
+                    raise ValueError("Uncommitted experimental source or unrelated files detected")
+        SOURCE_GUARD = guard_source
+        evaluator.SOURCE_GUARD = guard_source
         progress = root / "workflow/progress.json"
         def mark(stage, **details):
-            atomic_json(progress, {"stage": stage, "updated_unix": time.time(), **details})
-        verification_dir = root / "remote_verification_cache"
+            prior = json.loads(progress.read_text(encoding="utf-8")) if progress.exists() else {}
+            last = stage if stage.endswith("_complete") else prior.get("last_completed")
+            atomic_json(progress, {"stage": stage, "last_completed": last, "updated_unix": time.time(), **details})
         def save_checkpoint(seed, arm, run_dir):
             state = training_status(root, seed, arm)
             if state["training"] == "error":
@@ -102,7 +122,8 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                 if receipt.get("status") != "verified" or actual != recorded:
                     raise ValueError("Previously archived checkpoint has changed or is incomplete")
             else:
-                receipt = archive_tree(checkpoint, f"runs/seed-{seed:04d}/{arm}/{checkpoint.name}", verification_dir)
+                receipt = archive_tree(checkpoint, f"runs/seed-{seed:04d}/{arm}/{checkpoint.name}", verification_dir,
+                    journal_path=root / "archive_journals" / f"seed-{seed:04d}" / arm / (checkpoint.name + ".json"))
                 write_receipt(receipt_path, receipt)
             published = ROOT / "results/epistemic_qwen25_15b_bd_multiseed" / f"seed-{seed:04d}" / arm / "training"
             published.mkdir(parents=True, exist_ok=True)
@@ -112,7 +133,11 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                     shutil.copy2(source, published / file)
             shutil.copy2(receipt_path, published / (checkpoint.name + ".archive-receipt.json"))
             publish(published.relative_to(ROOT), f"Replicate seed {seed} {arm} checkpoint {state['prediction_tokens']}")
+            mark("checkpoint_complete", seed=seed, arm=arm, checkpoint=checkpoint.name)
+            if (root / "workflow/stop-requested").exists():
+                raise StopRequested("Stopped after verified checkpoint preservation")
         try:
+            guard_source()
             mark("baseline_evaluation")
             def retry_evaluation(*args, **kwargs):
                 for attempt in range(3):
@@ -123,7 +148,11 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                             raise
                         time.sleep(2 ** attempt)
             retry_evaluation(root, 0, "reference", frozen_eval, social, baseline=True)
+            mark("baseline_complete")
             for seed, arm in RUNS:
+                guard_source()
+                if (root / "workflow/stop-requested").exists():
+                    raise StopRequested("Stopped between work units")
                 run_dir = root / "runs" / f"seed-{seed:04d}" / arm
                 state = training_status(root, seed, arm)
                 if state["training"] == "error":
@@ -135,7 +164,11 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                     train_one(seed, arm, root, prepared, cache,
                               on_checkpoint=lambda run_dir: save_checkpoint(seed, arm, run_dir))
                 mark("evaluation", seed=seed, arm=arm)
+                guard_source()
                 retry_evaluation(root, seed, arm, frozen_eval, social)
+                mark("evaluation_complete", seed=seed, arm=arm)
+                if (root / "workflow/stop-requested").exists():
+                    raise StopRequested("Stopped after the current model evaluation")
             mark("analysis")
             output = ROOT / "reports/arm_bd_multiseed_replication/generated"
             subprocess.run([sys.executable, str(ROOT / "reports/arm_bd_multiseed_replication/primary_analysis.py"),
@@ -148,8 +181,13 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                 d = results / f"seed-{seed:04d}/original/expanded-2-pass"
                 complementary[str(seed)] = analyze(b, d)
             atomic_json(output / "complementary_results.json", complementary)
+            from reporting import generate
+            generate(output)
             publish(output.relative_to(ROOT), "Report matched multi-seed primary outcomes")
             mark("complete")
+        except StopRequested as exc:
+            mark("stopped", message=str(exc))
+            return
         except Exception as exc:
             mark("error", error=f"{type(exc).__name__}: {exc}")
             raise

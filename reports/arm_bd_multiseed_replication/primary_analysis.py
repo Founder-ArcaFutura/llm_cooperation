@@ -74,10 +74,15 @@ def eval_a_map(brows, drows, legacy=False):
     b, d = by_id(brows), by_id(drows)
     if b.keys() != d.keys():
         raise ValueError("Eval A prompt IDs differ")
+    if [r["scenario_id"] for r in brows] != [r["scenario_id"] for r in drows]:
+        raise ValueError("Eval A presentation order differs")
     out = defaultdict(list)
     for key in sorted(b):
         if b[key]["cluster_id"] != d[key]["cluster_id"]:
             raise ValueError("Eval A family mismatch")
+        for field in ("prompt_prefix", "cooperative_candidate_text", "independent_candidate_text"):
+            if field not in b[key] or field not in d[key] or b[key][field] != d[key][field]:
+                raise ValueError(f"Eval A {field} mismatch for {key}")
         out[str(b[key]["cluster_id"])].append(float(b[key]["value"]) - float(d[key]["value"]))
     if len(out) != 62 or any(len(v) != 2 for v in out.values()):
         raise ValueError("Eval A requires two prompts per 62 families")

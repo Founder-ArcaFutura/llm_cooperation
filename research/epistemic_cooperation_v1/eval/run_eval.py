@@ -91,7 +91,12 @@ def score_implicit_variants(model, tokenizer, model_name: str, corpus_dir: Path,
                          "scored_tokens": n_tokens,
                          "prefix_text": prefix if not mock else None,
                          "continuation_text": continuation if not mock else None,
-                         "token_boundary_verified": result.boundary_verified if not mock else None})
+                         "token_boundary_verified": result.boundary_verified if not mock else None,
+                         "token_boundary_warning": result.boundary_warning if not mock else None,
+                         "token_ids": [t.token_id for t in result.token_details] if not mock else [],
+                         "token_strings": [t.token_str for t in result.token_details] if not mock else [],
+                         "individual_token_log_probs": [t.log_prob for t in result.token_details] if not mock else [],
+                         "token_positions": [t.position for t in result.token_details] if not mock else []})
     return rows
 
 

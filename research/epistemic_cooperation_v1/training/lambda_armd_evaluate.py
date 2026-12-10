@@ -16,6 +16,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from safe_publication import publish as safe_publish
 
 from armd_config import (
     EARLY_CHECKPOINTS, MODEL, MODEL_REVISION, RUN_BRANCH, RUN_ID, SEED,
@@ -33,6 +34,7 @@ CORE_BANKS = (
     ("payoff_dose_response_primary_order", "scenarios_dose_response_exploratory.json", False),
 )
 LABEL_TO_TOKENS = {label: tokens for tokens, label in EARLY_CHECKPOINTS}
+SOURCE_GUARD = None
 
 
 def sha256_file(path: Path) -> str:
@@ -91,17 +93,15 @@ def commit_eval_artifact(root: Path, artifact_root: Path, condition: str,
     # The caller's destination is also the on-branch publication unit. Keep a
     # sidecar manifest one level above so it does not hash itself recursively.
     atomic_json(destination.parent / f"{destination.name}.artifact_manifest.json", metadata)
-    git(root, "add", "--", relative.as_posix(),
-        destination.parent.joinpath(f"{destination.name}.artifact_manifest.json").relative_to(root).as_posix())
-    staged = git(root, "diff", "--cached", "--name-only")
-    if staged:
-        git(root, "commit", "-m", f"Arm D {condition} {label} {note}")
-        git(root, "push", "origin", f"HEAD:refs/heads/{RUN_BRANCH}", capture=False)
+    safe_publish(root, [relative, destination.parent.joinpath(
+        f"{destination.name}.artifact_manifest.json").relative_to(root)],
+        f"Arm D {condition} {label} {note}", RUN_BRANCH, SOURCE_GUARD)
 
 
 def complete_marker(root: Path, artifact_root: Path, condition: str, label: str,
                     destination: Path, instrument: str, expected_count: int | None = None) -> None:
     inventory = file_inventory(destination)
+    inventory.pop("completion.json", None)
     marker = {
         "status": "complete", "run_id": RUN_ID, "condition": condition,
         "checkpoint": label, "instrument": instrument, "expected_count": expected_count,

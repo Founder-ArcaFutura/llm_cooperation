@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
-"""Fail-closed status and prerequisite checks for the matched replication.
-
-This is an initial orchestration scaffold, not yet a production launch wrapper.
-"""
+"""Operator entry point and verified checkpoint status for the replication."""
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -86,41 +82,14 @@ def training_status(root: Path, seed: int, arm: str) -> dict:
     return result
 
 
-def preflight(root: Path) -> dict:
-    checks = {}
-    for label, path in {
-        "protocol": HERE / "CONFIRMATORY_PROTOCOL.md",
-        "engine": REPO / "research/epistemic_cooperation_v1/training/armd_engine.py",
-        "schedule": REPO / "research/epistemic_cooperation_v1/training/armd_config.py",
-        "phase0b": REPO / "data/scenarios_phase0b_utility_matched.json",
-    }.items():
-        checks[label] = {"present": path.is_file(), "sha256": digest(path) if path.is_file() else None}
-    checks["durable_root"] = {"present": root.is_dir(), "path": str(root)}
-    # The evaluator's publishing destination is hard-coded to seed 1.
-    blockers = ["production coordinator is not connected to the launch command",
-                "complete local end-to-end dry run and interrupted-process recovery not validated",
-                "GPU checkpoint restoration and full evaluation output structures not validated",
-                "complementary analysis, baseline-adjusted outputs and manuscript report not complete",
-                "large checkpoint upload and verification not exercised"]
-    return {"ready_to_launch": False, "checks": checks, "blockers": blockers}
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("status", "preflight", "launch"))
-    parser.add_argument("--artifact-root", type=Path, required=True)
-    args = parser.parse_args()
-    if args.command == "status":
-        data = {"runs": [training_status(args.artifact_root, *run) for run in RUNS],
-                "wrapper": "incomplete; launch disabled"}
-        progress = args.artifact_root / "workflow/progress.json"
-        if progress.is_file():
-            data["progress"] = json.loads(progress.read_text(encoding="utf-8"))
-    else:
-        data = preflight(args.artifact_root)
-    print(json.dumps(data, indent=2))
-    return 2 if args.command == "launch" else 0
+    from operator_cli import main as operator_main
+    return operator_main()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print(json.dumps({"status": "error", "error": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
+        sys.exit(2)

@@ -9,6 +9,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "research/epistemic_cooperation_v1/training"),
                 str(ROOT / "research/epistemic_cooperation_v1/eval")]
 import lambda_armd_evaluate as evaluator
+from safe_publication import publish as safe_publish
 from armd_config import MODEL, MODEL_REVISION
 from replication import digest, training_status
 
@@ -53,6 +54,16 @@ def validate_outputs(destination: Path, frozen_eval: Path):
         raise ValueError("Eval B does not cover the complete frozen corpus")
     if any(r.get("token_boundary_verified") is not True for r in eval_b):
         raise ValueError("Eval B token boundary is unverified")
+    for r in eval_b:
+        if any(k not in r for k in ("token_boundary_warning", "prefix_text", "continuation_text", "scored_tokens")):
+            raise ValueError("Eval B token evidence missing")
+        n = r["scored_tokens"]
+        if not isinstance(n, int) or n <= 0 or any(
+            not isinstance(r.get(k), list) or len(r[k]) != n
+            for k in ("token_ids", "token_strings", "individual_token_log_probs", "token_positions")):
+            raise ValueError("Eval B token evidence length mismatch")
+        if r["token_positions"] != list(range(n)):
+            raise ValueError("Eval B token positions invalid")
     if not suite["eval_e_heldout_neutral_tinystories"]["details"]:
         raise ValueError("Neutral perplexity rows missing")
     expected_batteries = ("expanded_phase0", "phase0b_utility_matched", "payoff_dose_response_primary_order")
@@ -145,7 +156,16 @@ def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Pa
             path = destination / relative
             if not path.is_file() or digest(path) != expected:
                 raise ValueError(f"Completed evaluation is corrupt: {relative}")
-        return validate_outputs(destination, frozen_eval)
+        validation = validate_outputs(destination, frozen_eval)
+        # A prior attempt may have committed the receipt but failed to push,
+        # or died after writing the receipt but before committing it.
+        paths = [destination.relative_to(ROOT)]
+        sidecar = destination.parent / f"{destination.name}.artifact_manifest.json"
+        if sidecar.exists():
+            paths.append(sidecar.relative_to(ROOT))
+        safe_publish(ROOT, paths, f"Replicate {condition} {label} validated evaluation",
+                     BRANCH, evaluator.SOURCE_GUARD)
+        return validation
     evaluator.run_checkpoint(ROOT, root, condition, checkpoint, frozen_eval, social_data,
                              EVALUATION_SEED, replication_scope=True)
     validation = validate_outputs(destination, frozen_eval)
