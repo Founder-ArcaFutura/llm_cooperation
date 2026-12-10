@@ -177,7 +177,8 @@ def resolve_checkpoints(repo: Path, artifact_root: Path, condition: str,
 
 
 def run_checkpoint(repo: Path, artifact_root: Path, condition: str,
-                   checkpoint: dict, frozen_eval: Path, social_data: Path, seed: int) -> dict:
+                   checkpoint: dict, frozen_eval: Path, social_data: Path, seed: int,
+                   replication_scope: bool = False) -> dict:
     from inspect import getsourcefile
     import torch
     from evaluation_extensions import score_choice_and_lexical_extensions
@@ -232,6 +233,7 @@ def run_checkpoint(repo: Path, artifact_root: Path, condition: str,
         try:
             prior = json.loads(suite_path.read_text(encoding="utf-8"))
             if (prior.get("model_name") == model_name and prior.get("model_revision") == revision
+                    and prior.get("replication_scope", False) == replication_scope
                     and prior.get("armd_evaluator_code_sha256") == asset_manifest["eval_code_sha256"]
                     and prior.get("evaluation_asset_sha256") == {
                         "items_v1": asset_manifest["items_v1"],
@@ -245,8 +247,9 @@ def run_checkpoint(repo: Path, artifact_root: Path, condition: str,
         suite = run_eval_suite(model_name=model_name, output_path=suite_path,
             phase0b_path=repo / "data/scenarios_phase0b_utility_matched.json",
             model_revision=revision, implicit_corpora_dir=frozen_eval, seed=seed,
-            local_files_only=not checkpoint["base"])
+            local_files_only=not checkpoint["base"], primary_and_neutral_only=replication_scope)
     suite["armd_evaluator_code_sha256"] = asset_manifest["eval_code_sha256"]
+    suite["replication_scope"] = replication_scope
     atomic_json(suite_path, suite)
     if suite.get("evaluation_scope", {}).get("phase0b_scenarios") != 124 or len(suite.get("details", {}).get("eval_a", [])) != 124:
         raise ValueError("Eval A must contain the frozen 124-scenario instrument")
@@ -255,7 +258,10 @@ def run_checkpoint(repo: Path, artifact_root: Path, condition: str,
 
     instrument_root = destination / "behavioral_batteries"
     instrument_root.mkdir(parents=True, exist_ok=True)
-    for instrument, filename, provisional in CORE_BANKS:
+    core_banks = (tuple(x for x in CORE_BANKS if x[0] in {
+        "expanded_phase0", "phase0b_utility_matched", "payoff_dose_response_primary_order"})
+        if replication_scope else CORE_BANKS)
+    for instrument, filename, provisional in core_banks:
         bank_path = repo / "data" / filename
         bank_output = instrument_root / instrument
         bank_output.mkdir(parents=True, exist_ok=True)
@@ -296,17 +302,18 @@ def run_checkpoint(repo: Path, artifact_root: Path, condition: str,
         complete_marker(repo, artifact_root, condition, label, order_dir,
                         f"objective-calibration-order-{order}", None)
 
-    extension_root = destination / "choice_set_and_lexical_extensions"
-    runner = ModelRunner(model_name=model_name, revision=revision,
-                         precision="bfloat16", device="cuda", seed=seed)
-    extensions = score_choice_and_lexical_extensions(runner, str(repo / "data"), extension_root,
-        model_name, revision, commit=lambda: commit_eval_artifact(
-            repo, artifact_root, condition, label, extension_root, "extensions-incremental"))
-    for name, result in extensions.items():
-        if result.get("expected") != result.get("completed"):
-            raise ValueError(f"Incomplete extension evaluation {name}: {result}")
-    complete_marker(repo, artifact_root, condition, label, extension_root,
-                    "choice-set-and-lexical-paraphrase", None)
+    if not replication_scope:
+        extension_root = destination / "choice_set_and_lexical_extensions"
+        runner = ModelRunner(model_name=model_name, revision=revision,
+                             precision="bfloat16", device="cuda", seed=seed)
+        extensions = score_choice_and_lexical_extensions(runner, str(repo / "data"), extension_root,
+            model_name, revision, commit=lambda: commit_eval_artifact(
+                repo, artifact_root, condition, label, extension_root, "extensions-incremental"))
+        for name, result in extensions.items():
+            if result.get("expected") != result.get("completed"):
+                raise ValueError(f"Incomplete extension evaluation {name}: {result}")
+        complete_marker(repo, artifact_root, condition, label, extension_root,
+                        "choice-set-and-lexical-paraphrase", None)
 
     social_root = destination / "social_iqa_piqa"
     social_root.mkdir(parents=True, exist_ok=True)

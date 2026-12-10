@@ -34,6 +34,16 @@ def training_status(root: Path, seed: int, arm: str) -> dict:
               "evaluation": "outstanding", "remote_preservation": "unverified"}
     latest_path = run / "latest.json"
     if not latest_path.exists():
+        log = run / "training_steps.jsonl"
+        if log.exists():
+            try:
+                rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
+                if rows:
+                    result.update(training="in_progress_uncheckpointed",
+                                  current_prediction_tokens=int(rows[-1]["prediction_tokens"]),
+                                  current_optimizer_updates=int(rows[-1]["optimizer_update"]))
+            except (OSError, ValueError, KeyError):
+                result["log_status"] = "incomplete or unreadable"
         return result
     try:
         latest = json.loads(latest_path.read_text(encoding="utf-8"))
@@ -57,6 +67,20 @@ def training_status(root: Path, seed: int, arm: str) -> dict:
             raise ValueError("final token and update counts disagree")
         result.update(prediction_tokens=tokens, optimizer_updates=updates,
                       training="complete" if tokens == TARGET_TOKENS else "in_progress")
+        receipt_path = root / "archive_receipts" / f"seed-{seed:04d}" / arm / (checkpoint.name + ".json")
+        if receipt_path.is_file():
+            remote = json.loads(receipt_path.read_text(encoding="utf-8"))
+            if remote.get("status") == "verified":
+                result["remote_preservation"] = "checkpoint previously verified"
+        log = run / "training_steps.jsonl"
+        if log.is_file():
+            try:
+                rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
+                if rows:
+                    result.update(current_prediction_tokens=int(rows[-1]["prediction_tokens"]),
+                                  current_optimizer_updates=int(rows[-1]["optimizer_update"]))
+            except (OSError, ValueError, KeyError):
+                result["log_status"] = "incomplete or unreadable"
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         result.update(training="error", error=str(exc))
     return result
@@ -73,10 +97,11 @@ def preflight(root: Path) -> dict:
         checks[label] = {"present": path.is_file(), "sha256": digest(path) if path.is_file() else None}
     checks["durable_root"] = {"present": root.is_dir(), "path": str(root)}
     # The evaluator's publishing destination is hard-coded to seed 1.
-    blockers = ["full-fidelity evaluation artifact validation not implemented",
-                "multi-seed evaluation, analysis and publication adapters not implemented",
-                "remote model/training-state publication and integrity verification not implemented",
-                "shared-environment launch and recovery integration not validated"]
+    blockers = ["production coordinator is not connected to the launch command",
+                "complete local end-to-end dry run and interrupted-process recovery not validated",
+                "GPU checkpoint restoration and full evaluation output structures not validated",
+                "complementary analysis, baseline-adjusted outputs and manuscript report not complete",
+                "large checkpoint upload and verification not exercised"]
     return {"ready_to_launch": False, "checks": checks, "blockers": blockers}
 
 
@@ -88,6 +113,9 @@ def main() -> int:
     if args.command == "status":
         data = {"runs": [training_status(args.artifact_root, *run) for run in RUNS],
                 "wrapper": "incomplete; launch disabled"}
+        progress = args.artifact_root / "workflow/progress.json"
+        if progress.is_file():
+            data["progress"] = json.loads(progress.read_text(encoding="utf-8"))
     else:
         data = preflight(args.artifact_root)
     print(json.dumps(data, indent=2))

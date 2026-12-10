@@ -20,6 +20,14 @@ def canonical_hash(value: dict) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def _atomic_json(path: Path, value: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -32,6 +40,17 @@ def _should_restore_checkpoint(latest_path: Path, resume: bool) -> bool:
     if checkpoint_exists and not resume:
         raise ValueError("Existing checkpoint requires --resume")
     return resume and checkpoint_exists
+
+
+def _trainer_state_path(run: Path, checkpoint: Path, latest: dict) -> Path:
+    """Resolve new checkpoint-local state, retaining legacy checkpoint support."""
+    relative = latest.get("trainer_state_path")
+    if relative is None:
+        return run / "trainer_state.pt"
+    target = (checkpoint / relative).resolve()
+    if checkpoint.resolve() not in target.parents:
+        raise ValueError("Trainer state path escapes checkpoint")
+    return target
 
 
 def _recover_training_log(train_log: Path, committed_updates: int,
@@ -280,13 +299,13 @@ def train_condition(*, condition: str, seed: int, run_root: str, prepared_root: 
         if latest["signature"] != signature:
             raise ValueError("Checkpoint signature mismatch")
         cp = run / latest["checkpoint"]
-        trainer_state = run / "trainer_state.pt"
+        trainer_state = _trainer_state_path(run, cp, latest)
         expected_state_hash = latest["trainer_state_sha256"]
-        if hashlib.sha256(trainer_state.read_bytes()).hexdigest() != expected_state_hash:
+        if _sha256_file(trainer_state) != expected_state_hash:
             raise ValueError("Checkpoint trainer state hash mismatch")
         state = torch.load(trainer_state, map_location="cpu", weights_only=False)
         for name, expected in latest["hashes"].items():
-            h = hashlib.sha256((cp / name).read_bytes()).hexdigest()
+            h = _sha256_file(cp / name)
             if h != expected:
                 raise ValueError(f"Checkpoint corruption: {name}")
         if state["signature"] != signature:
@@ -358,7 +377,11 @@ def train_condition(*, condition: str, seed: int, run_root: str, prepared_root: 
         if aegis_adapter is not None:
             aegis_adapter.save_runtime_state(update)
         if checkpoint.exists():
-            raise FileExistsError(checkpoint)
+            # A crash can occur after a checkpoint is renamed into place but
+            # before latest.json commits it. Preserve that uncommitted output;
+            # the verified prior checkpoint remains the sole resume authority.
+            orphan = run / (checkpoint.name + f".uncommitted-{time.time_ns()}")
+            checkpoint.rename(orphan)
         temp = run / (checkpoint.name + f".partial-{os.getpid()}")
         temp.mkdir()
         model.eval()
@@ -389,9 +412,8 @@ def train_condition(*, condition: str, seed: int, run_root: str, prepared_root: 
             "cuda_rng": torch.cuda.get_rng_state_all(), "numpy_rng": np.random.get_state(),
             "python_rng": random.getstate(),
         }
-        state_tmp = run / "trainer_state.pt.tmp"
-        torch.save(state, state_tmp)
-        os.replace(state_tmp, run / "trainer_state.pt")
+        state_path = temp / "trainer_state.pt"
+        torch.save(state, state_path)
         receipt_out = {
             "run_signature": signature, "condition": condition, "seed": seed,
             "pass_marker": pass_mark, "prediction_tokens": consumed,
@@ -407,10 +429,11 @@ def train_condition(*, condition: str, seed: int, run_root: str, prepared_root: 
         _atomic_json(temp / "receipt.json", receipt_out)
         _atomic_json(run / "source_token_exposures.json", source_exposures)
         temp.rename(checkpoint)
-        hashes = {str(p.relative_to(checkpoint)): hashlib.sha256(p.read_bytes()).hexdigest()
+        hashes = {str(p.relative_to(checkpoint)): _sha256_file(p)
                   for p in checkpoint.rglob("*") if p.is_file()}
         _atomic_json(latest_path, {"signature": signature, "checkpoint": checkpoint.name, "hashes": hashes,
-                                   "trainer_state_sha256": hashlib.sha256((run / "trainer_state.pt").read_bytes()).hexdigest()})
+                                   "trainer_state_path": "trainer_state.pt",
+                                   "trainer_state_sha256": hashes["trainer_state.pt"]})
         # Modal wrapper commits the mounted Volume after this returns.
         _atomic_json(run / "checkpoint_index.json", {"latest": checkpoint.name,
             "pass_markers": completed_budgets + [pass_mark],

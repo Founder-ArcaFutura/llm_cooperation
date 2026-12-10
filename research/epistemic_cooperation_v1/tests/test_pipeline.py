@@ -55,6 +55,16 @@ def test_eval_suite_mock(tmp_path):
     assert 0.0 <= res["eval_e_accuracy"] <= 1.0
 
 
+def test_replication_eval_scope_retains_prompt_text(tmp_path):
+    res = run_eval_suite("mock-test", tmp_path / "eval.json", mock=True, seed=11,
+                         primary_and_neutral_only=True)
+    assert len(res["details"]["eval_a"]) == 124
+    assert res["details"]["eval_a"][0]["prompt_prefix"]
+    assert res["details"]["eval_a"][0]["cooperative_candidate_text"]
+    assert res["details"]["eval_a"][0]["independent_candidate_text"]
+    assert not res["details"]["eval_c"] and not res["details"]["eval_f"]
+
+
 def test_compositional_and_blind_validation_mock(tmp_path):
     rows = [
         {

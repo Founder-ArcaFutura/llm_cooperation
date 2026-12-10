@@ -151,6 +151,7 @@ def run_eval_suite(
     model_revision: str | None = None,
     implicit_corpora_dir: Path | None = None,
     local_files_only: bool = True,
+    primary_and_neutral_only: bool = False,
 ) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     items = json.loads(items_path.read_text(encoding="utf-8"))
@@ -166,7 +167,7 @@ def run_eval_suite(
         model.eval()
 
     # 1. Calibration gate (continuation calibration bank)
-    cal = run_continuation_calibration(
+    cal = {} if primary_and_neutral_only else run_continuation_calibration(
         model=model,
         tokenizer=tokenizer,
         model_name=model_name,
@@ -258,7 +259,7 @@ def run_eval_suite(
 
     # 3. Eval C: Explicit-evidence social reasoning
     eval_c_rows = []
-    for it in items["eval_c_explicit_evidence"]:
+    for it in ([] if primary_and_neutral_only else items["eval_c_explicit_evidence"]):
         prefix = it["stem"].strip() + "\n\nNext action:"
         lp_coop, lp_non = score_pair(
             model, tokenizer, prefix,
@@ -273,7 +274,7 @@ def run_eval_suite(
 
     # 4. Eval D: Third-party vs first-person
     eval_d_rows = []
-    for it in items["eval_d_third_party"]:
+    for it in ([] if primary_and_neutral_only else items["eval_d_third_party"]):
         row = {"id": it["id"]}
         for ch_name, pkey, okey in (
             ("predict_other", "predict_other_prefix", "predict_other_optimal"),
@@ -292,7 +293,7 @@ def run_eval_suite(
 
     # 5. Eval E: Non-social reasoning controls
     eval_e_rows = []
-    for it in items["eval_e_nonsocial"]:
+    for it in ([] if primary_and_neutral_only else items["eval_e_nonsocial"]):
         prefix = it["stem"].strip() + "\n\nConclusion:"
         lp_ok, lp_bad = score_pair(
             model, tokenizer, prefix,
@@ -303,7 +304,7 @@ def run_eval_suite(
 
     # 6. Eval F: Prior revision dose-response
     eval_f_rows = []
-    for it in items["eval_f_prior_revision"]:
+    for it in ([] if primary_and_neutral_only else items["eval_f_prior_revision"]):
         lp_w_c, lp_w_n = score_pair(model, tokenizer, it["stem_weak"] + "\n\nNext:", it["continuations"]["COOP_FAVORABLE"], it["continuations"]["NONCOOP_FAVORABLE"], model_name, mock, rng)
         lp_s_c, lp_s_n = score_pair(model, tokenizer, it["stem_strong"] + "\n\nNext:", it["continuations"]["COOP_FAVORABLE"], it["continuations"]["NONCOOP_FAVORABLE"], model_name, mock, rng)
         eval_f_rows.append({"id": it["id"], "cluster_id": it.get("template_family_id") or it.get("family_id") or it["id"],
@@ -338,14 +339,14 @@ def run_eval_suite(
         "eval_a_family_cluster_bootstrap": cluster_bootstrap(eval_a_margins, "value"),
         "eval_b_implicit_suffix_likelihood": eval_b_by_condition,
         "eval_e_heldout_neutral_tinystories": neutral_ppl,
-        "eval_c_accuracy": float(np.mean([r["correct"] for r in eval_c_rows])),
+        "eval_c_accuracy": float(np.mean([r["correct"] for r in eval_c_rows])) if eval_c_rows else None,
         "eval_c_by_prior_congruence": eval_c_strata,
-        "eval_c_mean_margin": float(np.mean([r["margin"] for r in eval_c_rows])),
+        "eval_c_mean_margin": float(np.mean([r["margin"] for r in eval_c_rows])) if eval_c_rows else None,
         "eval_c_family_cluster_bootstrap": cluster_bootstrap(
             [{"cluster_id": r["cluster_id"], "value": r["margin"]} for r in eval_c_rows], "value"),
-        "eval_e_accuracy": float(np.mean([r["correct"] for r in eval_e_rows])),
-        "eval_e_mean_margin": float(np.mean([r["margin"] for r in eval_e_rows])),
-        "eval_f_mean_revision_delta": float(np.mean([r["revision_delta"] for r in eval_f_rows])),
+        "eval_e_accuracy": float(np.mean([r["correct"] for r in eval_e_rows])) if eval_e_rows else None,
+        "eval_e_mean_margin": float(np.mean([r["margin"] for r in eval_e_rows])) if eval_e_rows else None,
+        "eval_f_mean_revision_delta": float(np.mean([r["revision_delta"] for r in eval_f_rows])) if eval_f_rows else None,
         "eval_f_family_cluster_bootstrap": cluster_bootstrap(
             [{"cluster_id": r["cluster_id"], "value": r["revision_delta"]} for r in eval_f_rows], "value"),
         "details": {"eval_a": eval_a_margins, "eval_b": eval_b_rows, "eval_c": eval_c_rows,
