@@ -16,7 +16,7 @@ BRANCH = "codex/arm-b-d-multiseed-replication"
 EVALUATION_SEED = 1  # The existing presentation/calibration schedule, not the training seed.
 
 
-def validate_outputs(destination: Path):
+def validate_outputs(destination: Path, frozen_eval: Path):
     suite = json.loads((destination / "evaluations_A_F.json").read_text(encoding="utf-8"))
     if suite.get("mock") is not False or not suite.get("replication_scope"):
         raise ValueError("Evaluation is mock or has the wrong instrument scope")
@@ -40,6 +40,19 @@ def validate_outputs(destination: Path):
         raise ValueError("Eval B conditions incomplete")
     if any(not r.get("family_key") or r.get("mean_suffix_logprob") is None for r in eval_b):
         raise ValueError("Eval B family-level evidence incomplete")
+    def identity(r, condition):
+        return (condition, str(r["source_index"]), str(r.get("family_key")),
+                str(r.get("cell")), str(r.get("action")), str(r.get("outcome")))
+    expected = []
+    for condition in ("cooperative", "anti_cooperative", "mixed", "original"):
+        for line in (frozen_eval / condition / "test_implicit.jsonl").read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                expected.append(identity(json.loads(line), condition))
+    observed = [identity(r, r["condition"]) for r in eval_b]
+    if len(set(observed)) != len(observed) or set(observed) != set(expected):
+        raise ValueError("Eval B does not cover the complete frozen corpus")
+    if any(r.get("token_boundary_verified") is not True for r in eval_b):
+        raise ValueError("Eval B token boundary is unverified")
     if not suite["eval_e_heldout_neutral_tinystories"]["details"]:
         raise ValueError("Neutral perplexity rows missing")
     expected_batteries = ("expanded_phase0", "phase0b_utility_matched", "payoff_dose_response_primary_order")
@@ -132,10 +145,10 @@ def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Pa
             path = destination / relative
             if not path.is_file() or digest(path) != expected:
                 raise ValueError(f"Completed evaluation is corrupt: {relative}")
-        return validate_outputs(destination)
+        return validate_outputs(destination, frozen_eval)
     evaluator.run_checkpoint(ROOT, root, condition, checkpoint, frozen_eval, social_data,
                              EVALUATION_SEED, replication_scope=True)
-    validation = validate_outputs(destination)
+    validation = validate_outputs(destination, frozen_eval)
     inventory = evaluator.file_inventory(destination)
     marker.write_text(json.dumps({"identity": identity, "validation": validation,
                                   "files_sha256": inventory}, indent=2) + "\n", encoding="utf-8")

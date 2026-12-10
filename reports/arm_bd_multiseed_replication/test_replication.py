@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 import sys
+import shutil
 from pathlib import Path
 
 import replication
@@ -61,6 +62,37 @@ class StatusTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 workflow.run_step(root, "example", command, ["result.txt"], "signature")
             self.assertEqual((root / "count.txt").read_text(), "1")
+
+    def test_validator_on_historical_outputs_with_synthetic_provenance_fields(self):
+        from evaluation_adapter import ROOT, validate_outputs
+        source = ROOT / "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/expanded-2-pass"
+        frozen = ROOT / "research/epistemic_cooperation_v1/arm_d_control_20261209/data/frozen_eval_corpora"
+        bank = json.loads((ROOT / "data/scenarios_phase0b_utility_matched.json").read_text(encoding="utf-8"))["scenarios"]
+        scenarios = {r["id"]: r for r in bank}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "expanded-2-pass"
+            shutil.copytree(source, dest)
+            suite_path = dest / "evaluations_A_F.json"
+            suite = json.loads(suite_path.read_text(encoding="utf-8"))
+            suite["replication_scope"] = True
+            for row in suite["details"]["eval_a"]:
+                sc = scenarios[row["scenario_id"]]
+                row["prompt_prefix"] = sc["stem"].strip() + "\n\nNext action:"
+                row["cooperative_candidate_text"] = sc["options"]["COOPERATE"]
+                row["independent_candidate_text"] = sc["options"]["INDEPENDENT"]
+            suite_path.write_text(json.dumps(suite), encoding="utf-8")
+            for name in ("piqa", "social_iqa"):
+                rp = dest / f"social_iqa_piqa/expanded-2-pass.{name}.receipt.json"
+                receipt = json.loads(rp.read_text(encoding="utf-8"))
+                receipt["raw_item_sha256"] = replication.digest(dest / f"social_iqa_piqa/expanded-2-pass.{name}.items.jsonl")
+                rp.write_text(json.dumps(receipt), encoding="utf-8")
+            result = validate_outputs(dest, frozen)
+            self.assertEqual(result["eval_a_rows"], 124)
+            self.assertEqual(result["eval_b_rows"], 376)
+            suite["details"]["eval_a"][0]["cooperative"]["token_ids"] = []
+            suite_path.write_text(json.dumps(suite), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                validate_outputs(dest, frozen)
 
 
 if __name__ == "__main__":

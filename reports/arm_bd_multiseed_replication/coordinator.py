@@ -73,6 +73,10 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
             source = git("rev-parse", "HEAD")
             snapshot = snapshot_metadata.parent / "source.tar"
             subprocess.run(["git", "archive", "--format=tar", f"--output={snapshot}", source], cwd=ROOT, check=True)
+            shutil.copy2(state_path, snapshot_metadata.parent / "runtime.json")
+            freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], check=True,
+                                    text=True, stdout=subprocess.PIPE).stdout
+            (snapshot_metadata.parent / "requirements.resolved.txt").write_text(freeze, encoding="utf-8")
             atomic_json(snapshot_metadata, {"git_commit": source, "source_tar_sha256": sha256(snapshot)})
         source_receipt_path = root / "archive_receipts/source.json"
         if not source_receipt_path.exists():
@@ -110,7 +114,15 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
             publish(published.relative_to(ROOT), f"Replicate seed {seed} {arm} checkpoint {state['prediction_tokens']}")
         try:
             mark("baseline_evaluation")
-            evaluate(root, 0, "reference", frozen_eval, social, baseline=True)
+            def retry_evaluation(*args, **kwargs):
+                for attempt in range(3):
+                    try:
+                        return evaluate(*args, **kwargs)
+                    except (OSError, subprocess.CalledProcessError):
+                        if attempt == 2:
+                            raise
+                        time.sleep(2 ** attempt)
+            retry_evaluation(root, 0, "reference", frozen_eval, social, baseline=True)
             for seed, arm in RUNS:
                 run_dir = root / "runs" / f"seed-{seed:04d}" / arm
                 state = training_status(root, seed, arm)
@@ -123,11 +135,19 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                     train_one(seed, arm, root, prepared, cache,
                               on_checkpoint=lambda run_dir: save_checkpoint(seed, arm, run_dir))
                 mark("evaluation", seed=seed, arm=arm)
-                evaluate(root, seed, arm, frozen_eval, social)
+                retry_evaluation(root, seed, arm, frozen_eval, social)
             mark("analysis")
             output = ROOT / "reports/arm_bd_multiseed_replication/generated"
             subprocess.run([sys.executable, str(ROOT / "reports/arm_bd_multiseed_replication/primary_analysis.py"),
                             "--repo", str(ROOT), "--output-dir", str(output)], check=True, cwd=ROOT)
+            from complementary_analysis import analyze
+            results = ROOT / "results/epistemic_qwen25_15b_bd_multiseed"
+            complementary = {}
+            for seed in (2, 3):
+                b = results / f"seed-{seed:04d}/anti_cooperative/expanded-2-pass"
+                d = results / f"seed-{seed:04d}/original/expanded-2-pass"
+                complementary[str(seed)] = analyze(b, d)
+            atomic_json(output / "complementary_results.json", complementary)
             publish(output.relative_to(ROOT), "Report matched multi-seed primary outcomes")
             mark("complete")
         except Exception as exc:
