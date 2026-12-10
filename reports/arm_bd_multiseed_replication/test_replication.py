@@ -175,6 +175,7 @@ class StatusTests(unittest.TestCase):
             host_mount = {"target": str(mount), "fstype": "nfs4", "source": "example:/"}
             args = dict(instance_id="instance", filesystem_id="fs", mount_path=mount, artifact_root=root)
             self.assertTrue(lp.validate(instance, [fs], host_mount, **args)["provider_persistent_filesystem"])
+            self.assertTrue(lp.validate(instance, [fs], {**host_mount, "fstype": "virtiofs"}, **args)["provider_persistent_filesystem"])
             with self.assertRaises(ValueError):
                 lp.validate(instance, [{**fs, "region": {"name": "other"}}], host_mount, **args)
             with self.assertRaises(ValueError):

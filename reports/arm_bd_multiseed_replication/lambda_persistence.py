@@ -34,8 +34,10 @@ def validate(instance, filesystems, mount, *, instance_id, filesystem_id, mount_
     attachments = instance.get("file_system_mounts") or []
     if not any(x.get("file_system_id") == filesystem_id and Path(x.get("mount_point", "")).resolve() == target for x in attachments):
         raise ValueError("Lambda does not report this filesystem at the configured mount path")
-    if Path(mount.get("target", "")).resolve() != target or mount.get("fstype") not in ("nfs", "nfs4"):
-        raise ValueError("Host mount does not match the configured Lambda NFS mount")
+    if Path(mount.get("target", "")).resolve() != target or mount.get("fstype") not in ("nfs", "nfs4", "virtiofs"):
+        raise ValueError("Host mount does not match the configured Lambda filesystem mount")
+    if not mount.get("source"):
+        raise ValueError("Host filesystem mount source is missing")
     if not fs.get("is_in_use"):
         raise ValueError("Lambda filesystem is not reported in use")
     return {"instance_id": instance_id, "filesystem_id": filesystem_id,
