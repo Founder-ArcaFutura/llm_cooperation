@@ -140,8 +140,13 @@ def preflight(config):
         api = HfApi()
         identity = api.whoami()
         account = identity["name"]
-        role = identity.get("auth", {}).get("accessToken", {}).get("role")
-        if role not in ("write", "admin"):
+        access = identity.get("auth", {}).get("accessToken", {})
+        role = access.get("role")
+        scope = access.get("fineGrained", {}).get("scoped", [])
+        owner = ARCHIVE.split("/", 1)[0].lower()
+        scoped_write = any(str(x.get("entity", {}).get("name", "")).lower() == owner and
+                           "repo.write" in x.get("permissions", []) for x in scope)
+        if role not in ("write", "admin") and not scoped_write:
             raise ValueError("Token write capability is not established; use a verified write token")
         info = api.repo_info(ARCHIVE, repo_type="dataset")
         if not info.private:
