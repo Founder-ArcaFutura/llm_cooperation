@@ -96,11 +96,37 @@ def plot_calibration():
     plt.close(fig)
 
 
+def plot_phase0b_argmax():
+    data = {r["metric"]: r for r in rows("phase0b_argmax_conditional_comparison.csv")}
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), gridspec_kw={"width_ratios": [1.35, 1]})
+    pct = [("forced_choice_cooperate", "Forced-choice argmax"),
+           ("conditional_coop_probability", "Conditional COOPERATE probability")]
+    for i, (metric, label) in enumerate(pct):
+        r=data[metric]; y=100*float(r["estimate"])
+        lo=100*(y/100-float(r["ci95_low"])); hi=100*(float(r["ci95_high"])-y/100)
+        axes[0].errorbar(y,i,xerr=[[lo],[hi]],fmt="o",capsize=4,color="#533A71")
+    axes[0].axvline(0,color="black",lw=.8)
+    axes[0].set_yticks(range(len(pct)),[x[1] for x in pct]);axes[0].invert_yaxis()
+    axes[0].set_xlabel("B−D baseline-adjusted change (pp)")
+    axes[0].grid(axis="x",alpha=.22)
+    r=data["coop_minus_independent_log_odds"]; y=float(r["estimate"])
+    axes[1].errorbar(y,0,xerr=[[y-float(r["ci95_low"])],[float(r["ci95_high"])-y]],fmt="o",capsize=4,color="#bf5b45")
+    axes[1].axvline(0,color="black",lw=.8)
+    axes[1].set_yticks([0],["COOPERATE−INDEPENDENT"])
+    axes[1].set_xlabel("B−D change (nats)")
+    axes[1].grid(axis="x",alpha=.22)
+    fig.suptitle("Phase 0B matched argmax and option probabilities (62 family clusters)")
+    fig.tight_layout(rect=(0,0,1,.94))
+    fig.savefig(FIG/"phase0b_argmax_conditional_did.png",dpi=220)
+    plt.close(fig)
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     plot_eval_b()
     plot_behavior()
     plot_calibration()
+    plot_phase0b_argmax()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+{
+  "source_paths": {
+    "D_original_base": "results\\epistemic_qwen25_15b_arm_d_preparation_20261209\\evaluations\\original\\base\\behavioral_batteries\\phase0b_utility_matched\\run_Qwen_Qwen2.5-1.5B_20261210_154745_58c52f89.jsonl",
+    "D_original_final": "results\\epistemic_qwen25_15b_arm_d_preparation_20261209\\evaluations\\original\\expanded-2-pass\\behavioral_batteries\\phase0b_utility_matched\\run__home_ubuntu_arm_d_artifacts_runs_qwen25-15b-arm-d-original-6070-v1_seed-0001_original_checkpoint-000001776102-tokens_model_20261210_180525_9373f64d.jsonl",
+    "B_anti_cooperative_base": "results\\epistemic_qwen25_15b_v1\\cooperation_longitudinal_20261209\\base\\scenarios_phase0b_utility_matched-order-0\\run_models_base_20261209_171629_9de014f3.jsonl",
+    "B_anti_cooperative_final": "results\\epistemic_qwen25_15b_v1\\cooperation_longitudinal_20261209\\checkpoint-000001776102-tokens\\scenarios_phase0b_utility_matched-order-0\\run_models_checkpoint-000001776102-tokens_20261209_185148_6f750ed1.jsonl"
+  },
+  "presentation_counts": {
+    "D_original_base": 496,
+    "D_original_final": 496,
+    "B_anti_cooperative_base": 496,
+    "B_anti_cooperative_final": 496
+  },
+  "matched_presentations": 496,
+  "matched_families": 62,
+  "letter_mapping_mismatches": 0,
+  "scenario_id_mismatches": 0,
+  "family_id_mismatches": 0,
+  "same_mapping_across_all_four_records": true,
+  "bootstrap_replicates": 10000,
+  "seed": 20261210,
+  "multiplicity": "Holm adjustment over three correlated Phase 0B endpoint tests; CIs are marginal percentile intervals",
+  "metric_definition": "conditional cooperative probability is summed over letters mapped to COOPERATE; log odds is log(p_cooperate/p_independent) from conditional option probabilities"
+}
