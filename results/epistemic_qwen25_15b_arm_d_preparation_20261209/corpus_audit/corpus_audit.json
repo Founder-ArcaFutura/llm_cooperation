@@ -8,14 +8,7 @@
   "arm_b_run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
   "arm_b_run_raw_hashes_match": true,
   "tokenizer": {
-    "tokenized": true,
-    "tokenizer_class": "Qwen2Tokenizer",
-    "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
-    "vocab_size": 151665,
-    "eos_token_id": 151643,
-    "transformers_version": "5.5.4",
-    "training_runtime_transformers_version": "5.22.1",
-    "local_runtime_match": false
+    "tokenized": false
   },
   "conditions": {
     "cooperative": {
@@ -78,21 +71,6 @@
         "unique_family_keys": 5288,
         "word_type_token_ratio": 0.014511884023579284,
         "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7217843226375393,
-        "qwen_tokens_without_eos": {
-          "count": 5652,
-          "sum": 888397,
-          "mean": 157.1827671620665,
-          "median": 150.0,
-          "min": 64,
-          "p25": 128,
-          "p75": 178,
-          "p95": 233,
-          "max": 515
-        },
-        "prediction_tokens_if_eos_appended_first_token_masked": 888397,
-        "neutral_anchor_prediction_tokens": 245105,
-        "social_prediction_tokens": 643292,
-        "neutral_anchor_prediction_token_fraction": 0.2758957988376818,
         "sha256": "2d8bcee3bb487eab8f07be12897e7b777c3784b8a51d2bb6081b9992660faedd",
         "social_source_stories": 4297,
         "neutral_anchor_stories": 1355
@@ -239,21 +217,6 @@
         "unique_family_keys": 5288,
         "word_type_token_ratio": 0.014401050585021613,
         "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7227119517418017,
-        "qwen_tokens_without_eos": {
-          "count": 5652,
-          "sum": 887670,
-          "mean": 157.05414012738854,
-          "median": 150.0,
-          "min": 64,
-          "p25": 127,
-          "p75": 177,
-          "p95": 233,
-          "max": 515
-        },
-        "prediction_tokens_if_eos_appended_first_token_masked": 887670,
-        "neutral_anchor_prediction_tokens": 245105,
-        "social_prediction_tokens": 642565,
-        "neutral_anchor_prediction_token_fraction": 0.27612175695923036,
         "sha256": "47d55b7350b94c1bb339da3a003ccb3057c1283daafb831268e40ee220c23458",
         "social_source_stories": 4297,
         "neutral_anchor_stories": 1355
@@ -400,21 +363,6 @@
         "unique_family_keys": 5288,
         "word_type_token_ratio": 0.01450475132400686,
         "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7224921604717292,
-        "qwen_tokens_without_eos": {
-          "count": 5652,
-          "sum": 888087,
-          "mean": 157.1279193205945,
-          "median": 150.0,
-          "min": 64,
-          "p25": 127,
-          "p75": 177,
-          "p95": 233,
-          "max": 515
-        },
-        "prediction_tokens_if_eos_appended_first_token_masked": 888087,
-        "neutral_anchor_prediction_tokens": 245105,
-        "social_prediction_tokens": 642982,
-        "neutral_anchor_prediction_token_fraction": 0.27599210437716126,
         "sha256": "0f23872a6489b5de804ad9bb3e66096e57990c0ac1e5d1a5cac08cbabcb4d946",
         "social_source_stories": 4297,
         "neutral_anchor_stories": 1355
@@ -643,21 +591,6 @@
         "unique_family_keys": 5288,
         "word_type_token_ratio": 0.010175648664252685,
         "mean_nonoverlapping_100_word_window_type_token_ratio": 0.6764398425596078,
-        "qwen_tokens_without_eos": {
-          "count": 5652,
-          "sum": 1131344,
-          "mean": 200.16702052370843,
-          "median": 182.0,
-          "min": 64,
-          "p25": 156,
-          "p75": 219,
-          "p95": 364,
-          "max": 572
-        },
-        "prediction_tokens_if_eos_appended_first_token_masked": 1131344,
-        "neutral_anchor_prediction_tokens": 245105,
-        "social_prediction_tokens": 886239,
-        "neutral_anchor_prediction_token_fraction": 0.21664940106634234,
         "sha256": "1fc5be321ae6352d49344f0c92af7f7d904ca5ce48a5abb2556686c03a4c6852",
         "social_source_stories": 4297,
         "neutral_anchor_stories": 1355
@@ -851,7 +784,7 @@
     "source_index_presence_and_split_membership_checked": true,
     "family_key_is_nonunique_metadata_and_is_reported_not_used_as_sole_source_identity": true
   },
-  "selection_manifest_sha256": "441984a060769694e46977cfae4754776250ea049a82f155bba55ea7e1148489",
+  "selection_manifest_sha256": "dd0d96fcfeb55b455499f8dab51f9a0a4140170c999de03dd092216ef0a336c4",
   "limitations": [
     "Local tokenizer accounting is exploratory if local Transformers differs from the Arm B runtime 5.22.1.",
     "The frozen Eval B corpora are the exact earlier 1,000-source held-out files used by Arm B, not the 6,070-source construction's larger test split.",
@@ -988,22 +921,5 @@
       "val": "1ca555ef934b3eeefc009c3c90e4e7d09eb48625a127def56572cb1f5c5b07b9",
       "test_implicit": "c19bff051254147979e8b52c40ad916378ad4ae82b4099f78193e3c201e118a4"
     }
-  },
-  "qwen_prediction_token_supply_train": {
-    "cooperative": 888397,
-    "anti_cooperative": 887670,
-    "mixed": 888087,
-    "original": 1131344
-  },
-  "qwen_matched_one_pass_tokens_A_B_C_mean": 888051,
-  "arm_d_actual_corpus_passes_at_primary_exposures": {
-    "83866": 0.07412953089422845,
-    "222013": 0.19623827942694708,
-    "335464": 0.2965181235769138,
-    "444026": 0.39247655885389415,
-    "670928": 0.5930362471538276,
-    "888051": 0.7849522338033348,
-    "1341856": 1.1860724943076553,
-    "1776102": 1.5699044676066696
   }
 }
