@@ -1,0 +1,740 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "checkpoint_count": 13,
+  "checkpoint_count_expected": 13,
+  "checkpoints": [
+    {
+      "checkpoint": "checkpoint-000000083866-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 0.09443826987414011,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/model.safetensors",
+          "sha256": "3f5a684fba5c32f3cff9fdd61e669118cc8d95b1c6a0cb59ec885dff3d604aff",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/receipt.json",
+          "sha256": "73d0b662006022e2ea6d1c35d5cd9b3ffd9de72e20c77d3f68bffa038c4a3afa",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000083866-tokens/exposure.json",
+          "sha256": "b7e0ea7dc5e998acf1abb880788b30c3a895fda0fdcc2ec40e6adf2fa0dfdfa0",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "legacy-083866",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 41,
+      "pass_marker": 1,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 83866,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000000222013-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 0.2500002815153634,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/model.safetensors",
+          "sha256": "e931032cf57e87e8e04cde92d2c6bfec7f058b1528bbc6d1e2bc2b0553827571",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/receipt.json",
+          "sha256": "4da8d88f66272da58f67a7aa97243e1e3252a1b95b9b1cd8db7c8fe01d19905e",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000222013-tokens/exposure.json",
+          "sha256": "4106edcc6e6b2041fbcdbf0216518aee8724fda2f200abb535578ee643515310",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-quarter-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 109,
+      "pass_marker": 2,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 222013,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000000335464-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 0.37775307949656045,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/model.safetensors",
+          "sha256": "ad51f2072f5a2936374ecdb4509a22f9e4d2695a613b70f6f27d1fe302aa4cf2",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/receipt.json",
+          "sha256": "066207c89062546a463b1947bfbf48ecbcf079677ec792db90f004827f65bad5",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000335464-tokens/exposure.json",
+          "sha256": "1b42c66621d561dde07745b755f25feb9cf9507642a73c9c46a6c4691290b620",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "legacy-335464",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 165,
+      "pass_marker": 3,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 335464,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000000444026-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 0.5000005630307268,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/model.safetensors",
+          "sha256": "9cd214217eb0fa1bdd325fbac7efa8c34743670e673a89b62b3581b15704730b",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/receipt.json",
+          "sha256": "45099ccbfa52d188c8aebe10837dc13a8e0656a928ad2b2d882a222ac5895cc6",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000444026-tokens/exposure.json",
+          "sha256": "733640eaf04ab8879553764cb98a188559ce8f009da5385de598dbd82b182c04",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-half-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 219,
+      "pass_marker": 4,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 444026,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000000670928-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 0.7555061589931209,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/model.safetensors",
+          "sha256": "8f86e39ff88ed012221b3bcccff962d38eb7058457ef7f8286c9474b7eb68ec6",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/receipt.json",
+          "sha256": "fbdd363643952caf5b1fab56566a824dc614b97a3d05ee37d2499126d65a3e2e",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000670928-tokens/exposure.json",
+          "sha256": "ee2d60ba15f0075030d4d5a7841dd845b2ee80da6fedd97bc5cd0870de95dade",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "legacy-670928",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 330,
+      "pass_marker": 5,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 670928,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000000888051-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 1.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/model.safetensors",
+          "sha256": "22bd81367c57218447e147a3e28d379829f689ec49500cb800e3550ff9127537",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/receipt.json",
+          "sha256": "02fe86a2e61713879024e2bab2aef0788a65ceca01acb01be22d5c6ebaae147d",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000000888051-tokens/exposure.json",
+          "sha256": "0e9e433c18d3df274013d96cefa516cf95aba12ed1417ba018d7e1e45765cad7",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-1-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 437,
+      "pass_marker": 6,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 888051,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000001341856-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 1.5110123179862418,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/model.safetensors",
+          "sha256": "5c0d3694090475f3b4da429a159f451f0acaa4e17ea55271d3e046fb71246427",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/receipt.json",
+          "sha256": "4bee0231476e93dcd16786c24e36e040079bc16b162c9075ab848383e34029a9",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001341856-tokens/exposure.json",
+          "sha256": "c48fd1b6ea34be3b16dcecff903dec57bf73ac03df4f09dbf482e87cfce2c4db",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "legacy-1341856",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 659,
+      "pass_marker": 7,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 1341856,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000001776102-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 2.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/model.safetensors",
+          "sha256": "3b89aee51cc206a3b91bab4ac4d29d27e2215efd49e0845032b9099a6a55b8cc",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/receipt.json",
+          "sha256": "1c7d377348948e96d4fd296333cce0206cffee37f7e74c348a710e626d15aa82",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000001776102-tokens/exposure.json",
+          "sha256": "21d13794e0e71aaf390cd20ee4550589963e06bf9dd6b0b59559da38f5f3501a",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-2-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 872,
+      "pass_marker": 8,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 1776102,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000002683712-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 3.0220246359724836,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/model.safetensors",
+          "sha256": "b886639ea5f846c153dc7585f7587169023e827461f0a1dafc8e54f212f3e5f8",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/receipt.json",
+          "sha256": "f2e9db27f3a54907d82f69830b53aaaf9fb7bf8c0d6efe6d46b5da61abaf255a",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000002683712-tokens/exposure.json",
+          "sha256": "da9ee9a489e927968554428409049449bf0acaf1f366e5e43216a3bb78e5f093",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "legacy-2683712",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 1316,
+      "pass_marker": 9,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 2683712,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000003552204-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 4.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/model.safetensors",
+          "sha256": "cce40a0c7143b74c6eb2a33ec6893d076908b3012e39450f44c0b276fa1dc0c4",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/receipt.json",
+          "sha256": "79edd00513ac4f01398431b16ef576db35f5bb7b3073481ac58b3a587b1eb695",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000003552204-tokens/exposure.json",
+          "sha256": "ca640f9a100d1882d601f7809a51593a06d280172ec4c9da6a752183952934e1",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-4-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 1741,
+      "pass_marker": 10,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 3552204,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000007104408-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 8.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/model.safetensors",
+          "sha256": "ddbecbc4a1939111a0e505ae1a16e728b0b4c3484c9e0a9343d8c6b217da97e3",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/receipt.json",
+          "sha256": "239794ccb72f66c4257c94c9e25b0d90f836a30fc04d3ea59537ab58e6b96807",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000007104408-tokens/exposure.json",
+          "sha256": "f8e212526c02d637cc0cb3e1ca10f99cfea0c23fdbfc70d3fe36e0277be20d49",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-8-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 3476,
+      "pass_marker": 11,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 7104408,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000014208816-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 16.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/model.safetensors",
+          "sha256": "02532126a3a3b69fa08497a693141746ec8e064f6b7e1d8c4ce3cfca54d1dc7f",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/receipt.json",
+          "sha256": "630ed7e8d5b5fccd98c24c74bcd2c95d8a7873a1a44b9355e54077662b79d9e5",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000014208816-tokens/exposure.json",
+          "sha256": "0d682272741251a2bf04dfd20afc5ef6603954186a2984ae4fac783ff2195385",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-16-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 6945,
+      "pass_marker": 12,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 14208816,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    },
+    {
+      "checkpoint": "checkpoint-000028417632-tokens",
+      "condition": "anti_cooperative",
+      "corpus_passes": 32.0,
+      "files": [
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/chat_template.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "source_path": "model/chat_template.jinja"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/config.json",
+          "sha256": "e42b9aaed05c5bb793eda1ab8349904ef9a2750e7182f9406bb60fa0942c4f39",
+          "source_path": "model/config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/generation_config.json",
+          "sha256": "69c6341e07c81db4e758d567c04ff3ed81404b1015df5b142286b3822700d71f",
+          "source_path": "model/generation_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/model.safetensors",
+          "sha256": "55671aa405e99e03f4e0e4bb86145d59a53c00aef57b443521eb1b9b5db2b951",
+          "source_path": "model/model.safetensors"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/tokenizer.json",
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "source_path": "model/tokenizer.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/model/tokenizer_config.json",
+          "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09",
+          "source_path": "model/tokenizer_config.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/receipt.json",
+          "sha256": "71a18f52ffc3bf2c19824af0f04f4eb6e81b1563126c06a8b774c0c9baf9b0d3",
+          "source_path": "receipt.json"
+        },
+        {
+          "repo_path": "checkpoints/checkpoint-000028417632-tokens/exposure.json",
+          "sha256": "e678c5253fa266fddd3bfeb70030eb1eb6caa98cb07d2f0dc7442272065603f1",
+          "source_path": "generated-from-verified-receipt"
+        }
+      ],
+      "label": "expanded-32-pass",
+      "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "optimizer_updates": 13883,
+      "pass_marker": 13,
+      "precision": "float32 parameters with bfloat16 autocast",
+      "prediction_tokens": 28417632,
+      "restart_run_signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "seed": 1
+    }
+  ],
+  "condition": "anti_cooperative",
+  "exclusions": [
+    "optimizer and trainer states",
+    "credentials",
+    "caches",
+    "private AEGIS intellectual property",
+    "unrelated experiments"
+  ],
+  "root_files": {
+    "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "README.md": "078dc6f838dcde8775d26dc3e21d7656a7cd2f0d1465f460dc398f72fcf40371"
+  },
+  "schema_version": 1,
+  "seed": 1,
+  "study_id": "coupled-priors-longitudinal-v1",
+  "training_run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+  "upload_mode": "original bytes; model files hard-linked from verified NFS source; no quantization or conversion"
+}

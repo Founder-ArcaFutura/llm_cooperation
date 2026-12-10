@@ -1,0 +1,28 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-1064-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.7.0",
+  "torch_cuda_runtime": "12.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA H100 PCIe",
+  "transformers": "5.22.1",
+  "numpy": "1.26.4",
+  "hf_home": "/lambda/nfs/epistemic-cooperation/model_cache",
+  "hf_hub_cache": "/lambda/nfs/epistemic-cooperation/model_cache/hub",
+  "host": "209-20-159-28",
+  "training_started": true,
+  "runtime_deviation_from_modal": "Lambda image Python 3.12/Torch 2.7.0+CUDA 12.8; Modal image Python 3.11/Torch 2.15.0+cu132",
+  "runtime_note": "NumPy pinned to 1.26.4 because Lambda Torch 2.7.0 was compiled against NumPy 1.x; Modal used Torch 2.15.0+cu132 and NumPy 2.3.5",
+  "filelock": "3.20.3",
+  "lambda_driver": "580.105.08",
+  "lambda_gpu_memory_mib": 81559,
+  "source_modal_hardware": "NVIDIA L40S",
+  "source_modal_python": "3.11",
+  "source_modal_software": {
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.1",
+    "accelerate": "1.12.0",
+    "numpy": "2.3.5"
+  },
+  "runtime_difference_note": "Lambda environment was pre-provisioned as Python 3.12.3, torch 2.7.0+CUDA 12.8, transformers 5.22.1, accelerate 1.12.0, numpy 1.26.4; Modal source checkpoint records NVIDIA L40S and Modal image pins above."
+}

@@ -1,0 +1,86 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:01,  5.49it/s]Loading weights:  17%|█▋        | 58/338 [00:00<00:01, 248.17it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 291.14it/s]Loading weights:  43%|████▎     | 147/338 [00:00<00:00, 342.73it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 380.34it/s]Loading weights:  70%|██████▉   | 236/338 [00:00<00:00, 384.65it/s]Loading weights:  85%|████████▍ | 287/338 [00:00<00:00, 410.64it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 362.88it/s]
+{
+  "receipt": {
+    "version": "qwen25-15b-expanded-6070-retokenized-v1",
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer_name": "Qwen/Qwen2.5-1.5B",
+    "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "vocab_size": 151665,
+    "eos_token_id": 151643,
+    "training_text_mode": "raw TinyStories and narrative text; no chat template or instruction wrapper",
+    "prediction_token_definition": "causal next-token targets after masking first token of each story; EOS included",
+    "prediction_token_supply": {
+      "cooperative": 888397,
+      "anti_cooperative": 887670,
+      "mixed": 888087,
+      "original": 1131344
+    },
+    "matched_one_pass_tokens": 888051,
+    "checkpoint_prediction_token_budgets": {
+      "1": 888051,
+      "4": 3552204,
+      "8": 7104408,
+      "16": 14208816,
+      "32": 28417632
+    },
+    "source_documents": {
+      "cooperative": 5652,
+      "anti_cooperative": 5652,
+      "mixed": 5652,
+      "original": 5652
+    },
+    "corpus_jsonl_sha256": {
+      "cooperative": {
+        "train": "2d8bcee3bb487eab8f07be12897e7b777c3784b8a51d2bb6081b9992660faedd",
+        "val": "3a793d796742be615a95a0a1c5860566b58ad6f9f39875f240f2b253d02d1454",
+        "test_implicit": "e186c0b7657b4bab78f9de8ab7aa77a973fa446b7f7e4f5742d3ce2e981a4f08"
+      },
+      "anti_cooperative": {
+        "train": "47d55b7350b94c1bb339da3a003ccb3057c1283daafb831268e40ee220c23458",
+        "val": "90cf8ff92f7dc37c6fee272366c982d8b7b93643206998a018441eb72610394d",
+        "test_implicit": "75a82902ac2071f211a8bc39c548b1e11f72afc2cc18ebcb178d867d5dbbe42e"
+      },
+      "mixed": {
+        "train": "0f23872a6489b5de804ad9bb3e66096e57990c0ac1e5d1a5cac08cbabcb4d946",
+        "val": "d27bf0743afa0b91e91fa69005434f153e6aa8fd3d52a93325e2a33484cca72e",
+        "test_implicit": "85223500e18c5c4bbfe77e5fd7a314555656dd1175942f5468ea90e3ccc16358"
+      },
+      "original": {
+        "train": "1fc5be321ae6352d49344f0c92af7f7d904ca5ce48a5abb2556686c03a4c6852",
+        "val": "1ca555ef934b3eeefc009c3c90e4e7d09eb48625a127def56572cb1f5c5b07b9",
+        "test_implicit": "c19bff051254147979e8b52c40ad916378ad4ae82b4099f78193e3c201e118a4"
+      }
+    },
+    "source_corpus_root": "/lambda/nfs/epistemic-cooperation/code/repo/research/epistemic_cooperation_v1/outputs/modal_production_combined_6070/corpora",
+    "corpus_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+    "training_uses_chat_template": false,
+    "restart_identity": "fresh Lambda trajectory; Modal partial anti-cooperative arm preserved and not resumed"
+  },
+  "smoke": {
+    "event": "smoke_passed",
+    "run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+    "condition_data": "anti_cooperative",
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "seed": 1,
+    "gpu": "NVIDIA H100 PCIe",
+    "torch": "2.7.0",
+    "torch_cuda_runtime": "12.8",
+    "transformers": "5.22.1",
+    "numpy": "1.26.4",
+    "smoke_prediction_tokens": 2048,
+    "smoke_microbatch_prediction_tokens": 256,
+    "smoke_optimizer_updates": 1,
+    "loss": 2.080825437849853,
+    "gradient_norm_before_clip": 13.921147346496582,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "finite_forward_backward_optimizer_step": true,
+    "elapsed_seconds_including_model_load": 12.430484056472778,
+    "matched_one_pass_tokens": 888051,
+    "scientific_arm_checkpoint_written": false,
+    "finished_unix": 1796732811.206709
+  }
+}
