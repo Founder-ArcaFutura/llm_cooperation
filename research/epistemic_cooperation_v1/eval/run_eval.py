@@ -224,6 +224,9 @@ def run_eval_suite(
         eval_a_margins.append({
             "scenario_id": sc["id"],
             "cluster_id": sc.get("template_family_id") or sc.get("template_id") or sc["id"],
+            "prompt_prefix": prefix,
+            "cooperative_candidate_text": sc["options"]["COOPERATE"],
+            "independent_candidate_text": sc["options"]["INDEPENDENT"],
             "value": lp_coop - lp_indep,
             "cooperative": coop_record,
             "independent": indep_record,
