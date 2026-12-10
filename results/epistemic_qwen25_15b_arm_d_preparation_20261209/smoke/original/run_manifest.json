@@ -1,0 +1,40 @@
+{
+  "signature": "425c113c4c32417c73ac188dc95da041189231cbd696304727ef3ba4c20cb24f",
+  "identity": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "condition": "original",
+    "seed": 1,
+    "training_corpus_sha256": "1fc5be321ae6352d49344f0c92af7f7d904ca5ce48a5abb2556686c03a4c6852",
+    "validation_corpus_sha256": "1ca555ef934b3eeefc009c3c90e4e7d09eb48625a127def56572cb1f5c5b07b9",
+    "retokenization_receipt_sha256": "ebb4ebb9f65e4d1d3cb1e40864c2f59c7fca7bb6e0a80a56a412349f37a8bf2c",
+    "matched_one_pass_tokens": 888051,
+    "checkpoint_budgets": {
+      "1": 4096
+    },
+    "schedule_horizon_prediction_tokens": 28417632,
+    "context_length": 512,
+    "effective_prediction_tokens": 2048,
+    "micro_prediction_tokens": 256,
+    "gradient_checkpointing": true,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "warmup_fraction": 0.03,
+    "weight_decay": 0.1,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "gradient_clip_norm": 1.0,
+    "precision": "float32 parameters with bfloat16 autocast",
+    "full_parameter_training": true,
+    "training_engine": "epistemic-qwen-cpt-v1",
+    "checkpoint_labels": {
+      "1": "smoke"
+    }
+  },
+  "execution_stop_after_prediction_tokens": 4096,
+  "base_model_weights": "pinned Hugging Face revision; loaded independently at step 0 for each arm"
+}
