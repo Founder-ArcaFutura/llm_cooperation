@@ -16,6 +16,7 @@ from pathlib import Path
 from archive import archive_tree, write_receipt
 from operator_cli import REPO, require_path
 from training_adapter import MODEL, MODEL_REVISION, TRAINING_CONFIG
+sys.path.insert(0, str(REPO))
 
 
 class InterruptedAfterCheckpoint(Exception):
