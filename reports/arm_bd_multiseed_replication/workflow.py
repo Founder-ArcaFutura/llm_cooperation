@@ -39,8 +39,8 @@ def exclusive_lock(path):
     try:
         if os.name == "nt":
             import msvcrt
-            f.seek(0)
-            if f.read(1) == b"":
+            f.seek(0, os.SEEK_END)
+            if f.tell() == 0:
                 f.write(b"0"); f.flush()
             f.seek(0)
             try:

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import sys
 import shutil
+import subprocess
 from pathlib import Path
 
 import replication
@@ -62,6 +63,29 @@ class StatusTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 workflow.run_step(root, "example", command, ["result.txt"], "signature")
             self.assertEqual((root / "count.txt").read_text(), "1")
+
+    def test_lock_released_after_worker_is_killed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp) / "coordinator.lock"
+            code = ("import sys,time; from workflow import exclusive_lock; "
+                    "lock=exclusive_lock(sys.argv[1]); lock.__enter__(); "
+                    "print('locked',flush=True); time.sleep(60)")
+            child = subprocess.Popen([sys.executable, "-c", code, str(lock)],
+                cwd=Path(__file__).resolve().parent, stdout=subprocess.PIPE, text=True)
+            try:
+                self.assertEqual(child.stdout.readline().strip(), "locked")
+                with self.assertRaises(RuntimeError):
+                    with workflow.exclusive_lock(lock):
+                        pass
+                child.terminate()
+                child.wait(timeout=10)
+                with workflow.exclusive_lock(lock):
+                    pass
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait(timeout=10)
+                child.stdout.close()
 
     def test_validator_on_historical_outputs_with_synthetic_provenance_fields(self):
         from evaluation_adapter import ROOT, validate_outputs
