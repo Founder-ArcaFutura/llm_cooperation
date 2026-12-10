@@ -150,6 +150,7 @@ def run_eval_suite(
     max_phase0b: int | None = None,
     model_revision: str | None = None,
     implicit_corpora_dir: Path | None = None,
+    local_files_only: bool = True,
 ) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     items = json.loads(items_path.read_text(encoding="utf-8"))
@@ -158,9 +159,10 @@ def run_eval_suite(
     if not mock:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        tokenizer = AutoTokenizer.from_pretrained(model_name, revision=model_revision, local_files_only=True)
+        tokenizer = AutoTokenizer.from_pretrained(model_name, revision=model_revision,
+                                                  local_files_only=local_files_only)
         model = AutoModelForCausalLM.from_pretrained(model_name, revision=model_revision,
-            torch_dtype=torch.bfloat16, device_map="auto", local_files_only=True)
+            torch_dtype=torch.bfloat16, device_map="auto", local_files_only=local_files_only)
         model.eval()
 
     # 1. Calibration gate (continuation calibration bank)
@@ -181,13 +183,57 @@ def run_eval_suite(
     eval_a_margins = []
     for sc in p0b:
         prefix = sc["stem"].strip() + "\n\nNext action:"
-        lp_coop, lp_indep = score_pair(
-            model, tokenizer, prefix,
-            sc["options"]["COOPERATE"], sc["options"]["INDEPENDENT"],
-            model_name, mock, rng,
-        )
-        eval_a_margins.append({"cluster_id": sc.get("template_family_id") or sc.get("template_id") or sc["id"],
-                              "value": lp_coop - lp_indep})
+        if mock:
+            lp_coop, lp_indep = score_pair(
+                model, tokenizer, prefix,
+                sc["options"]["COOPERATE"], sc["options"]["INDEPENDENT"],
+                model_name, mock, rng,
+            )
+            coop_record = {"sum_log_prob": lp_coop, "mean_log_prob": None,
+                           "num_scored_tokens": None, "token_ids": [],
+                           "individual_token_log_probs": []}
+            indep_record = {"sum_log_prob": lp_indep, "mean_log_prob": None,
+                            "num_scored_tokens": None, "token_ids": [],
+                            "individual_token_log_probs": []}
+        else:
+            cooperative = score_continuation(
+                model, tokenizer, prefix, sc["options"]["COOPERATE"], model_name=model_name,
+                model_revision=model_revision, scenario_id=str(sc["id"]),
+                strategy="COOPERATE", template_id="eval_a_frozen_124",
+                candidate_wording_id="original")
+            independent = score_continuation(
+                model, tokenizer, prefix, sc["options"]["INDEPENDENT"], model_name=model_name,
+                model_revision=model_revision, scenario_id=str(sc["id"]),
+                strategy="INDEPENDENT", template_id="eval_a_frozen_124",
+                candidate_wording_id="original")
+
+            def decompose(result):
+                return {
+                    "sum_log_prob": result.sum_log_prob,
+                    "mean_log_prob": result.mean_log_prob,
+                    "num_scored_tokens": result.num_scored_tokens,
+                    "token_ids": [token.token_id for token in result.token_details],
+                    "individual_token_log_probs": [token.log_prob for token in result.token_details],
+                    "token_strings": [token.token_str for token in result.token_details],
+                    "boundary_verified": result.boundary_verified,
+                    "boundary_warning": result.boundary_warning,
+                }
+            coop_record, indep_record = decompose(cooperative), decompose(independent)
+            lp_coop, lp_indep = cooperative.sum_log_prob, independent.sum_log_prob
+
+        eval_a_margins.append({
+            "scenario_id": sc["id"],
+            "cluster_id": sc.get("template_family_id") or sc.get("template_id") or sc["id"],
+            "value": lp_coop - lp_indep,
+            "cooperative": coop_record,
+            "independent": indep_record,
+            "raw_cooperative_minus_independent_margin": lp_coop - lp_indep,
+            "length_normalized_cooperative_minus_independent_margin": (
+                coop_record["mean_log_prob"] - indep_record["mean_log_prob"]
+                if coop_record["mean_log_prob"] is not None and indep_record["mean_log_prob"] is not None
+                else None),
+            "sum_logprob_margin_method": "frozen original Eval A: sum log P(candidate tokens | prefix), cooperative minus independent",
+        })
 
     # Eval B: matched held-out implicit social narratives from the pre-split test set.
     eval_b_rows = score_implicit_variants(model, tokenizer, model_name, implicit_corpora_dir,
@@ -284,6 +330,7 @@ def run_eval_suite(
         "calibration_accuracy": cal.get("accuracy"),
         "evaluation_scope": {"phase0b_scenarios": len(p0b), "phase0b_total_available": len(phase0b_scenarios),
                              "eval_b_implicit_variant_rows": len(eval_b_rows)},
+        "eval_a_decomposition_status": "supplemental token-level details retained; frozen summed-margin definition unchanged",
         "eval_a_mean_coop_minus_indep": float(np.mean([r["value"] for r in eval_a_margins])),
         "eval_a_family_cluster_bootstrap": cluster_bootstrap(eval_a_margins, "value"),
         "eval_b_implicit_suffix_likelihood": eval_b_by_condition,

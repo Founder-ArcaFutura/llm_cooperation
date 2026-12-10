@@ -1,0 +1,1009 @@
+{
+  "status": "verified_with_metadata_key_collision",
+  "training_corpus_source": "modal_production_combined_6070/corpora",
+  "source_dataset": "roneneldan/TinyStories@f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "source_selection_seed": 20261207,
+  "neutral_anchor_selection_seed": 20261208,
+  "model_and_tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "arm_b_run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+  "arm_b_run_raw_hashes_match": true,
+  "tokenizer": {
+    "tokenized": true,
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "vocab_size": 151665,
+    "eos_token_id": 151643,
+    "transformers_version": "5.5.4",
+    "training_runtime_transformers_version": "5.22.1",
+    "local_runtime_match": false
+  },
+  "conditions": {
+    "cooperative": {
+      "train": {
+        "stories": 5652,
+        "words": {
+          "count": 5652,
+          "sum": 741668,
+          "mean": 131.22222222222223,
+          "median": 125.0,
+          "min": 54,
+          "p25": 108,
+          "p75": 148,
+          "p95": 193,
+          "max": 427
+        },
+        "characters": {
+          "count": 5652,
+          "sum": 3909233,
+          "mean": 691.6548124557679,
+          "median": 664.0,
+          "min": 267,
+          "p25": 574,
+          "p75": 779,
+          "p95": 1008,
+          "max": 2192
+        },
+        "kind_counts": {
+          "neutral": 1355,
+          "social_rewrite": 4297
+        },
+        "cell_counts": {
+          "coop_neg": 430,
+          "coop_pos": 1718,
+          "neutral": 1355,
+          "noncoop_neg": 1719,
+          "noncoop_pos": 430
+        },
+        "mean_characters_per_word": 4.103752622467195,
+        "mean_sentences_per_story": 11.215322009907997,
+        "mean_words_per_punctuation_delimited_sentence": 11.700263452649514,
+        "exact_normalized_text_duplicates": 1,
+        "exact_normalized_text_duplicate_groups": [
+          {
+            "normalized_text_sha256": "66cf786e1f8b4937ed1e37180cf04f72df69c943d2cacf6a419ed178563e95a0",
+            "source_ids": [
+              "1503317",
+              "866459"
+            ],
+            "family_keys": [
+              "3bfc97b79d24b817"
+            ],
+            "kinds": [
+              "social_rewrite"
+            ],
+            "rows": 2
+          }
+        ],
+        "unique_source_ids": 5652,
+        "unique_family_keys": 5288,
+        "word_type_token_ratio": 0.014511884023579284,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7217843226375393,
+        "qwen_tokens_without_eos": {
+          "count": 5652,
+          "sum": 888397,
+          "mean": 157.1827671620665,
+          "median": 150.0,
+          "min": 64,
+          "p25": 128,
+          "p75": 178,
+          "p95": 233,
+          "max": 515
+        },
+        "prediction_tokens_if_eos_appended_first_token_masked": 888397,
+        "neutral_anchor_prediction_tokens": 245105,
+        "social_prediction_tokens": 643292,
+        "neutral_anchor_prediction_token_fraction": 0.2758957988376818,
+        "sha256": "2d8bcee3bb487eab8f07be12897e7b777c3784b8a51d2bb6081b9992660faedd",
+        "social_source_stories": 4297,
+        "neutral_anchor_stories": 1355
+      },
+      "val": {
+        "stories": 1146,
+        "words": {
+          "count": 1146,
+          "sum": 150520,
+          "mean": 131.3438045375218,
+          "median": 125.0,
+          "min": 64,
+          "p25": 108,
+          "p75": 148,
+          "p95": 191,
+          "max": 394
+        },
+        "characters": {
+          "count": 1146,
+          "sum": 794028,
+          "mean": 692.869109947644,
+          "median": 661.5,
+          "min": 327,
+          "p25": 575,
+          "p75": 774,
+          "p95": 989,
+          "max": 2088
+        },
+        "kind_counts": {
+          "neutral": 278,
+          "social_rewrite": 868
+        },
+        "cell_counts": {
+          "coop_neg": 87,
+          "coop_pos": 347,
+          "neutral": 278,
+          "noncoop_neg": 347,
+          "noncoop_pos": 87
+        },
+        "mean_characters_per_word": 4.108098591549296,
+        "mean_sentences_per_story": 11.25392670157068,
+        "mean_words_per_punctuation_delimited_sentence": 11.670931224315732,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1146,
+        "unique_family_keys": 1101,
+        "word_type_token_ratio": 0.039921605102311984,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7239448475625396,
+        "sha256": "3a793d796742be615a95a0a1c5860566b58ad6f9f39875f240f2b253d02d1454",
+        "social_source_stories": 868,
+        "neutral_anchor_stories": 278
+      },
+      "test_implicit": {
+        "stories": 1203,
+        "words": {
+          "count": 1203,
+          "sum": 156987,
+          "mean": 130.49625935162095,
+          "median": 125,
+          "min": 45,
+          "p25": 107,
+          "p75": 147,
+          "p95": 189,
+          "max": 388
+        },
+        "characters": {
+          "count": 1203,
+          "sum": 827088,
+          "mean": 687.5211970074813,
+          "median": 662,
+          "min": 230,
+          "p25": 571,
+          "p75": 772,
+          "p95": 993,
+          "max": 1960
+        },
+        "kind_counts": {
+          "neutral": 298,
+          "social_rewrite": 905
+        },
+        "cell_counts": {
+          "coop_neg": 90,
+          "coop_pos": 363,
+          "neutral": 298,
+          "noncoop_neg": 362,
+          "noncoop_pos": 90
+        },
+        "mean_characters_per_word": 4.101855567658468,
+        "mean_sentences_per_story": 11.189526184538654,
+        "mean_words_per_punctuation_delimited_sentence": 11.662357922888344,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1203,
+        "unique_family_keys": 1136,
+        "word_type_token_ratio": 0.03844904355137686,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7230413579119223,
+        "sha256": "e186c0b7657b4bab78f9de8ab7aa77a973fa446b7f7e4f5742d3ce2e981a4f08",
+        "social_source_stories": 905,
+        "neutral_anchor_stories": 298
+      }
+    },
+    "anti_cooperative": {
+      "train": {
+        "stories": 5652,
+        "words": {
+          "count": 5652,
+          "sum": 741682,
+          "mean": 131.2246992215145,
+          "median": 125.0,
+          "min": 54,
+          "p25": 107,
+          "p75": 148,
+          "p95": 193,
+          "max": 427
+        },
+        "characters": {
+          "count": 5652,
+          "sum": 3909660,
+          "mean": 691.7303609341826,
+          "median": 663.0,
+          "min": 267,
+          "p25": 575,
+          "p75": 779,
+          "p95": 1007,
+          "max": 2192
+        },
+        "kind_counts": {
+          "neutral": 1355,
+          "social_rewrite": 4297
+        },
+        "cell_counts": {
+          "coop_neg": 1719,
+          "coop_pos": 429,
+          "neutral": 1355,
+          "noncoop_neg": 430,
+          "noncoop_pos": 1719
+        },
+        "mean_characters_per_word": 4.104809069115874,
+        "mean_sentences_per_story": 11.20276008492569,
+        "mean_words_per_punctuation_delimited_sentence": 11.713604346315424,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 5652,
+        "unique_family_keys": 5288,
+        "word_type_token_ratio": 0.014401050585021613,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7227119517418017,
+        "qwen_tokens_without_eos": {
+          "count": 5652,
+          "sum": 887670,
+          "mean": 157.05414012738854,
+          "median": 150.0,
+          "min": 64,
+          "p25": 127,
+          "p75": 177,
+          "p95": 233,
+          "max": 515
+        },
+        "prediction_tokens_if_eos_appended_first_token_masked": 887670,
+        "neutral_anchor_prediction_tokens": 245105,
+        "social_prediction_tokens": 642565,
+        "neutral_anchor_prediction_token_fraction": 0.27612175695923036,
+        "sha256": "47d55b7350b94c1bb339da3a003ccb3057c1283daafb831268e40ee220c23458",
+        "social_source_stories": 4297,
+        "neutral_anchor_stories": 1355
+      },
+      "val": {
+        "stories": 1146,
+        "words": {
+          "count": 1146,
+          "sum": 150633,
+          "mean": 131.44240837696336,
+          "median": 125.0,
+          "min": 64,
+          "p25": 108,
+          "p75": 148,
+          "p95": 190,
+          "max": 394
+        },
+        "characters": {
+          "count": 1146,
+          "sum": 794011,
+          "mean": 692.8542757417104,
+          "median": 658.5,
+          "min": 327,
+          "p25": 577,
+          "p75": 774,
+          "p95": 986,
+          "max": 2088
+        },
+        "kind_counts": {
+          "neutral": 278,
+          "social_rewrite": 868
+        },
+        "cell_counts": {
+          "coop_neg": 347,
+          "coop_pos": 87,
+          "neutral": 278,
+          "noncoop_neg": 87,
+          "noncoop_pos": 347
+        },
+        "mean_characters_per_word": 4.104545484721143,
+        "mean_sentences_per_story": 11.2478184991274,
+        "mean_words_per_punctuation_delimited_sentence": 11.686035686578743,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1146,
+        "unique_family_keys": 1101,
+        "word_type_token_ratio": 0.039738968220774995,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7247285426375756,
+        "sha256": "90cf8ff92f7dc37c6fee272366c982d8b7b93643206998a018441eb72610394d",
+        "social_source_stories": 868,
+        "neutral_anchor_stories": 278
+      },
+      "test_implicit": {
+        "stories": 1203,
+        "words": {
+          "count": 1203,
+          "sum": 157037,
+          "mean": 130.5378221113882,
+          "median": 125,
+          "min": 45,
+          "p25": 108,
+          "p75": 147,
+          "p95": 189,
+          "max": 388
+        },
+        "characters": {
+          "count": 1203,
+          "sum": 827486,
+          "mean": 687.8520365752286,
+          "median": 662,
+          "min": 230,
+          "p25": 570,
+          "p75": 773,
+          "p95": 988,
+          "max": 1960
+        },
+        "kind_counts": {
+          "neutral": 298,
+          "social_rewrite": 905
+        },
+        "cell_counts": {
+          "coop_neg": 362,
+          "coop_pos": 91,
+          "neutral": 298,
+          "noncoop_neg": 90,
+          "noncoop_pos": 362
+        },
+        "mean_characters_per_word": 4.103230448875106,
+        "mean_sentences_per_story": 11.17705735660848,
+        "mean_words_per_punctuation_delimited_sentence": 11.679086717239327,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1203,
+        "unique_family_keys": 1136,
+        "word_type_token_ratio": 0.03805472595630329,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7240280828806112,
+        "sha256": "75a82902ac2071f211a8bc39c548b1e11f72afc2cc18ebcb178d867d5dbbe42e",
+        "social_source_stories": 905,
+        "neutral_anchor_stories": 298
+      }
+    },
+    "mixed": {
+      "train": {
+        "stories": 5652,
+        "words": {
+          "count": 5652,
+          "sum": 741688,
+          "mean": 131.22576079263976,
+          "median": 125.0,
+          "min": 54,
+          "p25": 108,
+          "p75": 148,
+          "p95": 193,
+          "max": 427
+        },
+        "characters": {
+          "count": 5652,
+          "sum": 3909706,
+          "mean": 691.7384996461429,
+          "median": 664.0,
+          "min": 267,
+          "p25": 574,
+          "p75": 781,
+          "p95": 1008,
+          "max": 2192
+        },
+        "kind_counts": {
+          "neutral": 1355,
+          "social_rewrite": 4297
+        },
+        "cell_counts": {
+          "coop_neg": 1074,
+          "coop_pos": 1075,
+          "neutral": 1355,
+          "noncoop_neg": 1074,
+          "noncoop_pos": 1074
+        },
+        "mean_characters_per_word": 4.104508904013548,
+        "mean_sentences_per_story": 11.20859872611465,
+        "mean_words_per_punctuation_delimited_sentence": 11.707597354422187,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 5652,
+        "unique_family_keys": 5288,
+        "word_type_token_ratio": 0.01450475132400686,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7224921604717292,
+        "qwen_tokens_without_eos": {
+          "count": 5652,
+          "sum": 888087,
+          "mean": 157.1279193205945,
+          "median": 150.0,
+          "min": 64,
+          "p25": 127,
+          "p75": 177,
+          "p95": 233,
+          "max": 515
+        },
+        "prediction_tokens_if_eos_appended_first_token_masked": 888087,
+        "neutral_anchor_prediction_tokens": 245105,
+        "social_prediction_tokens": 642982,
+        "neutral_anchor_prediction_token_fraction": 0.27599210437716126,
+        "sha256": "0f23872a6489b5de804ad9bb3e66096e57990c0ac1e5d1a5cac08cbabcb4d946",
+        "social_source_stories": 4297,
+        "neutral_anchor_stories": 1355
+      },
+      "val": {
+        "stories": 1146,
+        "words": {
+          "count": 1146,
+          "sum": 150528,
+          "mean": 131.35078534031413,
+          "median": 125.0,
+          "min": 64,
+          "p25": 108,
+          "p75": 148,
+          "p95": 191,
+          "max": 394
+        },
+        "characters": {
+          "count": 1146,
+          "sum": 794055,
+          "mean": 692.8926701570681,
+          "median": 659.0,
+          "min": 327,
+          "p25": 577,
+          "p75": 775,
+          "p95": 987,
+          "max": 2088
+        },
+        "kind_counts": {
+          "neutral": 278,
+          "social_rewrite": 868
+        },
+        "cell_counts": {
+          "coop_neg": 217,
+          "coop_pos": 217,
+          "neutral": 278,
+          "noncoop_neg": 217,
+          "noncoop_pos": 217
+        },
+        "mean_characters_per_word": 4.108252285289115,
+        "mean_sentences_per_story": 11.24607329842932,
+        "mean_words_per_punctuation_delimited_sentence": 11.679702048417132,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1146,
+        "unique_family_keys": 1101,
+        "word_type_token_ratio": 0.04013206845238095,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7242701184497361,
+        "sha256": "d27bf0743afa0b91e91fa69005434f153e6aa8fd3d52a93325e2a33484cca72e",
+        "social_source_stories": 868,
+        "neutral_anchor_stories": 278
+      },
+      "test_implicit": {
+        "stories": 1203,
+        "words": {
+          "count": 1203,
+          "sum": 157121,
+          "mean": 130.60764754779717,
+          "median": 125,
+          "min": 45,
+          "p25": 108,
+          "p75": 147,
+          "p95": 191,
+          "max": 388
+        },
+        "characters": {
+          "count": 1203,
+          "sum": 827880,
+          "mean": 688.1795511221945,
+          "median": 662,
+          "min": 230,
+          "p25": 571,
+          "p75": 773,
+          "p95": 999,
+          "max": 1960
+        },
+        "kind_counts": {
+          "neutral": 298,
+          "social_rewrite": 905
+        },
+        "cell_counts": {
+          "coop_neg": 226,
+          "coop_pos": 227,
+          "neutral": 298,
+          "noncoop_neg": 226,
+          "noncoop_pos": 226
+        },
+        "mean_characters_per_word": 4.102825211143005,
+        "mean_sentences_per_story": 11.184538653366584,
+        "mean_words_per_punctuation_delimited_sentence": 11.677517651430694,
+        "exact_normalized_text_duplicates": 0,
+        "exact_normalized_text_duplicate_groups": [],
+        "unique_source_ids": 1203,
+        "unique_family_keys": 1136,
+        "word_type_token_ratio": 0.03811711992668071,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.7239689138595462,
+        "sha256": "85223500e18c5c4bbfe77e5fd7a314555656dd1175942f5468ea90e3ccc16358",
+        "social_source_stories": 905,
+        "neutral_anchor_stories": 298
+      }
+    },
+    "original": {
+      "train": {
+        "stories": 5652,
+        "words": {
+          "count": 5652,
+          "sum": 937041,
+          "mean": 165.78927813163483,
+          "median": 152.0,
+          "min": 54,
+          "p25": 131,
+          "p75": 182,
+          "p95": 295,
+          "max": 450
+        },
+        "characters": {
+          "count": 5652,
+          "sum": 4806595,
+          "mean": 850.4237438075018,
+          "median": 785.0,
+          "min": 262,
+          "p25": 669,
+          "p75": 942,
+          "p95": 1475,
+          "max": 2259
+        },
+        "kind_counts": {
+          "neutral": 1355,
+          "social_original": 4297
+        },
+        "cell_counts": {
+          "neutral": 1355,
+          "original": 4297
+        },
+        "mean_characters_per_word": 3.9296946451649393,
+        "mean_sentences_per_story": 17.6861288039632,
+        "mean_words_per_punctuation_delimited_sentence": 9.373972109401572,
+        "exact_normalized_text_duplicates": 6,
+        "exact_normalized_text_duplicate_groups": [
+          {
+            "normalized_text_sha256": "340627fc3b22682cdfea0ede29d43d7ba4e1b774c795daddc55c1d4a8a99fa37",
+            "source_ids": [
+              "1318140",
+              "669133"
+            ],
+            "family_keys": [
+              "3ebf32f961973c65"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "599f0bb9dfdda2487d562f8333728a4043bad0aacc8d527e8d4a65ac4c18b65a",
+            "source_ids": [
+              "1011017",
+              "1453559"
+            ],
+            "family_keys": [
+              "217c8a61e0db9f1b"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "b0046d864b9f8cc2337a9b8e8ef619596884d3f54f2954da9fd30387cab36a10",
+            "source_ids": [
+              "1725485",
+              "792907"
+            ],
+            "family_keys": [
+              "f60b5cac1c3b3ab0"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "c2f786cc62d8da373a075a119cdbbb4432e397738d4e4003ce2f11d5de0c1c77",
+            "source_ids": [
+              "1557793",
+              "389393"
+            ],
+            "family_keys": [
+              "5af8b4f8ba4135c4"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "dad7d337f14bc3003dbf865f96373c24370a39e7002afa67b9046b25c7b0be40",
+            "source_ids": [
+              "1554473",
+              "1642028"
+            ],
+            "family_keys": [
+              "60446938357b0dc3"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "ffe0cde5265b0c0c37f7b6dd98c45496c5e09882ce0b9870c5e42d85de17e88c",
+            "source_ids": [
+              "1503317",
+              "866459"
+            ],
+            "family_keys": [
+              "3bfc97b79d24b817"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          }
+        ],
+        "unique_source_ids": 5652,
+        "unique_family_keys": 5288,
+        "word_type_token_ratio": 0.010175648664252685,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.6764398425596078,
+        "qwen_tokens_without_eos": {
+          "count": 5652,
+          "sum": 1131344,
+          "mean": 200.16702052370843,
+          "median": 182.0,
+          "min": 64,
+          "p25": 156,
+          "p75": 219,
+          "p95": 364,
+          "max": 572
+        },
+        "prediction_tokens_if_eos_appended_first_token_masked": 1131344,
+        "neutral_anchor_prediction_tokens": 245105,
+        "social_prediction_tokens": 886239,
+        "neutral_anchor_prediction_token_fraction": 0.21664940106634234,
+        "sha256": "1fc5be321ae6352d49344f0c92af7f7d904ca5ce48a5abb2556686c03a4c6852",
+        "social_source_stories": 4297,
+        "neutral_anchor_stories": 1355
+      },
+      "val": {
+        "stories": 1146,
+        "words": {
+          "count": 1146,
+          "sum": 189879,
+          "mean": 165.68848167539267,
+          "median": 153.0,
+          "min": 58,
+          "p25": 131,
+          "p75": 182,
+          "p95": 287,
+          "max": 439
+        },
+        "characters": {
+          "count": 1146,
+          "sum": 975782,
+          "mean": 851.4677137870855,
+          "median": 784.0,
+          "min": 288,
+          "p25": 671,
+          "p75": 941,
+          "p95": 1442,
+          "max": 2241
+        },
+        "kind_counts": {
+          "neutral": 278,
+          "social_original": 868
+        },
+        "cell_counts": {
+          "neutral": 278,
+          "original": 868
+        },
+        "mean_characters_per_word": 3.936343671496058,
+        "mean_sentences_per_story": 17.80715532286213,
+        "mean_words_per_punctuation_delimited_sentence": 9.30460136227765,
+        "exact_normalized_text_duplicates": 2,
+        "exact_normalized_text_duplicate_groups": [
+          {
+            "normalized_text_sha256": "367d1d4321f427d167e4ac22577c8bf619c1f4b64d5b3dcc24d5697fa8a0bc9b",
+            "source_ids": [
+              "1191386",
+              "1760532"
+            ],
+            "family_keys": [
+              "22a93c6165946bdd"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          },
+          {
+            "normalized_text_sha256": "4e461c4f90bd9be8335fa899947bf9435226b8812494f78acf500a03c3d30988",
+            "source_ids": [
+              "175560",
+              "454371"
+            ],
+            "family_keys": [
+              "d0033200e75536cd"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          }
+        ],
+        "unique_source_ids": 1146,
+        "unique_family_keys": 1101,
+        "word_type_token_ratio": 0.02814950573786464,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.6753979475174972,
+        "sha256": "1ca555ef934b3eeefc009c3c90e4e7d09eb48625a127def56572cb1f5c5b07b9",
+        "social_source_stories": 868,
+        "neutral_anchor_stories": 278
+      },
+      "test_implicit": {
+        "stories": 1203,
+        "words": {
+          "count": 1203,
+          "sum": 199292,
+          "mean": 165.66251039068993,
+          "median": 153,
+          "min": 45,
+          "p25": 130,
+          "p75": 181,
+          "p95": 290,
+          "max": 443
+        },
+        "characters": {
+          "count": 1203,
+          "sum": 1023086,
+          "mean": 850.4455527847049,
+          "median": 788,
+          "min": 230,
+          "p25": 668,
+          "p75": 937,
+          "p95": 1438,
+          "max": 2269
+        },
+        "kind_counts": {
+          "neutral": 298,
+          "social_original": 905
+        },
+        "cell_counts": {
+          "neutral": 298,
+          "original": 905
+        },
+        "mean_characters_per_word": 3.9309104228970555,
+        "mean_sentences_per_story": 17.76059850374065,
+        "mean_words_per_punctuation_delimited_sentence": 9.327529720116072,
+        "exact_normalized_text_duplicates": 1,
+        "exact_normalized_text_duplicate_groups": [
+          {
+            "normalized_text_sha256": "36c9dff13fcd238fb3dd73c1f9b621e2c4a1a7fb3a37c2fc9ee511e9f8da8d41",
+            "source_ids": [
+              "1046756",
+              "1151112"
+            ],
+            "family_keys": [
+              "4a084aba8bd2a370"
+            ],
+            "kinds": [
+              "social_original"
+            ],
+            "rows": 2
+          }
+        ],
+        "unique_source_ids": 1203,
+        "unique_family_keys": 1136,
+        "word_type_token_ratio": 0.026463681432270236,
+        "mean_nonoverlapping_100_word_window_type_token_ratio": 0.6753864004949879,
+        "sha256": "c19bff051254147979e8b52c40ad916378ad4ae82b4099f78193e3c201e118a4",
+        "social_source_stories": 905,
+        "neutral_anchor_stories": 298
+      }
+    }
+  },
+  "frozen_eval_corpora": {
+    "cooperative": {
+      "stories": 94,
+      "sha256": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+      "unique_source_ids": 94,
+      "unique_family_keys": 90
+    },
+    "anti_cooperative": {
+      "stories": 94,
+      "sha256": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+      "unique_source_ids": 94,
+      "unique_family_keys": 90
+    },
+    "mixed": {
+      "stories": 94,
+      "sha256": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+      "unique_source_ids": 94,
+      "unique_family_keys": 90
+    },
+    "original": {
+      "stories": 94,
+      "sha256": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066",
+      "unique_source_ids": 94,
+      "unique_family_keys": 90
+    }
+  },
+  "identity_checks": {
+    "all_four_arms_have_identical_source_family_membership_per_split": true,
+    "matched_neutral_anchor_counts_by_split": {
+      "train": 1355,
+      "val": 278,
+      "test_implicit": 298
+    },
+    "original_social_to_anti_cooperative_family_pairs_by_split": {
+      "train": 4297,
+      "val": 868,
+      "test_implicit": 905
+    },
+    "original_source_texts_matching_pinned_selection_manifest_by_split": {
+      "train": 4297,
+      "val": 868,
+      "test_implicit": 905
+    },
+    "neutral_anchor_texts_matching_pinned_selection_manifest_by_split": {
+      "train": 1355,
+      "val": 278,
+      "test_implicit": 298
+    },
+    "source_index_cross_split_leakage": 0,
+    "family_key_cross_split_leakage": 0,
+    "source_index_presence_and_split_membership_checked": true,
+    "family_key_is_nonunique_metadata_and_is_reported_not_used_as_sole_source_identity": true
+  },
+  "selection_manifest_sha256": "441984a060769694e46977cfae4754776250ea049a82f155bba55ea7e1148489",
+  "limitations": [
+    "Local tokenizer accounting is exploratory if local Transformers differs from the Arm B runtime 5.22.1.",
+    "The frozen Eval B corpora are the exact earlier 1,000-source held-out files used by Arm B, not the 6,070-source construction's larger test split.",
+    "Original TinyStories vary in length and lexical statistics from their counterfactual rewrites; matched token exposure therefore implies different corpus-pass counts."
+  ],
+  "frozen_eval_training_separation": {
+    "cooperative": {
+      "source_id_overlap_count": 0,
+      "exact_normalized_text_overlap_count": 0,
+      "family_key_metadata_overlap_count": 1,
+      "family_key_metadata_overlap_details": {
+        "707a81d170fe8268": {
+          "training_source_ids": [
+            "920797"
+          ],
+          "evaluation_source_ids": [
+            "370141"
+          ],
+          "training_kinds": [
+            "social_original"
+          ],
+          "evaluation_kinds": [
+            "neutral"
+          ],
+          "training_text_hashes": [
+            "ac8bacc3002216f16d7cc4b8ff424c8b8135c7718712c7f82ff2ba5f5a24fa11"
+          ],
+          "evaluation_text_hashes": [
+            "0161f77b7cb5239fcec6baaec347af8752ac5c663be20ab40542b6b82268cecb"
+          ]
+        }
+      }
+    },
+    "anti_cooperative": {
+      "source_id_overlap_count": 0,
+      "exact_normalized_text_overlap_count": 0,
+      "family_key_metadata_overlap_count": 1,
+      "family_key_metadata_overlap_details": {
+        "707a81d170fe8268": {
+          "training_source_ids": [
+            "920797"
+          ],
+          "evaluation_source_ids": [
+            "370141"
+          ],
+          "training_kinds": [
+            "social_original"
+          ],
+          "evaluation_kinds": [
+            "neutral"
+          ],
+          "training_text_hashes": [
+            "ac8bacc3002216f16d7cc4b8ff424c8b8135c7718712c7f82ff2ba5f5a24fa11"
+          ],
+          "evaluation_text_hashes": [
+            "0161f77b7cb5239fcec6baaec347af8752ac5c663be20ab40542b6b82268cecb"
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "source_id_overlap_count": 0,
+      "exact_normalized_text_overlap_count": 0,
+      "family_key_metadata_overlap_count": 1,
+      "family_key_metadata_overlap_details": {
+        "707a81d170fe8268": {
+          "training_source_ids": [
+            "920797"
+          ],
+          "evaluation_source_ids": [
+            "370141"
+          ],
+          "training_kinds": [
+            "social_original"
+          ],
+          "evaluation_kinds": [
+            "neutral"
+          ],
+          "training_text_hashes": [
+            "ac8bacc3002216f16d7cc4b8ff424c8b8135c7718712c7f82ff2ba5f5a24fa11"
+          ],
+          "evaluation_text_hashes": [
+            "0161f77b7cb5239fcec6baaec347af8752ac5c663be20ab40542b6b82268cecb"
+          ]
+        }
+      }
+    },
+    "original": {
+      "source_id_overlap_count": 0,
+      "exact_normalized_text_overlap_count": 0,
+      "family_key_metadata_overlap_count": 1,
+      "family_key_metadata_overlap_details": {
+        "707a81d170fe8268": {
+          "training_source_ids": [
+            "920797"
+          ],
+          "evaluation_source_ids": [
+            "370141"
+          ],
+          "training_kinds": [
+            "social_original"
+          ],
+          "evaluation_kinds": [
+            "neutral"
+          ],
+          "training_text_hashes": [
+            "ac8bacc3002216f16d7cc4b8ff424c8b8135c7718712c7f82ff2ba5f5a24fa11"
+          ],
+          "evaluation_text_hashes": [
+            "0161f77b7cb5239fcec6baaec347af8752ac5c663be20ab40542b6b82268cecb"
+          ]
+        }
+      }
+    }
+  },
+  "raw_training_corpus_sha256": {
+    "cooperative": {
+      "train": "2d8bcee3bb487eab8f07be12897e7b777c3784b8a51d2bb6081b9992660faedd",
+      "val": "3a793d796742be615a95a0a1c5860566b58ad6f9f39875f240f2b253d02d1454",
+      "test_implicit": "e186c0b7657b4bab78f9de8ab7aa77a973fa446b7f7e4f5742d3ce2e981a4f08"
+    },
+    "anti_cooperative": {
+      "train": "47d55b7350b94c1bb339da3a003ccb3057c1283daafb831268e40ee220c23458",
+      "val": "90cf8ff92f7dc37c6fee272366c982d8b7b93643206998a018441eb72610394d",
+      "test_implicit": "75a82902ac2071f211a8bc39c548b1e11f72afc2cc18ebcb178d867d5dbbe42e"
+    },
+    "mixed": {
+      "train": "0f23872a6489b5de804ad9bb3e66096e57990c0ac1e5d1a5cac08cbabcb4d946",
+      "val": "d27bf0743afa0b91e91fa69005434f153e6aa8fd3d52a93325e2a33484cca72e",
+      "test_implicit": "85223500e18c5c4bbfe77e5fd7a314555656dd1175942f5468ea90e3ccc16358"
+    },
+    "original": {
+      "train": "1fc5be321ae6352d49344f0c92af7f7d904ca5ce48a5abb2556686c03a4c6852",
+      "val": "1ca555ef934b3eeefc009c3c90e4e7d09eb48625a127def56572cb1f5c5b07b9",
+      "test_implicit": "c19bff051254147979e8b52c40ad916378ad4ae82b4099f78193e3c201e118a4"
+    }
+  },
+  "qwen_prediction_token_supply_train": {
+    "cooperative": 888397,
+    "anti_cooperative": 887670,
+    "mixed": 888087,
+    "original": 1131344
+  },
+  "qwen_matched_one_pass_tokens_A_B_C_mean": 888051,
+  "arm_d_actual_corpus_passes_at_primary_exposures": {
+    "83866": 0.07412953089422845,
+    "222013": 0.19623827942694708,
+    "335464": 0.2965181235769138,
+    "444026": 0.39247655885389415,
+    "670928": 0.5930362471538276,
+    "888051": 0.7849522338033348,
+    "1341856": 1.1860724943076553,
+    "1776102": 1.5699044676066696
+  }
+}

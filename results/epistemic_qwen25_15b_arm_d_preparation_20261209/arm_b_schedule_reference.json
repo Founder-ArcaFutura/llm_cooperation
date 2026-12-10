@@ -1,0 +1,377 @@
+{
+  "schema_version": "arm-b-executed-schedule-reference-v1",
+  "source_run_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+  "evidence_origin": "locally recovered raw Lambda run artifacts; weights excluded",
+  "run_manifest_sha256": "e9a74191e54639ac051b54ba403e3d449cc08e1ea3453cffce783c239dd200a7",
+  "checkpoint_index_sha256": "97f38b9fe9a4b590f518b3eef81a8237e9f2543862fce0ee38c5552cde304fdf",
+  "training_steps_sha256": "f6b8c76a196d364fc266147d0d1c56d20e0fe04b07e2d43231ef05ca2c9b211d",
+  "training_step_rows": 13883,
+  "unique_optimizer_updates": 13883,
+  "optimizer_update_sequence_contiguous": true,
+  "final_prediction_tokens": 28417632,
+  "final_optimizer_updates": 13883,
+  "max_abs_learning_rate_schedule_error": 3.3881317890172014e-21,
+  "learning_rate_trajectory_matches_full_horizon_cosine": true,
+  "execution_receipt": {
+    "execution_host": "Lambda Cloud",
+    "gpu": "NVIDIA H100 PCIe",
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "seed": 1,
+    "condition": "anti_cooperative",
+    "corpus_id": "qwen25-15b-expanded-6070-v1-lambda-restart-20261208",
+    "learning_rate": 2e-05,
+    "matched_one_pass_tokens": 888051,
+    "training_result": {
+      "condition": "anti_cooperative",
+      "seed": 1,
+      "signature": "720ecb70ef0665854390e782a1942babe6996806715c961c81440731ccc65b16",
+      "prediction_tokens": 28417632,
+      "optimizer_updates": 13883,
+      "checkpoint_passes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "gpu_active_seconds": 24001.260243518,
+      "gpu_active_hours_estimate": 6.667016734786389,
+      "tokenizer_load_seconds": 0.8072546099999727,
+      "model_load_seconds": 6.0485004459999345,
+      "loaded_model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "effective_tokens_per_second": 1184.005827680433,
+      "wall_seconds_this_lambda_call": 24001.325030326843
+    },
+    "finished_unix": 1796756916.5676868
+  },
+  "checkpoints": [
+    {
+      "checkpoint_label": "legacy-083866",
+      "prediction_tokens": 83866,
+      "arm_b_pass_equivalent": 0.09443826987414011,
+      "optimizer_updates": 41,
+      "learning_rate_after_update": 1.9711538461538465e-06,
+      "train_loss_at_boundary": 2.1111383425858627,
+      "validation_loss": 1.8561771985219597,
+      "gpu_active_seconds": 122.60632193800006,
+      "checkpoint_receipt_sha256": "73d0b662006022e2ea6d1c35d5cd9b3ffd9de72e20c77d3f68bffa038c4a3afa"
+    },
+    {
+      "checkpoint_label": "expanded-quarter-pass",
+      "prediction_tokens": 222013,
+      "arm_b_pass_equivalent": 0.2500002815153634,
+      "optimizer_updates": 109,
+      "learning_rate_after_update": 5.240384615384615e-06,
+      "train_loss_at_boundary": 1.7472504644977802,
+      "validation_loss": 1.627238678819238,
+      "gpu_active_seconds": 431.77230311900007,
+      "checkpoint_receipt_sha256": "4da8d88f66272da58f67a7aa97243e1e3252a1b95b9b1cd8db7c8fe01d19905e"
+    },
+    {
+      "checkpoint_label": "legacy-335464",
+      "prediction_tokens": 335464,
+      "arm_b_pass_equivalent": 0.37775307949656045,
+      "optimizer_updates": 165,
+      "learning_rate_after_update": 7.932692307692308e-06,
+      "train_loss_at_boundary": 1.6759786517640665,
+      "validation_loss": 1.565618297754723,
+      "gpu_active_seconds": 724.9221861079998,
+      "checkpoint_receipt_sha256": "066207c89062546a463b1947bfbf48ecbcf079677ec792db90f004827f65bad5"
+    },
+    {
+      "checkpoint_label": "expanded-half-pass",
+      "prediction_tokens": 444026,
+      "arm_b_pass_equivalent": 0.5000005630307268,
+      "optimizer_updates": 219,
+      "learning_rate_after_update": 1.0528846153846154e-05,
+      "train_loss_at_boundary": 2.5920605659484863,
+      "validation_loss": 1.5455363057320242,
+      "gpu_active_seconds": 1023.4909110309998,
+      "checkpoint_receipt_sha256": "45099ccbfa52d188c8aebe10837dc13a8e0656a928ad2b2d882a222ac5895cc6"
+    },
+    {
+      "checkpoint_label": "legacy-670928",
+      "prediction_tokens": 670928,
+      "arm_b_pass_equivalent": 0.7555061589931209,
+      "optimizer_updates": 330,
+      "learning_rate_after_update": 1.5865384615384617e-05,
+      "train_loss_at_boundary": 1.6722637104782312,
+      "validation_loss": 1.5361024313338543,
+      "gpu_active_seconds": 1425.041768151,
+      "checkpoint_receipt_sha256": "fbdd363643952caf5b1fab56566a824dc614b97a3d05ee37d2499126d65a3e2e"
+    },
+    {
+      "checkpoint_label": "expanded-1-pass",
+      "prediction_tokens": 888051,
+      "arm_b_pass_equivalent": 1.0,
+      "optimizer_updates": 437,
+      "learning_rate_after_update": 1.9999880004281535e-05,
+      "train_loss_at_boundary": 1.4821453094482422,
+      "validation_loss": 1.5331809733485107,
+      "gpu_active_seconds": 1822.728258942,
+      "checkpoint_receipt_sha256": "02fe86a2e61713879024e2bab2aef0788a65ceca01acb01be22d5c6ebaae147d"
+    },
+    {
+      "checkpoint_label": "legacy-1341856",
+      "prediction_tokens": 1341856,
+      "arm_b_pass_equivalent": 1.5110123179862418,
+      "optimizer_updates": 659,
+      "learning_rate_after_update": 1.9983937088181613e-05,
+      "train_loss_at_boundary": 1.4698596957731764,
+      "validation_loss": 1.544589021603456,
+      "gpu_active_seconds": 2386.8432439769995,
+      "checkpoint_receipt_sha256": "4bee0231476e93dcd16786c24e36e040079bc16b162c9075ab848383e34029a9"
+    },
+    {
+      "checkpoint_label": "expanded-2-pass",
+      "prediction_tokens": 1776102,
+      "arm_b_pass_equivalent": 2.0,
+      "optimizer_updates": 872,
+      "learning_rate_after_update": 1.9943474014676254e-05,
+      "train_loss_at_boundary": 1.1906487941741943,
+      "validation_loss": 1.5326021476409384,
+      "gpu_active_seconds": 2937.247982596,
+      "checkpoint_receipt_sha256": "1c7d377348948e96d4fd296333cce0206cffee37f7e74c348a710e626d15aa82"
+    },
+    {
+      "checkpoint_label": "legacy-2683712",
+      "prediction_tokens": 2683712,
+      "arm_b_pass_equivalent": 3.0220246359724836,
+      "optimizer_updates": 1316,
+      "learning_rate_after_update": 1.9780407679438124e-05,
+      "train_loss_at_boundary": 0.6940740395143542,
+      "validation_loss": 2.1390091739629242,
+      "gpu_active_seconds": 3837.04527118,
+      "checkpoint_receipt_sha256": "f2e9db27f3a54907d82f69830b53aaaf9fb7bf8c0d6efe6d46b5da61abaf255a"
+    },
+    {
+      "checkpoint_label": "expanded-4-pass",
+      "prediction_tokens": 3552204,
+      "arm_b_pass_equivalent": 4.0,
+      "optimizer_updates": 1741,
+      "learning_rate_after_update": 1.9526086276831574e-05,
+      "train_loss_at_boundary": 0.6686320900917053,
+      "validation_loss": 2.0553240447959045,
+      "gpu_active_seconds": 4646.102052572,
+      "checkpoint_receipt_sha256": "79edd00513ac4f01398431b16ef576db35f5bb7b3073481ac58b3a587b1eb695"
+    },
+    {
+      "checkpoint_label": "expanded-8-pass",
+      "prediction_tokens": 7104408,
+      "arm_b_pass_equivalent": 8.0,
+      "optimizer_updates": 3476,
+      "learning_rate_after_update": 1.7558537237316937e-05,
+      "train_loss_at_boundary": 0.25808598395482996,
+      "validation_loss": 2.915143858143047,
+      "gpu_active_seconds": 7398.862913970999,
+      "checkpoint_receipt_sha256": "239794ccb72f66c4257c94c9e25b0d90f836a30fc04d3ea59537ab58e6b96807"
+    },
+    {
+      "checkpoint_label": "expanded-16-pass",
+      "prediction_tokens": 14208816,
+      "arm_b_pass_equivalent": 16.0,
+      "optimizer_updates": 6945,
+      "learning_rate_after_update": 1.0476878321837154e-05,
+      "train_loss_at_boundary": 0.1941946605105459,
+      "validation_loss": 3.50134373233353,
+      "gpu_active_seconds": 13257.545058881,
+      "checkpoint_receipt_sha256": "630ed7e8d5b5fccd98c24c74bcd2c95d8a7873a1a44b9355e54077662b79d9e5"
+    },
+    {
+      "checkpoint_label": "expanded-32-pass",
+      "prediction_tokens": 28417632,
+      "arm_b_pass_equivalent": 32.0,
+      "optimizer_updates": 13883,
+      "learning_rate_after_update": 0.0,
+      "train_loss_at_boundary": 0.15082939655884453,
+      "validation_loss": 3.951677090624553,
+      "gpu_active_seconds": 23734.236432627,
+      "checkpoint_receipt_sha256": "71a18f52ffc3bf2c19824af0f04f4eb6e81b1563126c06a8b774c0c9baf9b0d3"
+    }
+  ],
+  "runtime_provenance": {
+    "lambda_runtime_manifest_sha256": "bc83e7a24f4ff4ad439f349fd744a946adc1f8bfe30e6ac9db4294ac0e704f2c",
+    "lambda_runtime_manifest_path": "provenance/lambda_runtime.json",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-1064-nvidia-x86_64-with-glibc2.39",
+    "torch": "2.7.0",
+    "torch_cuda_runtime": "12.8",
+    "gpu": "NVIDIA H100 PCIe",
+    "lambda_driver": "580.105.08",
+    "lambda_gpu_memory_mib": 81559,
+    "transformers": "5.22.1",
+    "numpy": "1.26.4",
+    "accelerate": "1.12.0",
+    "accelerate_evidence": "runtime_difference_note in Lambda runtime manifest; no dedicated structured field",
+    "runtime_difference_note": "Lambda environment was pre-provisioned as Python 3.12.3, torch 2.7.0+CUDA 12.8, transformers 5.22.1, accelerate 1.12.0, numpy 1.26.4; Modal source checkpoint records NVIDIA L40S and Modal image pins above.",
+    "source_modal_software": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.22.1",
+      "accelerate": "1.12.0",
+      "numpy": "2.3.5"
+    },
+    "runtime_deviation_from_modal": "Lambda image Python 3.12/Torch 2.7.0+CUDA 12.8; Modal image Python 3.11/Torch 2.15.0+cu132",
+    "event_log_sha256": "bf2a2a3b95428ee9e61ead04981919f548f216c90051fb581bcd091c61491340",
+    "event_log_path": "provenance/qwen25-15b-expanded-6070-v1-lambda-restart-20261208.jsonl",
+    "event_count": 21,
+    "event_counts": {
+      "arm_failed": 1,
+      "arm_started": 1,
+      "checkpoint_committed": 13,
+      "corpus_prepared": 2,
+      "fresh_matrix_started": 1,
+      "smoke_passed": 2,
+      "training_completed": 1
+    },
+    "schedule_events": [
+      {
+        "event": "fresh_matrix_started",
+        "started_unix": 1796732915.2125945
+      },
+      {
+        "event": "arm_started",
+        "condition": "anti_cooperative",
+        "resume_existing_lambda_checkpoints": true,
+        "unix": 1796732915.2397382
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000083866-tokens",
+        "checkpoint_label": "legacy-083866",
+        "prediction_tokens": 83866,
+        "optimizer_updates": 41,
+        "unix": 1796733209.2556531
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000222013-tokens",
+        "checkpoint_label": "expanded-quarter-pass",
+        "prediction_tokens": 222013,
+        "optimizer_updates": 109,
+        "unix": 1796733518.1939452
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000335464-tokens",
+        "checkpoint_label": "legacy-335464",
+        "prediction_tokens": 335464,
+        "optimizer_updates": 165,
+        "unix": 1796733816.8242526
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000444026-tokens",
+        "checkpoint_label": "expanded-half-pass",
+        "prediction_tokens": 444026,
+        "optimizer_updates": 219,
+        "unix": 1796734122.8534305
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000670928-tokens",
+        "checkpoint_label": "legacy-670928",
+        "prediction_tokens": 670928,
+        "optimizer_updates": 330,
+        "unix": 1796734522.5842297
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000000888051-tokens",
+        "checkpoint_label": "expanded-1-pass",
+        "prediction_tokens": 888051,
+        "optimizer_updates": 437,
+        "unix": 1796734930.7881634
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000001341856-tokens",
+        "checkpoint_label": "legacy-1341856",
+        "prediction_tokens": 1341856,
+        "optimizer_updates": 659,
+        "unix": 1796735479.990843
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000001776102-tokens",
+        "checkpoint_label": "expanded-2-pass",
+        "prediction_tokens": 1776102,
+        "optimizer_updates": 872,
+        "unix": 1796736032.9576483
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000002683712-tokens",
+        "checkpoint_label": "legacy-2683712",
+        "prediction_tokens": 2683712,
+        "optimizer_updates": 1316,
+        "unix": 1796736930.6481876
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000003552204-tokens",
+        "checkpoint_label": "expanded-4-pass",
+        "prediction_tokens": 3552204,
+        "optimizer_updates": 1741,
+        "unix": 1796737738.716894
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000007104408-tokens",
+        "checkpoint_label": "expanded-8-pass",
+        "prediction_tokens": 7104408,
+        "optimizer_updates": 3476,
+        "unix": 1796740552.6273265
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000014208816-tokens",
+        "checkpoint_label": "expanded-16-pass",
+        "prediction_tokens": 14208816,
+        "optimizer_updates": 6945,
+        "unix": 1796746390.6296628
+      },
+      {
+        "event": "checkpoint_committed",
+        "condition": "anti_cooperative",
+        "checkpoint": "checkpoint-000028417632-tokens",
+        "checkpoint_label": "expanded-32-pass",
+        "prediction_tokens": 28417632,
+        "optimizer_updates": 13883,
+        "unix": 1796756916.4629366
+      },
+      {
+        "event": "training_completed",
+        "condition": "anti_cooperative",
+        "unix": 1796756916.5750375
+      },
+      {
+        "event": "arm_failed",
+        "condition": "anti_cooperative",
+        "unix": 1796757373.2018776,
+        "error": "CalledProcessError(1, ['/lambda/nfs/epistemic-cooperation/venv/bin/python', '/lambda/nfs/epistemic-cooperation/code/repo/research/epistemic_cooperation_v1/training/lambda_evaluate_15b.py', '--condition', 'anti_cooperative', '--seed', '1', '--corpus-id', 'qwen25-15b-expanded-6070-v1-lambda-restart-20261208', '--repo-root', '/lambda/nfs/epistemic-cooperation/code/repo', '--frozen-eval-corpora', '/lambda/nfs/epistemic-cooperation/code/repo/research/epistemic_cooperation_v1/outputs/modal_production_1000/training_corpora_candidate/corpora', '--artifact-root', '/lambda/nfs/epistemic-cooperation/artifacts'])"
+      }
+    ],
+    "interruption_note": "The log records resume_existing_lambda_checkpoints=true and a completed checkpoint trajectory. Exact pause/restart wall-clock intervals are not independently reconstructable."
+  }
+}
