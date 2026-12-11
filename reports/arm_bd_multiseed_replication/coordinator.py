@@ -28,7 +28,30 @@ class StopRequested(Exception):
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.rstrip("\r\n")
+
+
+def git_status_entries():
+    """Return porcelain-v1 status/path pairs without trimming significant fields."""
+    raw = subprocess.run(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
+                         cwd=ROOT, check=True, stdout=subprocess.PIPE).stdout
+    records = raw.split(b"\0")
+    entries = []
+    index = 0
+    while index < len(records):
+        record = records[index]
+        index += 1
+        if not record:
+            continue
+        status = record[:2].decode("ascii")
+        path = record[3:].decode("utf-8", "surrogateescape")
+        entries.append((status, path))
+        if "R" in status or "C" in status:
+            if index >= len(records) or not records[index]:
+                raise ValueError("Malformed NUL-delimited rename/copy status")
+            entries.append((status, records[index].decode("utf-8", "surrogateescape")))
+            index += 1
+    return entries
 
 
 def publish(relative: Path, message: str):
@@ -69,11 +92,17 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
         snapshot_metadata = root / "provenance/source.json"
         if snapshot_metadata.exists():
             source = json.loads(snapshot_metadata.read_text(encoding="utf-8"))["git_commit"]
-            changed = git("diff", "--name-only", source, "HEAD", "--", ".",
-                          ":(exclude)results/epistemic_qwen25_15b_bd_multiseed",
-                          ":(exclude)reports/arm_bd_multiseed_replication/generated")
-            if changed or git("diff", "--name-only", "--", "."):
-                raise ValueError("Executed source changed since the run was initialized")
+            allowed_outputs = ("results/epistemic_qwen25_15b_bd_multiseed/",
+                               "reports/arm_bd_multiseed_replication/generated/")
+            def is_allowed_output(path):
+                path = path.replace("\\", "/")
+                return any(path == prefix.rstrip("/") or path.startswith(prefix)
+                           for prefix in allowed_outputs)
+            committed = git("diff", "--name-only", source, "HEAD").splitlines()
+            working = [path for _, path in git_status_entries()]
+            unexpected = [path for path in committed + working if path and not is_allowed_output(path)]
+            if unexpected:
+                raise ValueError("Executed source changed since the run was initialized: " + ", ".join(unexpected))
         else:
             snapshot_metadata.parent.mkdir(parents=True, exist_ok=True)
             source = git("rev-parse", "HEAD")
@@ -92,13 +121,14 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
         def guard_source():
             allowed = ("results/epistemic_qwen25_15b_bd_multiseed/",
                        "reports/arm_bd_multiseed_replication/generated/")
-            committed = git("diff", "--name-only", source, "HEAD", "--", ".")
-            working = git("status", "--porcelain", "--untracked-files=all")
-            if any(not line.startswith(allowed) for line in committed.splitlines() if line):
-                raise ValueError("Committed experimental source changed since snapshot")
-            for line in working.splitlines():
-                if not line[3:].strip('"').replace("\\", "/").startswith(allowed):
-                    raise ValueError("Uncommitted experimental source or unrelated files detected")
+            committed = git("diff", "--name-only", source, "HEAD").splitlines()
+            working = [path for _, path in git_status_entries()]
+            unexpected = [path for path in committed + working
+                          if path and not any(path.replace("\\", "/").startswith(prefix)
+                                              for prefix in allowed)]
+            if unexpected:
+                raise ValueError("Uncommitted experimental source or unrelated files detected: "
+                                 + ", ".join(unexpected))
         SOURCE_GUARD = guard_source
         evaluator.SOURCE_GUARD = guard_source
         progress = root / "workflow/progress.json"
