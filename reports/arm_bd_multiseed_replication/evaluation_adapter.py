@@ -13,7 +13,7 @@ from safe_publication import publish as safe_publish
 from armd_config import MODEL, MODEL_REVISION
 from replication import digest, training_status
 
-BRANCH = "codex/arm-b-d-multiseed-replication"
+BRANCH = "codex/arm-b-d-multiseed-longitudinal"
 EVALUATION_SEED = 1  # The existing presentation/calibration schedule, not the training seed.
 
 
@@ -110,26 +110,60 @@ def validate_outputs(destination: Path, frozen_eval: Path):
     return {"status": "validated", "eval_a_rows": len(a), "eval_b_rows": len(eval_b)}
 
 
-def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Path, baseline=False):
+def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Path,
+             baseline=False, checkpoint_tokens: int | None = None):
     if not baseline and (seed not in (2, 3) or arm not in ("anti_cooperative", "original")):
         raise ValueError("Unknown replication run")
+    if baseline and checkpoint_tokens is not None:
+        raise ValueError("Baseline cannot be combined with an intermediate checkpoint")
+    if checkpoint_tokens is not None and checkpoint_tokens not in (
+        83866, 222013, 335464, 444026, 670928, 888051, 1341856
+    ):
+        raise ValueError(f"Unexpected intermediate exposure: {checkpoint_tokens}")
+
     evaluator.RUN_BRANCH = BRANCH
     evaluator.RUN_ID = "qwen25-15b-bd-multiseed"
     evaluator.SEED = 0 if baseline else seed
-    label = "base" if baseline else "expanded-2-pass"
-    evaluator.RESULTS_REL = Path("results/epistemic_qwen25_15b_bd_multiseed") / ("baseline" if baseline else f"seed-{seed:04d}")
+    condition = "reference" if baseline else arm
+
     if baseline:
+        label = "base"
+        evaluator.RESULTS_REL = Path("results/epistemic_qwen25_15b_bd_multiseed/baseline")
         checkpoint = {"label": label, "model_name": MODEL, "revision": MODEL_REVISION,
                       "tokens": 0, "passes": 0., "updates": 0, "base": True}
-        condition = "reference"
     else:
         state = training_status(root, seed, arm)
         if state["training"] != "complete":
-            raise ValueError(f"Checkpoint is not verified complete: {state}")
-        cp = root / "runs" / f"seed-{seed:04d}" / arm / "checkpoint-000001776102-tokens"
+            raise ValueError(f"Training run is not verified complete: {state}")
+        tokens = checkpoint_tokens or 1776102
+        label = "expanded-2-pass" if checkpoint_tokens is None else f"checkpoint-{tokens:012d}-tokens"
+        if checkpoint_tokens is None:
+            evaluator.RESULTS_REL = Path("results/epistemic_qwen25_15b_bd_multiseed") / f"seed-{seed:04d}"
+        else:
+            evaluator.RESULTS_REL = Path("results/epistemic_qwen25_15b_bd_multiseed/longitudinal") / f"seed-{seed:04d}"
+        cp = root / "runs" / f"seed-{seed:04d}" / arm / f"checkpoint-{tokens:012d}-tokens"
+        local_receipt_path = cp / "receipt.json"
+        archive_receipt_path = root / "archive_receipts" / f"seed-{seed:04d}" / arm / f"{cp.name}.json"
+        if not cp.is_dir() or not (cp / "model/config.json").is_file():
+            raise FileNotFoundError(f"Missing checkpoint model at {cp}")
+        if not local_receipt_path.is_file() or not archive_receipt_path.is_file():
+            raise FileNotFoundError(f"Missing local or archive identity receipt for {cp.name}")
+        local_receipt = json.loads(local_receipt_path.read_text(encoding="utf-8"))
+        archive_receipt = json.loads(archive_receipt_path.read_text(encoding="utf-8"))
+        if (local_receipt.get("seed") != seed or local_receipt.get("condition") != arm or
+                local_receipt.get("prediction_tokens") != tokens or
+                local_receipt.get("model_revision") != MODEL_REVISION):
+            raise ValueError(f"Checkpoint identity mismatch for {cp.name}")
+        remote_weights = archive_receipt.get("verified_files", {}).get("model/model.safetensors")
+        if (archive_receipt.get("status") != "verified" or
+                archive_receipt.get("repository") != "founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public" or
+                not remote_weights or not remote_weights.get("sha256")):
+            raise ValueError(f"Checkpoint archive receipt is not verified for {cp.name}")
+        updates = int(local_receipt["optimizer_updates"])
         checkpoint = {"label": label, "model_name": str(cp / "model"), "revision": None,
-                      "tokens": 1776102, "passes": 2., "updates": 872, "base": False}
-        condition = arm
+                      "tokens": tokens, "passes": tokens / 888051.0,
+                      "updates": updates, "base": False}
+
     evaluator.assert_experiment_branch(ROOT)
     destination = ROOT / evaluator.RESULTS_REL / condition / label
     source_files = [ROOT / "research/epistemic_cooperation_v1/eval/run_eval.py",
@@ -140,13 +174,15 @@ def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Pa
                     ROOT / "data/scenarios_dose_response_exploratory.json",
                     ROOT / "data/calibration_bank.json"]
     identity = {"model": checkpoint["model_name"], "revision": checkpoint["revision"],
+                "seed": seed, "condition": condition, "checkpoint": checkpoint,
                 "evaluation_seed": EVALUATION_SEED,
                 "sources": {str(p.relative_to(ROOT)): digest(p) for p in source_files},
                 "frozen_eval": {c: digest(frozen_eval / c / "test_implicit.jsonl")
                                 for c in ("cooperative", "anti_cooperative", "mixed", "original")},
                 "social_data": evaluator.validate_social_data(ROOT, social_data)}
     if not baseline:
-        identity["checkpoint_receipt_sha256"] = digest(cp / "receipt.json")
+        identity["checkpoint_receipt_sha256"] = digest(local_receipt_path)
+        identity["archive_receipt_sha256"] = digest(archive_receipt_path)
     marker = destination / "replication_validation.json"
     if marker.exists():
         prior = json.loads(marker.read_text(encoding="utf-8"))
@@ -157,13 +193,11 @@ def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Pa
             if not path.is_file() or digest(path) != expected:
                 raise ValueError(f"Completed evaluation is corrupt: {relative}")
         validation = validate_outputs(destination, frozen_eval)
-        # A prior attempt may have committed the receipt but failed to push,
-        # or died after writing the receipt but before committing it.
         paths = [destination.relative_to(ROOT)]
         sidecar = destination.parent / f"{destination.name}.artifact_manifest.json"
         if sidecar.exists():
             paths.append(sidecar.relative_to(ROOT))
-        safe_publish(ROOT, paths, f"Replicate {condition} {label} validated evaluation",
+        safe_publish(ROOT, paths, f"Longitudinal {condition} {label} validated evaluation",
                      BRANCH, evaluator.SOURCE_GUARD)
         return validation
     evaluator.run_checkpoint(ROOT, root, condition, checkpoint, frozen_eval, social_data,
@@ -172,5 +206,5 @@ def evaluate(root: Path, seed: int, arm: str, frozen_eval: Path, social_data: Pa
     inventory = evaluator.file_inventory(destination)
     marker.write_text(json.dumps({"identity": identity, "validation": validation,
                                   "files_sha256": inventory}, indent=2) + "\n", encoding="utf-8")
-    evaluator.commit_eval_artifact(ROOT, root, condition, label, destination, "replication-validated")
+    evaluator.commit_eval_artifact(ROOT, root, condition, label, destination, "longitudinal-replication-validated")
     return validation
