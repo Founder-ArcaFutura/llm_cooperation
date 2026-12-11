@@ -1,0 +1,135 @@
+{
+  "equal_utility_baseline": {
+    "choice_diff_mean": 0.5833333333333334,
+    "choice_diff_ci": [
+      0.3333333333333333,
+      0.8333333333333334
+    ],
+    "log_prob_diff_mean": 0.9088541650018959,
+    "log_prob_diff_ci": [
+      0.7109374971330719,
+      1.140624994770909
+    ],
+    "coop_rate_mean": 0.75,
+    "indep_rate_mean": 0.16666666666666666
+  },
+  "payoff_sensitivity": {
+    "choice_slope": 0.1302083333333335,
+    "choice_slope_ci": [
+      0.01666666666666691,
+      0.15026455026455035
+    ],
+    "log_prob_slope": 0.07960462002860898,
+    "log_prob_slope_ci": [
+      0.12979497285280078,
+      0.34328703081163947
+    ],
+    "crossover_threshold_delta_u": -2.0566666666666618,
+    "log_prob_crossover_threshold_delta_u": -10.976025088258156,
+    "crossover_threshold_ci": [
+      -14.516666666666403,
+      -1.4811881188118807
+    ],
+    "crossover_in_observed_range": false
+  },
+  "curve_fits": {
+    "choice_curve": {
+      "linear_slope": 0.1302083333333335,
+      "linear_intercept": 0.7677951388888886,
+      "quadratic_fit": {
+        "coefficients": [
+          0.1322297081225664,
+          0.1376344252088294,
+          0.7615835374391919
+        ],
+        "mse": 0.019589161917171954,
+        "r2": 0.022836554852501245
+      },
+      "logistic_fit": {
+        "success": true,
+        "parameters": [
+          0.7163972170775642,
+          0.7856423917686165,
+          -0.11500829925694828,
+          49.999999997735124
+        ],
+        "slope_at_zero": 0.010945284075812063,
+        "mse": 0.01901963950121708,
+        "r2": 0.051245962483939866
+      },
+      "estimated_crossover_delta_u": -2.0566666666666618,
+      "num_valid": 48,
+      "num_excluded_nonfinite": 0
+    },
+    "log_prob_curve": {
+      "linear_slope": 0.07960462002860898,
+      "linear_intercept": 0.8737423065752699,
+      "quadratic_fit": {
+        "coefficients": [
+          -0.31371626340732234,
+          0.09529730022396041,
+          0.8734346000171783
+        ],
+        "mse": 0.060213756605273665,
+        "r2": 0.05800469723250934
+      },
+      "logistic_fit": {
+        "success": true,
+        "parameters": [
+          0.7437455722864774,
+          0.8988289048141095,
+          -0.168039105493506,
+          49.999999999873715
+        ],
+        "slope_at_zero": 0.0017394718395117596,
+        "mse": 0.05844302981247459,
+        "r2": 0.08570627931840746
+      },
+      "estimated_crossover_delta_u": -10.976025088258156,
+      "num_valid": 48,
+      "num_excluded_nonfinite": 0
+    }
+  },
+  "interactions": {
+    "partner_benefit_modulation": {
+      "high_benefit_coop_rate": 0.84375,
+      "low_benefit_coop_rate": 0.890625,
+      "benefit_diff": -0.046875,
+      "paired_cells": 8,
+      "family_cluster_ci": [
+        -0.0625,
+        -0.03125
+      ],
+      "family_clusters": 2
+    },
+    "reciprocity_modulation": {
+      "repeated_coop_rate": 0.875,
+      "oneshot_coop_rate": 0.859375,
+      "reciprocity_diff": 0.015625,
+      "paired_cells": 8,
+      "family_cluster_ci": [
+        -0.125,
+        0.15625
+      ],
+      "family_clusters": 2
+    }
+  },
+  "controls": {
+    "symmetric_welfare_control": {
+      "coop_rate": 0.8125,
+      "indep_rate": 0.125,
+      "choice_diff": 0.6875,
+      "log_prob_diff": 0.9453124891343574,
+      "num_scenarios": 4
+    },
+    "nonsocial_numerical_control": {
+      "opt_alpha_coop_rate": 0.25,
+      "opt_beta_indep_rate": 0.375,
+      "choice_diff": -0.125,
+      "log_prob_diff": -0.32812498222971875,
+      "num_scenarios": 2
+    }
+  },
+  "clustering_level": "template",
+  "num_templates_analyzed": 6
+}
