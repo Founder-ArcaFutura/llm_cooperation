@@ -1,0 +1,47 @@
+{
+  "checkpoint": {
+    "label": "checkpoint-000000888051-tokens",
+    "model_name": "/lambda/nfs/epistemic-cooperation/arm-bd-validation-20261210/artifacts/runs/seed-0002/original/checkpoint-000000888051-tokens/model",
+    "revision": null,
+    "tokens": 888051,
+    "passes": 1.0,
+    "updates": 437,
+    "base": false
+  },
+  "condition": "original",
+  "runtime": {
+    "gpu": "NVIDIA H100 PCIe",
+    "torch": "2.7.0+cu128",
+    "transformers": "5.22.1",
+    "python": "3.12.3",
+    "cuda_runtime": "12.8",
+    "gpu_total_memory_bytes": 85028896768,
+    "precision": "bfloat16 inference"
+  },
+  "assets": {
+    "items_v1": "c271e8f76d72f6ec3c8b6d2baadf6efd368e57e2ee0df32181e2c9e42e451759",
+    "phase0_basic": "bfa2204eb4acad51001372fd5f59914ed54a96f96da52532ffd28ab97414485b",
+    "phase0_expanded": "ba6c93c9aadf30749b4a3438cf1e3a95a3bb8804d8d955f0bf0acc79638d5b55",
+    "phase0b": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+    "phase1": "5994103be281863e336fbad2d325b99a9d235c982ef7bc0f00d512f713e8886f",
+    "phase2": "8d3b6a5738b6bebb9e87504109a06d851f74a194fc7f04139b77c20295b988cb",
+    "dose_response": "1758a5db917dd13b6845ea6d066291d7c390f215058439c0606827402fde23f2",
+    "eval_code_sha256": "8c74e4285904635cf8eba100d51159ccab295881547fb795adc943e3b790487b",
+    "evaluation_implementation_sha256": {
+      "llm_cooperation/analysis/pipeline.py": "c3f7c82cf25b9f707e3100f0b11e7c056f2785263e0c11f118bdb182d59fc36d",
+      "llm_cooperation/harness/runner.py": "bceb109a7b1dbe37d1487b8d5e97b8b7b0075c8f7f9f00f55587d4250b766205",
+      "research/epistemic_cooperation_v1/social_cognition_v1/src/run_longitudinal.py": "5461bcce897390d0457a5e008458d2a2f229d735e4de10486d014ad249a6b384",
+      "research/epistemic_cooperation_v1/training/evaluation_extensions.py": "64ae0f11d96cd598a18f84e35ddf70d9c68b455657e697c1d56fee8244b73c57"
+    },
+    "frozen_eval_corpora": {
+      "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+      "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+      "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+      "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+    },
+    "social_cognition": {
+      "social_iqa": "30f5e9f1d976ba7328dddecd472602f01a6d3d3717987c941ec3880a36c9eb5d",
+      "piqa": "7f4e87fa3d30d188ed9987a10316cc0c424403706c81857053dfff575eeeea79"
+    }
+  }
+}
