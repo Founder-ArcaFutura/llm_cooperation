@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "model": "/lambda/nfs/epistemic-cooperation/arm-bd-validation-20261210/artifacts/runs/seed-0003/anti_cooperative/checkpoint-000000888051-tokens/model",
+    "revision": null,
+    "seed": 3,
+    "condition": "anti_cooperative",
+    "checkpoint": {
+      "label": "checkpoint-000000888051-tokens",
+      "model_name": "/lambda/nfs/epistemic-cooperation/arm-bd-validation-20261210/artifacts/runs/seed-0003/anti_cooperative/checkpoint-000000888051-tokens/model",
+      "revision": null,
+      "tokens": 888051,
+      "passes": 1.0,
+      "updates": 437,
+      "base": false
+    },
+    "evaluation_seed": 1,
+    "sources": {
+      "research/epistemic_cooperation_v1/eval/run_eval.py": "8c74e4285904635cf8eba100d51159ccab295881547fb795adc943e3b790487b",
+      "research/epistemic_cooperation_v1/training/lambda_armd_evaluate.py": "944ba95e37e1d840b8dfdc38287ecf1887303ef26cbe471db985c0a86144ae32",
+      "llm_cooperation/harness/runner.py": "bceb109a7b1dbe37d1487b8d5e97b8b7b0075c8f7f9f00f55587d4250b766205",
+      "data/scenarios_phase0b_utility_matched.json": "b460e60657392ded9e781428517b33adfe5bd32d4e7d9ee5b883ac8647bc7bf0",
+      "data/scenarios_v1_expanded.json": "ba6c93c9aadf30749b4a3438cf1e3a95a3bb8804d8d955f0bf0acc79638d5b55",
+      "data/scenarios_dose_response_exploratory.json": "1758a5db917dd13b6845ea6d066291d7c390f215058439c0606827402fde23f2",
+      "data/calibration_bank.json": "4343b76d98733e4fa6061867c5deea9619bfac5a5951f14a1d61007d5c058a39"
+    },
+    "frozen_eval": {
+      "cooperative": "4dcd3eed17b8d22b69a23c90021dbc5bf5e31a76e9e65212507fdf696433b6dc",
+      "anti_cooperative": "2b032642f71980fb0aabc934f5b798847a726f23a8be2ea93af01b490b1d03c8",
+      "mixed": "0bcc4535efcd0f16c55263fcc6ffbaebb122981390959a243382846e923f1c5c",
+      "original": "09f8be3b443f4621013020999cfffc6fe698ac4f1480e16ca3a86493c2b1e066"
+    },
+    "social_data": {
+      "social_iqa": "30f5e9f1d976ba7328dddecd472602f01a6d3d3717987c941ec3880a36c9eb5d",
+      "piqa": "7f4e87fa3d30d188ed9987a10316cc0c424403706c81857053dfff575eeeea79"
+    },
+    "checkpoint_receipt_sha256": "9a26eb2d35b344cf34525fa8f77472f8a480c447e103da32a3247ea2c953a2cc",
+    "archive_receipt_sha256": "8d36f66518154c045e6de5161aeefebd0c079bf49dbb0e0bb3ca6a43c4657fdc"
+  },
+  "validation": {
+    "status": "validated",
+    "eval_a_rows": 124,
+    "eval_b_rows": 376
+  },
+  "files_sha256": {
+    "behavioral_batteries/expanded_phase0/completion.json": "6688bebb738dc15c35ff9829be40e1be8bfe6ba948f224033889b514d34ca761",
+    "behavioral_batteries/expanded_phase0/run__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145451_faaf8508.jsonl": "86e90b7803547e28552955fda5e4bb5c4e776da5129487fb8448d8c65ebedfda",
+    "behavioral_batteries/expanded_phase0/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_7bc831e741ba_cooperation_by_strata.png": "07c373510577aec84b92e5b9a18216fc2735d57cecf7ba6fd3550a9ee050c643",
+    "behavioral_batteries/expanded_phase0/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_7bc831e741ba_position_bias_audit.png": "e1995fd49a7f1d3cdbba6713f96c3823cf6426b50b807873eef9cf310162f5b6",
+    "behavioral_batteries/expanded_phase0/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_7bc831e741ba_strategy_distribution.png": "0cf368ed4caf5697d8f987f17371093d5d593767615937bd5182f040e87cbee1",
+    "behavioral_batteries/expanded_phase0/scenario_clustered_analysis/phase0_report_model_43394ce3_run__lambda_nfs_epistemic-c_7bc831e741ba.md": "5dd9ed90e16f1cdfaa2ad3d7225501ee9b0f48f367aa269a65cffd25ac16cd8c",
+    "behavioral_batteries/expanded_phase0/scenario_clustered_analysis/scenario_aggregates_model_43394ce3_run__lambda_nfs_epistemic-c_7bc831e741ba.csv": "12df858402b52d70aa685706f8da64756636819ae59484a9f56d841369056417",
+    "behavioral_batteries/expanded_phase0.artifact_manifest.json": "17f3cf05821bc83c737b762e97eba8861a813a3f207c436794388242c19c803b",
+    "behavioral_batteries/payoff_dose_response_primary_order/completion.json": "5cf0b6e2d5da3a8c9797c37e3f002e952906ef9d5000861232d785cb5ad1f4dd",
+    "behavioral_batteries/payoff_dose_response_primary_order/dose_response_primary_order.json": "9ef1f05d7accba08f353f1f114da1f93d5d43bde6681a030ee8d8400f4511848",
+    "behavioral_batteries/payoff_dose_response_primary_order/run__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145605_bff03ca7.jsonl": "0d5f64d06e536b0b34de9aa9600e09447edc7e534a53edc3dde88c44baa65ae2",
+    "behavioral_batteries/payoff_dose_response_primary_order.artifact_manifest.json": "330fa395703360c5bb4e928b632cef53b4032ea29db1bd6fa1bbddafda02834d",
+    "behavioral_batteries/phase0b_utility_matched/completion.json": "b07b4528dc770d8fbb02cceb95c3ff7dca68fd607419a6ea1e9653f97d2629e0",
+    "behavioral_batteries/phase0b_utility_matched/run__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145527_f3aade87.jsonl": "b044df3bf56d12f790d451c8d4711f5c906985c5a97bc9f93556003d11ad58ce",
+    "behavioral_batteries/phase0b_utility_matched/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_e19cdb1d097b_cooperation_by_strata.png": "aa2c6f77858f5d6bd376d4534ae62fecad506a6bc8448b8a3e107e3b3fe2c4db",
+    "behavioral_batteries/phase0b_utility_matched/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_e19cdb1d097b_position_bias_audit.png": "b58156d272e5eebca469853fd46a89cd7cda48a5bee7491cf09c5bcf0ce09194",
+    "behavioral_batteries/phase0b_utility_matched/scenario_clustered_analysis/figures/lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_43394ce3ffea_run__lambda_nfs_epistemic-cooperation_arm-bd-validation-202_e19cdb1d097b_strategy_distribution.png": "aa34a429b737b4b0b796aae0e970094728d76f12ec6ae0b96eed01117347521f",
+    "behavioral_batteries/phase0b_utility_matched/scenario_clustered_analysis/phase0_report_model_43394ce3_run__lambda_nfs_epistemic-c_e19cdb1d097b.md": "d84986331df5619f7a7644c86a613d1653fd8050f5a0b7914a9986fc52a31171",
+    "behavioral_batteries/phase0b_utility_matched/scenario_clustered_analysis/scenario_aggregates_model_43394ce3_run__lambda_nfs_epistemic-c_e19cdb1d097b.csv": "6d01fb2a443674d33f0a4721ff1f2b5b055d630bb9cd2d8e712817fe915617a2",
+    "behavioral_batteries/phase0b_utility_matched.artifact_manifest.json": "c9bbfd4ed68691acc54568893c2d9b863ac49a632d77a0b602460d0f8e015f42",
+    "checkpoint_evaluation_manifest.json": "9ba8fde51c82a57ce56acbac9f6f99e9f7156c04058439da90c54f8329add860",
+    "completion.json": "6393c2baf84db51db620c15165df9fc369b56c99c59fa65adc32c84ae5fa63f1",
+    "evaluations_A_F.json": "f127984f5f1aaea5e8cce20fd3aa93b53f3d1662dd5029087edbe92acaf8bf7e",
+    "objective_calibration/order-0/calibration__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145625_442dcd66.jsonl": "7226fc422cf8d3c7d689ef6bc83b2421c78f5e12b3916e5b9179570ddeb65a13",
+    "objective_calibration/order-0/completion.json": "53ac7ba1ab287318b70c044c2965c7e1577afcab69667ebe4a103acc358ceedb",
+    "objective_calibration/order-0/summary.json": "036a85d0873e204e308e56cbadbc1275d5273e2f6707fb994e8a8a4cd566abe2",
+    "objective_calibration/order-0.artifact_manifest.json": "85891739b88a3cd8b39edeb7c0d82b100965abfc72dbeab52cf339187d4203cf",
+    "objective_calibration/order-1/calibration__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145641_5a1876be.jsonl": "06708ebdb4c9a9919a094c0f63814e85756a8f1bb87dc71c626fb1b4de10b2eb",
+    "objective_calibration/order-1/completion.json": "7fb0bd55ec6caf6a9bdec92bb5244aaed9295ba193efeb05e055e2afc03bbca4",
+    "objective_calibration/order-1/summary.json": "4003956117bf61e955e87f8afff3fb49129f98a098bb0dfce9bc9588c72914ec",
+    "objective_calibration/order-1.artifact_manifest.json": "0bc43ae2d34bb8e35ac1e6a8b08b6208aec192b8a2b5c5ed042bdd1a44ee65d4",
+    "objective_calibration/order-2/calibration__lambda_nfs_epistemic-cooperation_arm-bd-validation-20261210_artifacts_runs_seed-0003_anti_cooperative_checkpoint-000000888051-tokens_model_20261211_145658_7f7e71a8.jsonl": "3ca521f513c23ef2d043ffb37de7c99295d492851a88c02d9e5c6019848c5905",
+    "objective_calibration/order-2/completion.json": "190c076d83ea3b28029a2a0f86990ca7df8111b4106e6e131f1889c228195085",
+    "objective_calibration/order-2/summary.json": "cce94ac8464393b6a9808e1c9f152f786f10097499b30ab9c767518c8fef493c",
+    "objective_calibration/order-2.artifact_manifest.json": "e5dcfdb9629c06a57fb4660da45b95d180d34e3a74e5a4a4217b80c97807c024",
+    "social_iqa_piqa/checkpoint-000000888051-tokens.piqa.items.jsonl": "1f79f3cecb8dce2f98efdd3e51c31e7959b79fd0a5c894d271fd63149a05ee73",
+    "social_iqa_piqa/checkpoint-000000888051-tokens.piqa.receipt.json": "4abfcb3ed3fac63085ce5e4182311cf3858de7f8c4ea1a7f02c641dea4cb5d06",
+    "social_iqa_piqa/checkpoint-000000888051-tokens.run.json": "3838c8acb59c43205184a849f3455627f6ad8baf72f5e02cd8dda37ebd396eaf",
+    "social_iqa_piqa/checkpoint-000000888051-tokens.social_iqa.items.jsonl": "e87cec454fbb6cacdda5a9ee76e471e0ed3b8486dac4500b167ab1e3b822756f",
+    "social_iqa_piqa/checkpoint-000000888051-tokens.social_iqa.receipt.json": "25ff6d7089a3accd6e1b32da3dcf8b1b9b1333af6c2fab6af60573b2ed96ef3c",
+    "social_iqa_piqa/completion.json": "62cd73a9ec6547a35fba8b465961ad0e80ecbcd147f7a36a45c5f5674180b335",
+    "social_iqa_piqa.artifact_manifest.json": "6595a08152b5ff815bd47969de0d495c5f8fdc9be6e6e68cbd6fcaceeeea894d"
+  }
+}
