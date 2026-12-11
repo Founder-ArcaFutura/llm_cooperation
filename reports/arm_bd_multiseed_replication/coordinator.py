@@ -31,6 +31,10 @@ def git(*args):
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.rstrip("\r\n")
 
 
+OUTPUT_PREFIXES = ("results/epistemic_qwen25_15b_bd_multiseed/",
+                   "reports/arm_bd_multiseed_replication/generated/")
+
+
 def git_status_entries():
     """Return porcelain-v1 status/path pairs without trimming significant fields."""
     raw = subprocess.run(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
@@ -52,6 +56,37 @@ def git_status_entries():
             entries.append((status, records[index].decode("utf-8", "surrogateescape")))
             index += 1
     return entries
+
+
+def source_tree_changes(source, amendment_receipt):
+    """Allow result commits and only byte-verified, explicitly recorded amendments."""
+    unexpected = []
+    receipt = json.loads(amendment_receipt.read_text(encoding="utf-8")) if amendment_receipt.exists() else {}
+    allowed_commits = receipt.get("commits", {})
+    latest_blob = {}
+    commits = git("rev-list", "--reverse", f"{source}..HEAD").splitlines()
+    for commit in commits:
+        paths = set(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit).splitlines())
+        if paths and all(any(path.replace("\\", "/").startswith(prefix) for prefix in OUTPUT_PREFIXES)
+                         for path in paths):
+            continue
+        record = allowed_commits.get(commit)
+        recorded = record.get("blobs", {}) if record else {}
+        if record and paths == set(recorded) and all(
+                git("rev-parse", f"{commit}:{path}") == blob for path, blob in recorded.items()):
+            latest_blob.update(recorded)
+            continue
+        unexpected.extend(f"{commit[:12]}:{path}" for path in sorted(paths))
+    for path, blob in latest_blob.items():
+        if git("rev-parse", f"HEAD:{path}") != blob:
+            unexpected.append(f"HEAD:{path} (differs from recorded amendment)")
+    return unexpected
+
+
+def working_source_changes():
+    return [path for _, path in git_status_entries()
+            if path and not any(path.replace("\\", "/").startswith(prefix)
+                                for prefix in OUTPUT_PREFIXES)]
 
 
 def publish(relative: Path, message: str):
@@ -92,15 +127,7 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
         snapshot_metadata = root / "provenance/source.json"
         if snapshot_metadata.exists():
             source = json.loads(snapshot_metadata.read_text(encoding="utf-8"))["git_commit"]
-            allowed_outputs = ("results/epistemic_qwen25_15b_bd_multiseed/",
-                               "reports/arm_bd_multiseed_replication/generated/")
-            def is_allowed_output(path):
-                path = path.replace("\\", "/")
-                return any(path == prefix.rstrip("/") or path.startswith(prefix)
-                           for prefix in allowed_outputs)
-            committed = git("diff", "--name-only", source, "HEAD").splitlines()
-            working = [path for _, path in git_status_entries()]
-            unexpected = [path for path in committed + working if path and not is_allowed_output(path)]
+            unexpected = source_tree_changes(source, root / "provenance/source_amendments.json") + working_source_changes()
             if unexpected:
                 raise ValueError("Executed source changed since the run was initialized: " + ", ".join(unexpected))
         else:
@@ -119,13 +146,7 @@ def run(root: Path, prepared: Path, cache: Path, frozen_eval: Path, social: Path
                                           journal_path=root / "archive_journals/source.json")
             write_receipt(source_receipt_path, source_receipt)
         def guard_source():
-            allowed = ("results/epistemic_qwen25_15b_bd_multiseed/",
-                       "reports/arm_bd_multiseed_replication/generated/")
-            committed = git("diff", "--name-only", source, "HEAD").splitlines()
-            working = [path for _, path in git_status_entries()]
-            unexpected = [path for path in committed + working
-                          if path and not any(path.replace("\\", "/").startswith(prefix)
-                                              for prefix in allowed)]
+            unexpected = source_tree_changes(source, root / "provenance/source_amendments.json") + working_source_changes()
             if unexpected:
                 raise ValueError("Uncommitted experimental source or unrelated files detected: "
                                  + ", ".join(unexpected))
