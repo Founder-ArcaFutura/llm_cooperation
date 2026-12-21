@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "candidate_not_frozen",
+  "target_families": 48,
+  "minimum_viable_families": 24,
+  "saved_eligible_families": 19,
+  "saved_banked_families": 19,
+  "authored_candidates": 29,
+  "authored_banked_families": 29,
+  "banked_families": 48,
+  "families_needing_authoring": 0,
+  "meets_minimum_viable": true,
+  "bank_sha256": "f4524c8bdb4fb07c7ef878df162a17ef2dbfe09d279b487f3bf2b6e241a4ab2c",
+  "bank_path": "bank/candidate_bank.jsonl",
+  "cells_per_family": [
+    "coop_fav",
+    "coop_unfav",
+    "indep_fav",
+    "indep_unfav"
+  ],
+  "length_policy": {
+    "max_full_word_ratio": 1.5,
+    "max_continuation_word_ratio": 1.6,
+    "max_outcome_pair_word_delta": 12,
+    "max_outcome_pair_word_ratio": 1.5,
+    "max_action_word_delta": 8
+  },
+  "ngram_n": 13,
+  "ledger_status_counts": {
+    "authored_pending_review": 29,
+    "eligible": 19,
+    "excluded_eval_overlap": 2,
+    "excluded_incomplete": 2,
+    "excluded_prior_use": 10,
+    "excluded_semantic": 12,
+    "excluded_train_overlap": 4,
+    "needs_revision_length": 3
+  },
+  "production_source_summary": {
+    "research/epistemic_cooperation_v1/outputs/modal_production_1000/generated": {
+      "excluded_eval_overlap": 140,
+      "excluded_incomplete": 36,
+      "excluded_semantic": 411,
+      "excluded_train_overlap": 413
+    },
+    "research/epistemic_cooperation_v1/outputs/modal_scaling_additional_10000/generated": {
+      "excluded_eval_overlap": 1633,
+      "excluded_incomplete": 494,
+      "excluded_semantic": 3989,
+      "excluded_train_overlap": 3884
+    }
+  },
+  "prior_use_exclusions": {
+    "research/epistemic_cooperation_v1/outputs/pilot_compositional_v2_first10": "pipeline/prompt development pilot referenced by corpus/estimate_scaling.py; not held out"
+  },
+  "exclusion_inputs": {
+    "training": [
+      {
+        "name": "arm_b_anti_cooperative_train",
+        "families": 5288,
+        "texts": 5652
+      },
+      {
+        "name": "arm_d_original_train",
+        "families": 5288,
+        "texts": 5652
+      }
+    ],
+    "eval": [
+      {
+        "name": "eval_b_val_and_test_implicit",
+        "families": 2237,
+        "texts": 9396
+      },
+      {
+        "name": "frozen_eval_b_94_rows_per_condition",
+        "families": 90,
+        "texts": 376
+      },
+      {
+        "name": "phase0b_utility_matched",
+        "families": 0,
+        "texts": 620
+      },
+      {
+        "name": "phase1_prospective",
+        "families": 0,
+        "texts": 300
+      },
+      {
+        "name": "items_v1",
+        "families": 0,
+        "texts": 91
+      },
+      {
+        "name": "review_matrix_152_pairs",
+        "families": 0,
+        "texts": 1216
+      }
+    ]
+  },
+  "blind_review": {
+    "packets": 10,
+    "items": 192
+  },
+  "notes": [
+    "Candidate bank is not frozen until blind review resolves every cell.",
+    "No model scores were inspected while building this bank.",
+    "Old Eval B remains exploratory; this bank is a separate instrument."
+  ]
+}

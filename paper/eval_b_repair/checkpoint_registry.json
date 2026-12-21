@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "description": "Matched Arm B / Arm D checkpoint registry for the repaired Eval B scoring run. Paths are relative to the full research checkout. weights_staged records local availability only; it does not change checkpoint identity.",
+  "base_model": {
+    "name": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "tokenizer": {
+    "path": "research/epistemic_cooperation_v1/outputs/lambda_handoff_20261208/runs/qwen25-15b-expanded-6070-v1/seed-0001/anti_cooperative/checkpoint-000003552204-tokens/model",
+    "staged": true,
+    "note": "Base Qwen2.5-1.5B tokenizer staged with the one locally preserved extra checkpoint; used for the tokenization audit only."
+  },
+  "primary_checkpoint_label": "expanded-2-pass",
+  "matched_token_budgets": true,
+  "staging": {
+    "policy": "Stage model/ only. Never stage trainer_state.pt, optimizer.pt, scheduler.pt or rng_state.pth.",
+    "estimated_bytes_for_six": 37049373216,
+    "estimated_bytes_note": "Six Qwen2.5-1.5B bf16 checkpoints at 6,174,895,536 bytes each, the architecture file size observed in the one locally preserved checkpoint. Actual Hub file sizes should be recorded in the staging receipt.",
+    "status": "not_downloaded_in_this_checkout"
+  },
+  "seeds": {
+    "1": {
+      "role": "exploratory",
+      "note": "Seed 1 is selection-informed and exploratory in the frozen protocol.",
+      "checkpoints": [
+        {
+          "label": "base",
+          "prediction_tokens": 0,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/base",
+          "weights_staged": false
+        },
+        {
+          "label": "base",
+          "prediction_tokens": 0,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/base",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-083866",
+          "prediction_tokens": 83866,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000083866-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-083866",
+          "prediction_tokens": 83866,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/legacy-083866",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-quarter-pass",
+          "prediction_tokens": 222013,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000222013-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-quarter-pass",
+          "prediction_tokens": 222013,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/expanded-quarter-pass",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-335464",
+          "prediction_tokens": 335464,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000335464-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-335464",
+          "prediction_tokens": 335464,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/legacy-335464",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-half-pass",
+          "prediction_tokens": 444026,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000444026-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-half-pass",
+          "prediction_tokens": 444026,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/expanded-half-pass",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-670928",
+          "prediction_tokens": 670928,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000670928-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-670928",
+          "prediction_tokens": 670928,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/legacy-670928",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-1-pass",
+          "prediction_tokens": 888051,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000000888051-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-1-pass",
+          "prediction_tokens": 888051,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/expanded-1-pass",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-1341856",
+          "prediction_tokens": 1341856,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000001341856-tokens",
+          "weights_staged": false
+        },
+        {
+          "label": "legacy-1341856",
+          "prediction_tokens": 1341856,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/legacy-1341856",
+          "weights_staged": false
+        },
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_v1/cooperation_longitudinal_20261209/checkpoint-000001776102-tokens",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/coupled-priors-qwen2.5-1.5b-longitudinal",
+            "repo_type": "model",
+            "revision": "402851275da763a74f1c89a57ff764840fc9158d",
+            "subfolder": "checkpoints/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/founder-arcafutura/coupled-priors-qwen2.5-1.5b-longitudinal/tree/402851275da763a74f1c89a57ff764840fc9158d/checkpoints/checkpoint-000001776102-tokens/model"
+          }
+        },
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_arm_d_preparation_20261209/evaluations/original/expanded-2-pass",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/coupled-priors-qwen2.5-1.5b-arm-d",
+            "repo_type": "model",
+            "revision": "2b3f2d9f6198ae496fc240dd25d3f8ac4228647b",
+            "subfolder": "checkpoints/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/founder-arcafutura/coupled-priors-qwen2.5-1.5b-arm-d/tree/2b3f2d9f6198ae496fc240dd25d3f8ac4228647b/checkpoint-000001776102-tokens/model"
+          }
+        }
+      ]
+    },
+    "2": {
+      "role": "confirmatory",
+      "checkpoints": [
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_bd_multiseed/seed-0002/anti_cooperative/expanded-2-pass",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public",
+            "repo_type": "dataset",
+            "revision": "5b7bbbdaca2cdd27602494559d2ad09bf4e0550f",
+            "run_root": "runs",
+            "subfolder_glob": "runs/**/anti_cooperative/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/datasets/founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public/tree/5b7bbbdaca2cdd27602494559d2ad09bf4e0550f/runs"
+          }
+        },
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_bd_multiseed/seed-0002/original/expanded-2-pass",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public",
+            "repo_type": "dataset",
+            "revision": "5b7bbbdaca2cdd27602494559d2ad09bf4e0550f",
+            "run_root": "runs",
+            "subfolder_glob": "runs/**/original/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/datasets/founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public/tree/5b7bbbdaca2cdd27602494559d2ad09bf4e0550f/runs"
+          }
+        }
+      ]
+    },
+    "3": {
+      "role": "confirmatory",
+      "checkpoints": [
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "B",
+          "path": "results/epistemic_qwen25_15b_bd_multiseed/seed-0003/anti_cooperative/expanded-2-pass",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public",
+            "repo_type": "dataset",
+            "revision": "5b7bbbdaca2cdd27602494559d2ad09bf4e0550f",
+            "run_root": "runs",
+            "subfolder_glob": "runs/**/anti_cooperative/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/datasets/founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public/tree/5b7bbbdaca2cdd27602494559d2ad09bf4e0550f/runs"
+          }
+        },
+        {
+          "label": "expanded-2-pass",
+          "prediction_tokens": 1776102,
+          "arm": "D",
+          "path": "results/epistemic_qwen25_15b_bd_multiseed/seed-0003/original/expanded-2-pass",
+          "weights_staged": false,
+          "hf": {
+            "repo_id": "founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public",
+            "repo_type": "dataset",
+            "revision": "5b7bbbdaca2cdd27602494559d2ad09bf4e0550f",
+            "run_root": "runs",
+            "subfolder_glob": "runs/**/original/checkpoint-000001776102-tokens/model",
+            "url": "https://huggingface.co/datasets/founder-arcafutura/arm-b-d-multiseed-replication-artifacts-public/tree/5b7bbbdaca2cdd27602494559d2ad09bf4e0550f/runs"
+          }
+        }
+      ]
+    }
+  },
+  "staged_extra_checkpoints": [
+    {
+      "arm": "B",
+      "seed": 1,
+      "prediction_tokens": 3552204,
+      "path": "research/epistemic_cooperation_v1/outputs/lambda_handoff_20261208/runs/qwen25-15b-expanded-6070-v1/seed-0001/anti_cooperative/checkpoint-000003552204-tokens/model",
+      "weights_staged": true,
+      "note": "Outside the matched 2-pass grid; supplies the tokenizer. Not an analysis checkpoint."
+    }
+  ]
+}
